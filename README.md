@@ -48,20 +48,21 @@ Dokumentasi ini merupakan hasil **audit menyeluruh (*read-only*)** terhadap inst
 
 ---
 
-## Implementasi MCP Server & Cara Menjalankan
+## Implementasi MCP Server (v2.0 — 105 Tools) & Cara Menjalankan
 
-Repo ini kini berisi implementasi lengkap **Dual-Channel Hybrid MCP Server** (TypeScript / Node.js `v22.16.0` + CEP Extension `com.ae.mcp.bridge` + ES3 ExtendScript Host Dispatcher) dengan **95 tool `ae_*`** di 11 domain.
+Repo ini berisi implementasi lengkap **Dual-Channel Hybrid MCP Server v2.0** (TypeScript / Node.js `v22.16.0` + CEP Extension `com.ae.mcp.bridge` + ES3 ExtendScript Host Dispatcher) dengan **105 tool `ae_*`** (`95` core DOM/CLI tools di 11 domain + **`10` High-Level Production Macro Tools** di Domain 12 untuk *Sketch Explainer 9:16*, *Documentary Paper-Cut 16:9*, *Batch Execute*, *Visual QA*, dan dukungan **`layerId` permanen**).
 
 ### Struktur Implementasi
-- `src/index.ts` — Entrypoint MCP Server (`stdio`)
-- `src/config.ts` — Konfigurasi path AE 2024, token/port sesi CEP, dan flag keamanan (`ALLOW_RAW_JSX`)
+- `src/index.ts` — Entrypoint MCP Server (`stdio`, v2.0 — 105 tools)
+- `src/config.ts` — Konfigurasi path AE 2024, sesi CEP (`%LOCALAPPDATA%\ae-mcp\session.json`), dan guard `ALLOW_RAW_JSX`
 - `src/bridge/cepClient.ts` — Klien HTTP JSON-RPC lokal ke panel CEP (`127.0.0.1:49152` + `X-AE-MCP-Token`)
 - `src/bridge/cliClient.ts` — Runner `aerender.exe` (22 flag, exit codes `0..13`) & `AfterFX.com -noui -m -noerr -ro`
-- `src/bridge/localAudit.ts` — Scanner lokal preset `.ffx`, skrip `.jsx`, template Prefs, dan indeks statis `src/data/menuIds.json`
-- `src/tools/registerTools.ts` — Registrasi seluruh **95 tool `ae_*`** dengan validasi Zod
-- `cep/com.ae.mcp.bridge/` — Bundle ekstensi CEP (`CSXS/manifest.xml`, `client/main.js`, `host/json2.jsx`, `host/helpers.jsx`, `host/domains_1_5.jsx`, `host/domains_6_11.jsx`)
+- `src/bridge/localAudit.ts` — Scanner lokal preset `.ffx`, skrip `.jsx`, template Prefs, dan indeks statis `src/data/menuIds.json` (`555` numeric MenuIDs)
+- `src/tools/registerTools.ts` — Registrasi seluruh **105 tool `ae_*`** dengan validasi Zod (termasuk `layerId`/`layerName` + 10 macro tools)
+- `cep/com.ae.mcp.bridge/` — Bundle ekstensi CEP (`CSXS/manifest.xml`, `client/main.js`, `host/json2.jsx`, `host/helpers.jsx`, `host/domains_1_5.jsx`, `host/domains_6_11.jsx`, `host/domains_macros.jsx`)
+- `templates/` — Master `.aep` template siap pakai (`sketch_explainer_9x16_master.aep`)
 - `scripts/install-cep.ps1` — Aktivasi `PlayerDebugMode = "1"` (`CSXS.11`/`12`) & instalasi panel CEP ke `%APPDATA%\Adobe\CEP\extensions\com.ae.mcp.bridge`
-- `scripts/test-mcp.mjs` — Smoke test protokol MCP stdio
+- `scripts/test-mcp.mjs` — Smoke test protokol MCP stdio (verifikasi seluruh 105 tools)
 
 ### Langkah Pemakaian Cepat
 1. **Pasang panel CEP (sudah dijalankan saat setup, bisa diulang kapan saja)**:

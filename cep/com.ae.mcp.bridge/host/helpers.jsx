@@ -1,4 +1,4 @@
-/* Pure ES3 Helpers for AE MCP ExtendScript Host */
+/* Pure ES3 Helpers for AE MCP ExtendScript Host (v2.0 — layerId + Macro Support) */
 var AEMCP = AEMCP || {};
 AEMCP.handlers = AEMCP.handlers || {};
 
@@ -19,6 +19,25 @@ AEMCP.enumName = function (enumObj, numVal) {
     }
   }
   return String(numVal);
+};
+
+AEMCP.hexToRgb = function (hexStr) {
+  if (Array.isArray(hexStr)) return hexStr.slice(0, 3);
+  var s = String(hexStr || "#16161a").replace("#", "");
+  if (s.length === 3) s = s.charAt(0) + s.charAt(0) + s.charAt(1) + s.charAt(1) + s.charAt(2) + s.charAt(2);
+  return [
+    parseInt(s.substring(0, 2), 16) / 255,
+    parseInt(s.substring(2, 4), 16) / 255,
+    parseInt(s.substring(4, 6), 16) / 255
+  ];
+};
+
+AEMCP.hexToRgba = function (hexStr, alpha) {
+  if (Array.isArray(hexStr)) {
+    return hexStr.length >= 4 ? hexStr.slice(0, 4) : [hexStr[0], hexStr[1], hexStr[2], alpha !== undefined ? alpha : 1];
+  }
+  var rgb = AEMCP.hexToRgb(hexStr);
+  return [rgb[0], rgb[1], rgb[2], alpha !== undefined ? alpha : 1];
 };
 
 AEMCP.getComp = function (args) {
@@ -42,7 +61,27 @@ AEMCP.getComp = function (args) {
   throw new Error("No active CompItem and no compId/compName provided.");
 };
 
-AEMCP.getLayer = function (comp, layerIndex) {
+// Supports permanent layerId, layerName, OR 1-based layerIndex!
+AEMCP.getLayer = function (comp, layerIndexOrArgs, maybeLayerId) {
+  var layerId = maybeLayerId;
+  var layerIndex = layerIndexOrArgs;
+  var layerName = null;
+  if (layerIndexOrArgs && typeof layerIndexOrArgs === "object") {
+    layerId = layerIndexOrArgs.layerId;
+    layerIndex = layerIndexOrArgs.layerIndex;
+    layerName = layerIndexOrArgs.layerName;
+  }
+  if (layerId !== undefined && layerId !== null) {
+    for (var i = 1; i <= comp.numLayers; i++) {
+      if (comp.layer(i).id === layerId) return comp.layer(i);
+    }
+    throw new Error("Layer not found for layerId=" + layerId);
+  }
+  if (layerName) {
+    var byN = comp.layers.byName(layerName);
+    if (byN) return byN;
+    throw new Error("Layer not found for layerName=" + layerName);
+  }
   if (layerIndex < 1 || layerIndex > comp.numLayers) {
     throw new Error("layerIndex out of range: " + layerIndex + " (numLayers=" + comp.numLayers + ")");
   }
@@ -81,12 +120,7 @@ AEMCP.serializePropValue = function (val) {
     };
   }
   if (val instanceof TextDocument) {
-    return {
-      __type: "TextDocument",
-      text: val.text,
-      font: val.font,
-      fontSize: val.fontSize
-    };
+    return { __type: "TextDocument", text: val.text, font: val.font, fontSize: val.fontSize };
   }
   if (val instanceof MarkerValue) {
     return {
@@ -120,11 +154,7 @@ AEMCP.inspectPropertyNode = function (prop, depth, maxDepth) {
       if (prop.expressionError) node.expressionError = prop.expressionError;
     }
     if (prop.propertyValueType !== PropertyValueType.NO_VALUE && prop.propertyValueType !== PropertyValueType.CUSTOM_VALUE) {
-      try {
-        node.value = AEMCP.serializePropValue(prop.value);
-      } catch (e) {
-        node.value = null;
-      }
+      try { node.value = AEMCP.serializePropValue(prop.value); } catch (e) { node.value = null; }
     }
   } else if (depth < maxDepth && prop.numProperties > 0) {
     node.children = [];
@@ -137,12 +167,17 @@ AEMCP.inspectPropertyNode = function (prop, depth, maxDepth) {
   return node;
 };
 
+AEMCP._undoDepth = 0;
+
 AEMCP.withUndo = function (label, fn) {
-  app.beginUndoGroup("MCP: " + label);
+  var isOuter = (AEMCP._undoDepth === 0);
+  AEMCP._undoDepth++;
+  if (isOuter) app.beginUndoGroup("MCP: " + label);
   try {
     return fn();
   } finally {
-    app.endUndoGroup();
+    AEMCP._undoDepth--;
+    if (isOuter) app.endUndoGroup();
   }
 };
 

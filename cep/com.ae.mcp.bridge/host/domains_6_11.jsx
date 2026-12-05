@@ -7,7 +7,7 @@
   H.ae_shape_add_element = function (a) {
     return AEMCP.withUndo("shape_add_element", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var parent = (a.parentGroupPath && a.parentGroupPath.length)
         ? AEMCP.resolveProperty(l, a.parentGroupPath)
         : l.property("ADBE Root Vectors Group");
@@ -28,7 +28,7 @@
   H.ae_shape_set_path = function (a) {
     return AEMCP.withUndo("shape_set_path", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var pr = AEMCP.resolveProperty(l, a.propertyPath);
       var sh = new Shape();
       sh.vertices = a.vertices;
@@ -44,7 +44,7 @@
   H.ae_mask_add = function (a) {
     return AEMCP.withUndo("mask_add", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var mp = l.property("ADBE Mask Parade");
       var m = mp.addProperty("ADBE Mask Atom");
       if (a.name) m.name = a.name;
@@ -66,7 +66,7 @@
   H.ae_mask_update = function (a) {
     return AEMCP.withUndo("mask_update", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var m = l.property("ADBE Mask Parade").property(a.maskIndex);
       if (!m) throw new Error("Mask not found at index " + a.maskIndex);
       var p = a.patch || {};
@@ -87,7 +87,7 @@
   H.ae_mask_remove = function (a) {
     return AEMCP.withUndo("mask_remove", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var m = l.property("ADBE Mask Parade").property(a.maskIndex);
       if (!m) throw new Error("Mask not found at index " + a.maskIndex);
       m.remove();
@@ -99,7 +99,7 @@
 
   H.ae_text_get_document = function (a) {
     var c = AEMCP.getComp(a);
-    var l = AEMCP.getLayer(c, a.layerIndex);
+    var l = AEMCP.getLayer(c, a);
     var sp = l.property("ADBE Text Properties").property("ADBE Text Document");
     var td = (a.timeSeconds !== undefined) ? sp.valueAtTime(a.timeSeconds, false) : sp.value;
     return {
@@ -124,7 +124,7 @@
   H.ae_text_set_document = function (a) {
     return AEMCP.withUndo("text_set_document", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var sp = l.property("ADBE Text Properties").property("ADBE Text Document");
       var td = (a.timeSeconds !== undefined) ? sp.valueAtTime(a.timeSeconds, false) : sp.value;
       var fields = ["text", "font", "fontSize", "applyFill", "fillColor", "applyStroke", "strokeColor", "strokeWidth", "strokeOverFill", "leading", "autoLeading", "tracking", "baselineShift", "fauxBold", "fauxItalic", "allCaps", "smallCaps", "boxTextSize"];
@@ -145,7 +145,7 @@
   H.ae_text_set_range_style = function (a) {
     return AEMCP.withUndo("text_set_range_style", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var sp = l.property("ADBE Text Properties").property("ADBE Text Document");
       var td = sp.value;
       var rng = td.characterRange(a.start, a.end);
@@ -163,7 +163,7 @@
   H.ae_text_add_animator = function (a) {
     return AEMCP.withUndo("text_add_animator", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var anims = l.property("ADBE Text Properties").property("ADBE Text Animators");
       var anim = anims.addProperty("ADBE Text Animator");
       if (a.animatorName) anim.name = a.animatorName;
@@ -189,7 +189,7 @@
   H.ae_effect_add = function (a) {
     return AEMCP.withUndo("effect_add", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var ep = l.property("ADBE Effect Parade");
       if (!ep.canAddProperty(a.matchName)) {
         throw new Error("Effect cannot be added to this layer (invalid or unavailable matchName): " + a.matchName);
@@ -215,7 +215,7 @@
 
   H.ae_effect_list_on_layer = function (a) {
     var c = AEMCP.getComp(a);
-    var l = AEMCP.getLayer(c, a.layerIndex);
+    var l = AEMCP.getLayer(c, a);
     var ep = l.property("ADBE Effect Parade");
     var list = [];
     for (var i = 1; i <= ep.numProperties; i++) {
@@ -242,7 +242,7 @@
   H.ae_effect_set_parameters = function (a) {
     return AEMCP.withUndo("effect_set_parameters", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var ef = l.property("ADBE Effect Parade").property(a.effectIndex);
       if (!ef) throw new Error("Effect not found at index " + a.effectIndex);
       var updated = [];
@@ -267,7 +267,7 @@
   H.ae_effect_set_dropdown_items = function (a) {
     return AEMCP.withUndo("effect_set_dropdown_items", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var ef = l.property("ADBE Effect Parade").property(a.effectIndex);
       if (!ef) throw new Error("Effect not found at index " + a.effectIndex);
       var menuProp = ef.property(1);
@@ -279,7 +279,7 @@
   H.ae_effect_manage = function (a) {
     return AEMCP.withUndo("effect_manage", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var ef = l.property("ADBE Effect Parade").property(a.effectIndex);
       if (!ef) throw new Error("Effect not found at index " + a.effectIndex);
       if (a.action === "toggle") ef.enabled = !!a.enabled;
@@ -294,7 +294,7 @@
   H.ae_preset_apply_or_save = function (a) {
     return AEMCP.withUndo("preset_apply_or_save", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var f = new File(a.presetPath);
       if (a.action === "apply") {
         if (!f.exists) throw new Error("Preset file not found: " + a.presetPath);
@@ -311,7 +311,7 @@
   H.ae_expression_set = function (a) {
     return AEMCP.withUndo("expression_set", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var pr = AEMCP.resolveProperty(l, a.propertyPath);
       if (!pr.canSetExpression) throw new Error("Property does not support expressions.");
       pr.expression = String(a.expression || "");
@@ -322,7 +322,7 @@
 
   H.ae_expression_get = function (a) {
     var c = AEMCP.getComp(a);
-    var l = AEMCP.getLayer(c, a.layerIndex);
+    var l = AEMCP.getLayer(c, a);
     var pr = AEMCP.resolveProperty(l, a.propertyPath);
     return {
       canSetExpression: pr.canSetExpression,

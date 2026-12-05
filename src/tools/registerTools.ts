@@ -33,6 +33,13 @@ const compRef = {
   compName: z.string().optional().describe("Nama CompItem (opsional)"),
 };
 
+const layerRef = {
+  ...compRef,
+  layerIndex: z.number().optional().describe("Indeks 1-based layer (opsional jika layerId/layerName diberikan)"),
+  layerId: z.number().optional().describe("ID permanen layer — direkomendasikan agar kebal pergeseran indeks"),
+  layerName: z.string().optional().describe("Nama exact layer (opsional)"),
+};
+
 const propPathSchema = z
   .array(z.union([z.string(), z.number()]))
   .describe("Path segmen properti (matchName, nama, atau indeks 1-based)");
@@ -361,9 +368,9 @@ export function registerAllTools(server: McpServer) {
     zRotation: z.number().optional(),
     opacity: z.number().optional(),
   });
-  registerCepTool(server, "ae_layer_set_parent_and_matte", "Atur Parenting dan Track Matte layer", {
-    ...compRef,
-    layerIndex: z.number(),
+  registerCepTool(server, "ae_layer_set_parent_and_matte", "Atur Parenting (via layerId/layerIndex) dan Track Matte layer", {
+    ...layerRef,
+    parentLayerId: z.number().nullable().optional(),
     parentLayerIndex: z.number().nullable().optional(),
     withJump: z.boolean().optional(),
     trackMatteLayerIndex: z.number().nullable().optional(),
@@ -762,4 +769,183 @@ export function registerAllTools(server: McpServer) {
     launchIfNeeded: z.boolean().optional(),
     timeoutMs: z.number().optional(),
   });
+
+  // ===================== DOMAIN 12: HIGH-LEVEL PRODUCTION MACROS (v2.0 — 10 TOOLS) =====================
+  registerCepTool(
+    server,
+    "ae_batch_execute",
+    "Eksekusi banyak perintah MCP dalam 1 round-trip CEP + 1 atomic Undo Group (mendukung referensi '$prev.id' / '$0.id')",
+    {
+      undoLabel: z.string().optional(),
+      steps: z.array(z.object({ command: z.string(), args: z.record(z.unknown()).optional() })),
+    }
+  );
+
+  registerCepTool(
+    server,
+    "ae_sketch_create_paper_bg",
+    "Buat latar kertas kotak-kotak (#eee8dd, 80px grid) dengan 2D parallax drift (9:16 Reels / 16:9 Doc)",
+    {
+      ...compRef,
+      name: z.string().optional(),
+      paperColor: z.string().optional(),
+      gridSize: z.number().optional(),
+      borderWidth: z.number().optional(),
+      gridColor: z.string().optional(),
+      gridOpacity: z.number().optional(),
+      parallax: z.boolean().optional(),
+      driftX: z.number().optional(),
+      driftY: z.number().optional(),
+      moveToBottom: z.boolean().optional(),
+    }
+  );
+
+  registerCepTool(
+    server,
+    "ae_sketch_create_banner",
+    "Buat banner hand-drawn (Body di atas Shadow, auto-width padding, outline #16161a, tilt, pop-in Easy Ease)",
+    {
+      ...compRef,
+      name: z.string().optional(),
+      text: z.string(),
+      x: z.number().optional(),
+      y: z.number().optional(),
+      width: z.number().optional(),
+      minWidth: z.number().optional(),
+      height: z.number().optional(),
+      radius: z.number().optional(),
+      backgroundColor: z.string().optional(),
+      textColor: z.string().optional(),
+      strokeColor: z.string().optional(),
+      strokeWidth: z.number().optional(),
+      fontSize: z.number().optional(),
+      font: z.string().optional(),
+      rotateDeg: z.number().optional(),
+      inPoint: z.number().optional(),
+      outPoint: z.number().optional(),
+      popIn: z.boolean().optional(),
+      popAtSec: z.number().optional(),
+    }
+  );
+
+  registerCepTool(
+    server,
+    "ae_sketch_create_stage_shelf",
+    "Buat rak kayu + whiteboard stage (#faf6ee) dengan animasi SquashLand 0-offset & DustPuffs opsional",
+    {
+      ...compRef,
+      nullName: z.string().optional(),
+      x: z.number().optional(),
+      cardWidth: z.number().optional(),
+      cardHeight: z.number().optional(),
+      cardY: z.number().optional(),
+      shelfY: z.number().optional(),
+      shelfWidth: z.number().optional(),
+      duration: z.number().optional(),
+      dropStartSec: z.number().optional(),
+      dropDistance: z.number().optional(),
+      animateSquashLand: z.boolean().optional(),
+      dustPuffs: z.boolean().optional(),
+    }
+  );
+
+  registerCepTool(
+    server,
+    "ae_sketch_add_line_boil",
+    "Tambahkan efek Hand-Drawn Line Boil 6fps (Turbulent Displace) + Camera Breathe opsional pada layer/pre-comp",
+    {
+      ...layerRef,
+      amount: z.number().optional(),
+      size: z.number().optional(),
+      boilFps: z.number().optional(),
+      cameraBreathe: z.boolean().optional(),
+      breatheBase: z.number().optional(),
+      breatheAmp: z.number().optional(),
+      breatheFreq: z.number().optional(),
+    }
+  );
+
+  registerCepTool(
+    server,
+    "ae_sketch_add_highlighter_wipe",
+    "Tambahkan transisi diagonal Highlighter Wipe (-78° Linear Wipe + bar stabilo 12° berborder tinta)",
+    {
+      ...layerRef,
+      startSec: z.number().optional(),
+      durationSec: z.number().optional(),
+      color: z.string().optional(),
+      barName: z.string().optional(),
+    }
+  );
+
+  registerCepTool(
+    server,
+    "ae_sketch_create_karaoke_captions",
+    "Bangun pre-comp CaptionPill karaoke 1:1 per-kata (abu-abu -> tinta + stabilo kuning #fbc50f dari timestamp Whisper)",
+    {
+      ...compRef,
+      compName: z.string().optional(),
+      parentFolderId: z.number().optional(),
+      font: z.string().optional(),
+      fontSize: z.number().optional(),
+      pillY: z.number().optional(),
+      inkColor: z.string().optional(),
+      upcomingColor: z.string().optional(),
+      highlightColor: z.string().optional(),
+      chunks: z.array(
+        z.object({
+          startSec: z.number(),
+          endSec: z.number(),
+          words: z.array(z.object({ text: z.string(), atSec: z.number(), highlight: z.boolean().optional() })),
+        })
+      ),
+    }
+  );
+
+  registerCepTool(
+    server,
+    "ae_sketch_create_chart",
+    "Bangun grafik garis Trim Paths (dengan titik ujung & tag) atau diagram batang bertumpuk animasi langsung di AE",
+    {
+      ...compRef,
+      chartType: z.enum(["line", "bar"]),
+      x: z.number().optional(),
+      y: z.number().optional(),
+      parentLayerId: z.number().optional(),
+      xAxisLabel: z.string().optional(),
+      series: z.array(z.record(z.unknown())).optional(),
+      bars: z.array(z.record(z.unknown())).optional(),
+    }
+  );
+
+  registerCepTool(
+    server,
+    "ae_doc_stabilo_follow_cam",
+    "Buat kliping editorial 16:9 ala Vox/Johnny Harris dengan Stabilo Sweep (Multiply) + 2.5D macro Follow-Cam kiri->kanan",
+    {
+      ...compRef,
+      name: z.string().optional(),
+      headline: z.string(),
+      sourceCitation: z.string().optional(),
+      stabiloColor: z.string().optional(),
+      cardWidth: z.number().optional(),
+      cardHeight: z.number().optional(),
+      fontSize: z.number().optional(),
+      font: z.string().optional(),
+      tiltX: z.number().optional(),
+      inPoint: z.number().optional(),
+      durationSec: z.number().optional(),
+    }
+  );
+
+  registerCepTool(
+    server,
+    "ae_qa_render_stills_batch",
+    "Render banyak frame verifikasi PNG sekaligus dalam 1 panggilan untuk Visual QA Gate wajib",
+    {
+      ...compRef,
+      draft: z.boolean().optional(),
+      stills: z.array(z.object({ name: z.string().optional(), timeSeconds: z.number(), outputPath: z.string() })),
+    }
+  );
 }

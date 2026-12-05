@@ -1,7 +1,7 @@
 {
   "name": "ae-mcp-server",
-  "version": "1.0.0",
-  "description": "MCP Server untuk Adobe After Effects 2024 (v24.6.1.2) — Dual-Channel Hybrid (CEP Live + aerender/AfterFX.com Headless CLI) dengan 85 tool ae_*",
+  "version": "2.0.0",
+  "description": "MCP Server v2.0 untuk Adobe After Effects 2024 (v24.6.1.2) — 105 Tools (95 Core + 10 Production Macros, layerId, Batch Execute, CEP Live + Headless CLI)",
   "type": "module",
   "main": "dist/index.js",
   "bin": {

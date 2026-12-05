@@ -16,8 +16,8 @@ await client.connect(transport);
 
 const { tools } = await client.listTools();
 console.log(`Registered MCP tools: ${tools.length}`);
-if (tools.length !== 95) {
-  throw new Error(`Expected 95 tools, got ${tools.length}`);
+if (tools.length !== 105) {
+  throw new Error(`Expected 105 tools, got ${tools.length}`);
 }
 
 const callAndParse = async (name, args) => {

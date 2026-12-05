@@ -723,7 +723,7 @@
   H.ae_layer_update_switches = function (a) {
     return AEMCP.withUndo("layer_update_switches", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var p = a.patch || {};
       var updated = [];
       var simple = ["name", "inPoint", "outPoint", "startTime", "stretch", "enabled", "solo", "shy", "locked", "label", "comment", "threeDLayer", "adjustmentLayer", "guideLayer", "environmentLayer", "motionBlur", "collapseTransformation", "audioEnabled", "timeRemapEnabled"];
@@ -743,7 +743,7 @@
   H.ae_layer_set_transform = function (a) {
     return AEMCP.withUndo("layer_set_transform", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var tr = l.property("ADBE Transform Group");
       var map = [
         ["anchorPoint", "ADBE Anchor Point"],
@@ -773,8 +773,12 @@
   H.ae_layer_set_parent_and_matte = function (a) {
     return AEMCP.withUndo("layer_set_parent_and_matte", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
-      if (a.parentLayerIndex !== undefined) {
+      var l = AEMCP.getLayer(c, a);
+      if (a.parentLayerId !== undefined) {
+        var pById = (a.parentLayerId === null) ? null : AEMCP.getLayer(c, null, a.parentLayerId);
+        if (a.withJump && typeof l.setParentWithJump === "function") l.setParentWithJump(pById);
+        else l.parent = pById;
+      } else if (a.parentLayerIndex !== undefined) {
         var parentLayer = (a.parentLayerIndex === null) ? null : AEMCP.getLayer(c, a.parentLayerIndex);
         if (a.withJump && typeof l.setParentWithJump === "function") l.setParentWithJump(parentLayer);
         else l.parent = parentLayer;
@@ -799,7 +803,7 @@
   H.ae_layer_reorder_duplicate_copy = function (a) {
     return AEMCP.withUndo("layer_reorder_duplicate_copy", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       if (a.action === "move_top") { l.moveToBeginning(); return { newIndex: l.index }; }
       if (a.action === "move_bottom") { l.moveToEnd(); return { newIndex: l.index }; }
       if (a.action === "move_before") { l.moveBefore(AEMCP.getLayer(c, a.targetLayerIndex)); return { newIndex: l.index }; }
@@ -822,7 +826,7 @@
 
   H.ae_layer_geometry_and_scene = function (a) {
     var c = AEMCP.getComp(a);
-    var l = AEMCP.getLayer(c, a.layerIndex);
+    var l = AEMCP.getLayer(c, a);
     if (a.action === "source_rect") {
       var r = l.sourceRectAtTime(a.timeSeconds || 0, !!a.extents);
       return { result: { top: r.top, left: r.left, width: r.width, height: r.height } };
@@ -862,7 +866,7 @@
 
   H.ae_property_inspect_tree = function (a) {
     var c = AEMCP.getComp(a);
-    var l = AEMCP.getLayer(c, a.layerIndex);
+    var l = AEMCP.getLayer(c, a);
     var root = (a.propertyPath && a.propertyPath.length) ? AEMCP.resolveProperty(l, a.propertyPath) : l;
     var maxDepth = (a.maxDepth !== undefined) ? a.maxDepth : 3;
     return { tree: AEMCP.inspectPropertyNode(root, 0, maxDepth) };
@@ -870,7 +874,7 @@
 
   H.ae_property_get_value = function (a) {
     var c = AEMCP.getComp(a);
-    var l = AEMCP.getLayer(c, a.layerIndex);
+    var l = AEMCP.getLayer(c, a);
     var pr = AEMCP.resolveProperty(l, a.propertyPath);
     var val = (a.timeSeconds !== undefined) ? pr.valueAtTime(a.timeSeconds, !!a.preExpression) : pr.value;
     var res = {
@@ -896,7 +900,7 @@
   H.ae_property_set_value = function (a) {
     return AEMCP.withUndo("property_set_value", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var pr = AEMCP.resolveProperty(l, a.propertyPath);
       if (a.timeSeconds !== undefined) pr.setValueAtTime(a.timeSeconds, a.value);
       else pr.setValue(a.value);
@@ -907,7 +911,7 @@
   H.ae_property_set_keyframes_batch = function (a) {
     return AEMCP.withUndo("property_set_keyframes_batch", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var pr = AEMCP.resolveProperty(l, a.propertyPath);
       pr.setValuesAtTimes(a.times, a.values);
       return { numKeys: pr.numKeys };
@@ -917,7 +921,7 @@
   H.ae_property_remove_keyframes = function (a) {
     return AEMCP.withUndo("property_remove_keyframes", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var pr = AEMCP.resolveProperty(l, a.propertyPath);
       var removed = 0;
       if (a.removeAll) {
@@ -933,7 +937,7 @@
   H.ae_property_set_interpolation = function (a) {
     return AEMCP.withUndo("property_set_interpolation", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var pr = AEMCP.resolveProperty(l, a.propertyPath);
       var inT = AEMCP.resolveEnum(KeyframeInterpolationType, a.inType, KeyframeInterpolationType.BEZIER);
       var outT = AEMCP.resolveEnum(KeyframeInterpolationType, a.outType || a.inType, inT);
@@ -945,7 +949,7 @@
   H.ae_property_set_temporal_ease = function (a) {
     return AEMCP.withUndo("property_set_temporal_ease", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var pr = AEMCP.resolveProperty(l, a.propertyPath);
       var inArr = [], outArr = [];
       for (var i = 0; i < a.inEase.length; i++) inArr.push(new KeyframeEase(a.inEase[i].speed, a.inEase[i].influence));
@@ -961,7 +965,7 @@
   H.ae_property_set_spatial_tangents = function (a) {
     return AEMCP.withUndo("property_set_spatial_tangents", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var pr = AEMCP.resolveProperty(l, a.propertyPath);
       if (a.inTangent || a.outTangent) {
         pr.setSpatialTangentsAtKey(a.keyIndex, a.inTangent || [0, 0], a.outTangent || [0, 0]);
@@ -976,7 +980,7 @@
   H.ae_property_separate_dimensions = function (a) {
     return AEMCP.withUndo("property_separate_dimensions", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var pr = AEMCP.resolveProperty(l, a.propertyPath);
       pr.dimensionsSeparated = !!a.separated;
       return { dimensionsSeparated: pr.dimensionsSeparated };
@@ -986,7 +990,7 @@
   H.ae_property_add_to_essential_graphics = function (a) {
     return AEMCP.withUndo("add_to_essential_graphics", function () {
       var c = AEMCP.getComp(a);
-      var l = AEMCP.getLayer(c, a.layerIndex);
+      var l = AEMCP.getLayer(c, a);
       var pr = AEMCP.resolveProperty(l, a.propertyPath);
       var added = pr.addToMotionGraphicsTemplateAs(c, a.controllerName || pr.name);
       return { added: added, controllerCount: c.motionGraphicsTemplateControllerCount };
