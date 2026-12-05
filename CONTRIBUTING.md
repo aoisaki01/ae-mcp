@@ -1,14 +1,12 @@
-# Contributing to `ae-mcp`
+# Contributing to ae-mcp
 
-Terima kasih sudah berkontribusi di **AE MCP Server** untuk Adobe After Effects 2024!
+## Prerequisites
 
-## Prasyarat Lokal
+- Windows 10 or 11 (x64) with Adobe After Effects 2024 (`v24.6.x`)
+- Node.js 20 or newer
+- PowerShell (for the CEP installer script)
 
-- **Windows 10/11 (x64)** dengan **Adobe After Effects 2024** (`v24.6.x`)
-- **Node.js `>= 20`** (`npm`)
-- PowerShell (untuk memasang ekstensi CEP)
-
-## Setup Development
+## Local setup
 
 ```powershell
 git clone https://github.com/aoisaki01/ae-mcp.git
@@ -19,26 +17,28 @@ npm run install:cep
 npm run test:smoke
 ```
 
-## Aturan Wajib ExtendScript (ES3)
+## ExtendScript ES3 rules
 
-Seluruh berkas di `cep/com.ae.mcp.bridge/host/*.jsx` dieksekusi oleh `extendscript.dll` (**ECMAScript 3**):
+Everything under `cep/com.ae.mcp.bridge/host/*.jsx` runs inside `extendscript.dll`, which is ECMAScript 3. Follow these rules when editing host files:
 
-1. **Jangan gunakan sintaks ES6+** (`const`, `let`, arrow function `=>`, template literal, destructuring, `Object.keys`, `Array.prototype.map/forEach`, `String.prototype.trim`). Gunakan `var`, `function`, dan loop `for`.
-2. **Gunakan `JSON.parse` / `JSON.stringify`** hanya karena `json2.jsx` sudah dimuat di awal.
-3. **Setiap mutasi DOM wajib dibungkus `AEMCP.withUndo(label, fn)`** agar seluruh operasi bisa di-undo dalam 1 klik (`Ctrl+Z`).
-4. **Selalu dukung `layerId`** melalui `AEMCP.getLayer(comp, args)` — hindari bergantung hanya pada `layerIndex` karena penambahan layer baru selalu menggeser indeks layer lama `+1`.
-5. **Reset Character Panel state saat membuat Text Layer**: selalu set `baselineShift = 0`, `fauxBold = false`, `fauxItalic = false`, dan nama font PostScript Windows yang terverifikasi (`SegoeUIBlack`, `ComicSansMS-Bold`, `Roboto-Bold`).
-6. **Shape Group Paint Order**: tambahkan grup `"Body"` sebelum `"Shadow"` agar shadow dirender di belakang body.
-7. **Headless `-noui` Mode**: `AfterFX.com -noui -m -s` sudah membuka `app.project` kosong saat boot — jangan memanggil `app.newProject()` di dalam skrip headless.
+1. Avoid ES6+ syntax (`const`, `let`, arrow functions, template literals, destructuring, `Object.keys`, `Array.prototype.map`, `Array.prototype.forEach`, `String.prototype.trim`). Stick to `var`, `function`, and standard `for` loops.
+2. `JSON.parse` and `JSON.stringify` are available only because `json2.jsx` loads first.
+3. Wrap every DOM mutation in `AEMCP.withUndo(label, fn)` so `Ctrl+Z` reverts the whole call cleanly.
+4. Accept `layerId` through `AEMCP.getLayer(comp, args)` on any layer-targeting handler. Relying only on `layerIndex` breaks whenever a new layer gets inserted at index 1.
+5. Reset `baselineShift = 0`, `fauxBold = false`, and `fauxItalic = false` when creating text layers so old Character Panel state does not leak into generated comps. Use verified Windows PostScript names (`SegoeUIBlack`, `ComicSansMS-Bold`, `Roboto-Bold`).
+6. In shape layers, add the `Body` vector group before `Shadow` because After Effects paints groups top to bottom.
+7. In headless scripts run via `AfterFX.com -noui -m -s`, never call `app.newProject()`. Headless boot already opens an empty project, and calling `app.newProject()` causes After Effects to exit with code 1.
 
-## Alur Menambah Tool Baru
+## Adding a new tool
 
-1. Implementasikan handler ES3 di `cep/com.ae.mcp.bridge/host/` (`domains_1_5.jsx`, `domains_6_11.jsx`, atau `domains_macros.jsx`).
-2. Daftarkan skema Zod & metadata tool di `src/tools/registerTools.ts`.
-3. Sinkronkan bundle CEP dan verifikasi:
-   ```powershell
-   npm run build
-   npm run install:cep
-   npm run test:smoke
-   ```
-4. Jika menambah/mengubah macro visual, wajib render frame verifikasi via `ae_qa_render_stills_batch` sebelum membuka Pull Request.
+1. Add the ES3 handler in `cep/com.ae.mcp.bridge/host/` (`domains_1_5.jsx`, `domains_6_11.jsx`, or `domains_macros.jsx`).
+2. Register the Zod schema and handler mapping in `src/tools/registerTools.ts`.
+3. Rebuild, sync the CEP bundle, and run the smoke test:
+
+```powershell
+npm run build
+npm run install:cep
+npm run test:smoke
+```
+
+4. If the change affects visual output, render verification stills with `ae_qa_render_stills_batch` and inspect them before opening a pull request.
