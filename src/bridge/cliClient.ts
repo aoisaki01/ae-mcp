@@ -151,19 +151,24 @@ export async function runHeadlessJsx(params: {
   const wrapperFile = path.join(tmpDir, `ae_mcp_run_${id}.jsx`);
 
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
-  const json2Path = path.resolve(__dirname, "../../cep/com.ae.mcp.bridge/host/json2.jsx").replace(/\\/g, "\\\\");
-  const outEsc = outFile.replace(/\\/g, "\\\\");
-  const inEsc = inFile.replace(/\\/g, "\\\\");
+  const hostDir = path.resolve(__dirname, "../../cep/com.ae.mcp.bridge/host").replace(/\\/g, "/");
+  const outEsc = outFile.replace(/\\/g, "/");
+  const inEsc = inFile.replace(/\\/g, "/");
+  const wrapperPosix = wrapperFile.replace(/\\/g, "/");
 
   fs.writeFileSync(inFile, JSON.stringify(params.inputPayload ?? {}), "utf8");
 
   const body = params.scriptPath
-    ? `$.evalFile(new File("${params.scriptPath.replace(/\\/g, "\\\\")}"));`
+    ? `return $.evalFile(new File("${params.scriptPath.replace(/\\/g, "/")}"));`
     : String(params.jsxCode || "");
 
   const wrapper = [
-    `$.evalFile(new File("${json2Path}"));`,
-    `var __inF = new File("${inEsc}"); __inF.open("r"); var AEMCP_INPUT = JSON.parse(__inF.read()); __inF.close();`,
+    `$.evalFile(new File("${hostDir}/json2.jsx"));`,
+    `$.evalFile(new File("${hostDir}/helpers.jsx"));`,
+    `$.evalFile(new File("${hostDir}/domains_1_5.jsx"));`,
+    `$.evalFile(new File("${hostDir}/domains_6_11.jsx"));`,
+    `$.evalFile(new File("${hostDir}/domains_macros.jsx"));`,
+    `var __inF = new File("${inEsc}"); __inF.open("r"); __inF.encoding = "UTF-8"; var AEMCP_INPUT = JSON.parse(__inF.read()); __inF.close();`,
     `var __res = { ok: true, data: null };`,
     `try {`,
     `  app.beginSuppressDialogs();`,
@@ -172,7 +177,7 @@ export async function runHeadlessJsx(params: {
     `  __res = { ok: false, error: { name: e.name, message: e.message, line: e.line } };`,
     `} finally {`,
     `  try { app.endSuppressDialogs(false); } catch (e2) {}`,
-    `  var __outF = new File("${outEsc}"); __outF.open("w"); __outF.write(JSON.stringify(__res)); __outF.close();`,
+    `  var __outF = new File("${outEsc}"); __outF.open("w"); __outF.encoding = "UTF-8"; __outF.write(JSON.stringify(__res)); __outF.close();`,
     `  app.quit();`,
     `}`,
   ].join("\n");
@@ -181,9 +186,11 @@ export async function runHeadlessJsx(params: {
 
   const started = Date.now();
   return new Promise((resolve) => {
-    const child = spawn(cfg.afterFxComPath, ["-noui", "-m", "-noerr", "-ro", wrapperFile], {
-      windowsHide: true,
-    });
+    const child = spawn(
+      cfg.afterFxComPath,
+      ["-noui", "-m", "-s", `try{$.evalFile(new File("${wrapperPosix}"));}catch(e){app.quit();}`],
+      { windowsHide: true }
+    );
     let stderr = "";
     const timer = setTimeout(() => {
       try { child.kill(); } catch {}

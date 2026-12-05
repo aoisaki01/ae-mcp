@@ -665,9 +665,14 @@
       var c = AEMCP.getComp(a);
       var l = a.boxSize ? c.layers.addBoxText(a.boxSize, a.text || "") : c.layers.addText(a.text || "");
       if (a.name) l.name = a.name;
-      if (a.fontSize || a.font || a.fillColor) {
+      if (a.fontSize || a.font || a.fillColor || a.resetCharacter !== false) {
         var sp = l.property("ADBE Text Properties").property("ADBE Text Document");
         var td = sp.value;
+        if (a.resetCharacter !== false) {
+          td.baselineShift = 0;
+          td.fauxBold = false;
+          td.fauxItalic = false;
+        }
         if (a.fontSize) td.fontSize = a.fontSize;
         if (a.font) td.font = a.font;
         if (a.fillColor) { td.applyFill = true; td.fillColor = a.fillColor; }

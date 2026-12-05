@@ -61,6 +61,7 @@
     td.applyStroke = false;
     td.fauxBold = false;
     td.fauxItalic = false;
+    td.baselineShift = 0;
     td.justification = ParagraphJustification.CENTER_JUSTIFY;
     td.tracking = opts.tracking !== undefined ? opts.tracking : 10;
     sp.setValue(td);
@@ -136,6 +137,7 @@
       var solid = c.layers.addSolid(AEMCP.hexToRgb(a.paperColor || "#eee8dd"), a.name || "Graph Paper BG", c.width, c.height, c.pixelAspect, dur);
       var grid = solid.property("ADBE Effect Parade").addProperty("ADBE Grid");
       var gSize = a.gridSize || 80;
+      grid.property("Size From").setValue(1);
       grid.property("Anchor").setValue([0, 0]);
       grid.property("Corner").setValue([gSize, gSize]);
       grid.property("Border").setValue(a.borderWidth || 2);
@@ -146,6 +148,7 @@
         var px = a.driftX !== undefined ? a.driftX : 12;
         var py = a.driftY !== undefined ? a.driftY : 8;
         grid.property("Anchor").expression = "[time * " + px + ", time * " + py + "];";
+        grid.property("Corner").expression = "[time * " + px + " + " + gSize + ", time * " + py + " + " + gSize + "];";
       }
       if (a.moveToBottom !== false) solid.moveToEnd();
       return { id: solid.id, index: solid.index, name: solid.name };
@@ -329,7 +332,7 @@
     return AEMCP.withUndo("sketch_create_karaoke_captions", function () {
       var mainComp = AEMCP.getComp(a);
       var chunks = a.chunks || [];
-      var font = a.font || "SegoeUI-Black";
+      var font = a.font || "SegoeUIBlack";
       var fontSize = a.fontSize || 40;
       var pillY = a.pillY !== undefined ? a.pillY : 345;
       var inkRgba = AEMCP.hexToRgba(a.inkColor || "#16161a");
@@ -340,6 +343,24 @@
       if (a.parentFolderId) folder = app.project.itemByID(a.parentFolderId);
       var capComp = app.project.items.addComp(a.compName || "CaptionPill_Karaoke", mainComp.width, 220, 1, mainComp.duration, mainComp.frameRate);
       if (folder && folder instanceof FolderItem) capComp.parentFolder = folder;
+
+      var pillCenterY = 105;
+
+      // Measure a clean reference capital letter with baselineShift=0 so ALL words share
+      // the exact same optical vertical center & rock-solid horizontal typographic baseline!
+      var refL = capComp.layers.addText("H");
+      var refSp = refL.property("ADBE Text Properties").property("ADBE Text Document");
+      var refTd = refSp.value;
+      refTd.font = font;
+      refTd.fontSize = fontSize;
+      refTd.baselineShift = 0;
+      refTd.fauxBold = false;
+      refTd.fauxItalic = false;
+      refTd.justification = ParagraphJustification.LEFT_JUSTIFY;
+      refSp.setValue(refTd);
+      var refRect = refL.sourceRectAtTime(0, false);
+      var capMidY = refRect.top + refRect.height / 2;
+      refL.remove();
 
       for (var ci = 0; ci < chunks.length; ci++) {
         var ch = chunks[ci];
@@ -362,11 +383,12 @@
           td.applyStroke = false;
           td.fauxBold = false;
           td.fauxItalic = false;
+          td.baselineShift = 0;
           td.justification = ParagraphJustification.LEFT_JUSTIFY;
           sp.setValue(td);
 
           var rect = wl.sourceRectAtTime(Math.min(cStart + 0.05, capComp.duration - 0.05), false);
-          var padX = w.highlight ? 20 : 4;
+          var padX = w.highlight ? 22 : 4;
           measured.push({ layer: wl, rect: rect, padX: padX, word: w });
         }
 
@@ -374,26 +396,33 @@
         var totalW = 0;
         for (var mi = 0; mi < measured.length; mi++) totalW += measured[mi].rect.width + measured[mi].padX;
         totalW += gap * Math.max(0, measured.length - 1);
-        var pillW = Math.min(990, Math.max(240, Math.round(totalW + 64)));
+
+        // Auto-fit scale if a chunk is wider than 900px
+        var rowScale = totalW > 900 ? (900 / totalW) : 1.0;
+        var scaledTotalW = totalW * rowScale;
+        var pillW = Math.min(990, Math.max(240, Math.round(scaledTotalW + 76)));
 
         var pillBg = createBoxLayer(capComp, {
           name: "PillBG_C" + (ci + 1),
-          x: capComp.width / 2, y: 105, w: pillW, h: 92, r: 28,
+          x: capComp.width / 2, y: pillCenterY, w: pillW, h: 94, r: 28,
           fill: "#faf6ee", stroke: "#16161a", strokeW: 5, shadow: true, shadowOff: [8, 8],
           inT: cStart, outT: cEnd
         });
         pillBg.moveToEnd();
 
-        var curX = capComp.width / 2 - totalW / 2;
+        var curX = capComp.width / 2 - scaledTotalW / 2;
         for (var j = 0; j < measured.length; j++) {
           var it = measured[j];
-          var slotW = it.rect.width + it.padX;
+          var slotW = (it.rect.width + it.padX) * rowScale;
           var centerX = curX + slotW / 2;
-          curX += slotW + gap;
+          curX += slotW + gap * rowScale;
 
           var tr = it.layer.property("ADBE Transform Group");
-          tr.property("ADBE Anchor Point").setValue([it.rect.left + it.rect.width / 2, it.rect.top + it.rect.height / 2]);
-          tr.property("ADBE Position").setValue([centerX, 105]);
+          tr.property("ADBE Anchor Point").setValue([it.rect.left + it.rect.width / 2, capMidY]);
+          tr.property("ADBE Position").setValue([centerX, pillCenterY]);
+          if (rowScale < 1.0) {
+            tr.property("ADBE Scale").setValue([rowScale * 100, rowScale * 100]);
+          }
           it.layer.inPoint = cStart;
           it.layer.outPoint = cEnd;
 
@@ -404,7 +433,7 @@
           if (it.word.highlight) {
             var hl = createBoxLayer(capComp, {
               name: "HL_C" + (ci + 1) + "_W" + (j + 1),
-              x: centerX, y: 105, w: Math.round(it.rect.width + 22), h: 58, r: 12,
+              x: centerX, y: pillCenterY, w: Math.round((it.rect.width + 22) * rowScale), h: Math.round(fontSize * rowScale * 1.44), r: 12,
               fill: hlHex, strokeW: 0, shadow: false,
               inT: it.word.atSec, outT: cEnd
             });
@@ -604,7 +633,7 @@
 
       var txt = createCenteredText(c, {
         name: "Editorial Headline", text: a.headline, x: c.width / 2, y: c.height / 2,
-        size: a.fontSize || 62, color: "#16161a", font: a.font || "SegoeUI-Black",
+        size: a.fontSize || 62, color: "#16161a", font: a.font || "SegoeUIBlack",
         inT: inT, outT: outT
       });
       txt.threeDLayer = true;
@@ -637,13 +666,41 @@
   H.ae_qa_render_stills_batch = function (a) {
     var c = AEMCP.getComp(a);
     var stills = a.stills || [];
+    var waitMs = a.maxWaitPerStillMs || 15000;
     var out = [];
     for (var i = 0; i < stills.length; i++) {
       var s = stills[i];
       var f = new File(s.outputPath);
+      if (f.exists) { try { f.remove(); } catch (eRm) {} }
+      c.time = s.timeSeconds;
       if (a.draft && typeof c.saveDraftFrameToPng === "function") c.saveDraftFrameToPng(s.timeSeconds, f);
       else c.saveFrameToPng(s.timeSeconds, f);
-      out.push({ name: s.name || ("still_" + i), timeSeconds: s.timeSeconds, outputPath: f.fsName });
+      // Wait for AE's async PNG flush to finish before requesting next frame / quitting!
+      var waited = 0;
+      var lastLen = -1;
+      var stableCount = 0;
+      while (waited < waitMs) {
+        $.sleep(100);
+        waited += 100;
+        var chkF = new File(s.outputPath);
+        if (chkF.exists && chkF.length > 0) {
+          if (chkF.length === lastLen) {
+            stableCount++;
+            if (stableCount >= 2) break;
+          } else {
+            lastLen = chkF.length;
+            stableCount = 0;
+          }
+        }
+      }
+      var finalF = new File(s.outputPath);
+      out.push({
+        name: s.name || ("still_" + i),
+        timeSeconds: s.timeSeconds,
+        outputPath: finalF.fsName,
+        exists: finalF.exists,
+        bytes: finalF.exists ? finalF.length : 0
+      });
     }
     return { compName: c.name, renderedCount: out.length, stills: out };
   };
