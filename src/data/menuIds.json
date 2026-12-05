@@ -1,0 +1,3887 @@
+[
+  {
+    "id": 256,
+    "group": "0001",
+    "key": "$$$/AE/MenuID/0001/AboutAfterEffects_256",
+    "label": "About After Effects...",
+    "rawLabel": "About After Effects..."
+  },
+  {
+    "id": 2079,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Preferences_2079",
+    "label": "Preferences",
+    "rawLabel": "Pre&ferences"
+  },
+  {
+    "id": 2264,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/New_2264",
+    "label": "New",
+    "rawLabel": "&New"
+  },
+  {
+    "id": 3,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/OpenProject_3",
+    "label": "Open Project...",
+    "rawLabel": "&Open Project..."
+  },
+  {
+    "id": 2284,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/OpenRecentProjects_2284",
+    "label": "Open Recent",
+    "rawLabel": "Open Recent"
+  },
+  {
+    "id": 3689,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/Browse_3689",
+    "label": "Browse in Bridge...",
+    "rawLabel": "Browse in Bridge..."
+  },
+  {
+    "id": 4,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/Close_4",
+    "label": "Close",
+    "rawLabel": "&Close"
+  },
+  {
+    "id": 3154,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/CloseProject_3154",
+    "label": "Close Project",
+    "rawLabel": "Close Pro&ject"
+  },
+  {
+    "id": 5,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/Save_5",
+    "label": "Save",
+    "rawLabel": "&Save"
+  },
+  {
+    "id": 3840,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/SaveAs_3840",
+    "label": "Save As",
+    "rawLabel": "&Save As"
+  },
+  {
+    "id": 3088,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/IncrementandSave_3088",
+    "label": "Increment and Save",
+    "rawLabel": "Increment and Save"
+  },
+  {
+    "id": 7,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/Revert_7",
+    "label": "Revert",
+    "rawLabel": "&Revert"
+  },
+  {
+    "id": 2105,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/Import_2105",
+    "label": "Import",
+    "rawLabel": "&Import"
+  },
+  {
+    "id": 2283,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/ImportRecentFootage_2283",
+    "label": "Import Recent Footage",
+    "rawLabel": "Import Recent Footage"
+  },
+  {
+    "id": 2494,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/Export_2494",
+    "label": "Export",
+    "rawLabel": "E&xport"
+  },
+  {
+    "id": 4017,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/AddFontsFromAdobe_4017",
+    "label": "Add Fonts from Adobe...",
+    "rawLabel": "Add Fonts from Adobe..."
+  },
+  {
+    "id": 2552,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/AdobeDynamicLink_2552",
+    "label": "Adobe Dynamic Link",
+    "rawLabel": "Adobe Dynamic Link"
+  },
+  {
+    "id": 2607,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/Find_2607",
+    "label": "Find",
+    "rawLabel": "Find"
+  },
+  {
+    "id": 2005,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/AddFootagetoComp_2005",
+    "label": "Add Footage to Comp",
+    "rawLabel": "Add Footage to Comp"
+  },
+  {
+    "id": 3791,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/UpgradeProjectPARsToCS4_3791",
+    "label": "Upgrade Pixel Aspect Ratios",
+    "rawLabel": "Upgrade Pixel Aspect Ratios"
+  },
+  {
+    "id": 2457,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/WatchFolder_2457",
+    "label": "Watch Folder...",
+    "rawLabel": "&Watch Folder..."
+  },
+  {
+    "id": 2777,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/CreateProxy_2777",
+    "label": "Create Proxy",
+    "rawLabel": "Create Proxy"
+  },
+  {
+    "id": 2106,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/SetProxy_2106",
+    "label": "Set Proxy",
+    "rawLabel": "Set Prox&y"
+  },
+  {
+    "id": 2102,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/InterpretFootage_2102",
+    "label": "Interpret Footage",
+    "rawLabel": "Interpret Foota&ge"
+  },
+  {
+    "id": 2237,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/ReplaceFootage_2237",
+    "label": "Replace Footage",
+    "rawLabel": "R&eplace Footage"
+  },
+  {
+    "id": 2257,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/ReloadFootage_2257",
+    "label": "Reload Footage",
+    "rawLabel": "Re&load Footage"
+  },
+  {
+    "id": 10420,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/LicenseFootage_10420",
+    "label": "License...",
+    "rawLabel": "License..."
+  },
+  {
+    "id": 3690,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/RevealinBridge_3690",
+    "label": "Reveal in Bridge",
+    "rawLabel": "Reveal in Bridge"
+  },
+  {
+    "id": 2611,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/ProjectSettings_2611",
+    "label": "Project Settings...",
+    "rawLabel": "&Project Settings..."
+  },
+  {
+    "id": 1,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/Quit_1",
+    "label": "Quit",
+    "rawLabel": "&Quit"
+  },
+  {
+    "id": 16,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Undo_16",
+    "label": "Undo",
+    "rawLabel": "&Undo"
+  },
+  {
+    "id": 2035,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Redo_2035",
+    "label": "Redo",
+    "rawLabel": "&Redo"
+  },
+  {
+    "id": 2995,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/History_2995",
+    "label": "History",
+    "rawLabel": "History"
+  },
+  {
+    "id": 18,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Cut_18",
+    "label": "Cut",
+    "rawLabel": "Cu&t"
+  },
+  {
+    "id": 19,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Copy_19",
+    "label": "Copy",
+    "rawLabel": "&Copy"
+  },
+  {
+    "id": 10310,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Copy_10310",
+    "label": "Copy with Property Links",
+    "rawLabel": "Copy with Property Links"
+  },
+  {
+    "id": 10313,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Copy_10313",
+    "label": "Copy with Relative Property Links",
+    "rawLabel": "Copy with Relative Property Links"
+  },
+  {
+    "id": 53,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/CopyExpressionOnly_53",
+    "label": "Copy Expression Only",
+    "rawLabel": "Copy Expression Only"
+  },
+  {
+    "id": 20,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Paste_20",
+    "label": "Paste",
+    "rawLabel": "&Paste"
+  },
+  {
+    "id": 54,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/PasteReverseKeyframes_54",
+    "label": "Paste Reversed Keyframes",
+    "rawLabel": "&Paste Reversed Keyframes"
+  },
+  {
+    "id": 21,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Clear_21",
+    "label": "Clear",
+    "rawLabel": "Cl&ear"
+  },
+  {
+    "id": 2080,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Duplicate_2080",
+    "label": "Duplicate",
+    "rawLabel": "&Duplicate"
+  },
+  {
+    "id": 2158,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/SplitLayer_2158",
+    "label": "Split Layer",
+    "rawLabel": "&Split Layer"
+  },
+  {
+    "id": 2613,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/LiftWorkArea_2613",
+    "label": "Lift Work Area",
+    "rawLabel": "Lift Work Area"
+  },
+  {
+    "id": 2614,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/ExtractWorkArea_2614",
+    "label": "Extract Work Area",
+    "rawLabel": "Extract Work Area"
+  },
+  {
+    "id": 23,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/SelectAll_23",
+    "label": "Select All",
+    "rawLabel": "Select &All"
+  },
+  {
+    "id": 2004,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/DeselectAll_2004",
+    "label": "Deselect All",
+    "rawLabel": "Deselect All"
+  },
+  {
+    "id": 2358,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Label_2358",
+    "label": "Label",
+    "rawLabel": "&Label"
+  },
+  {
+    "id": 4220,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/KeyframeSelectLabelGroup_4220",
+    "label": "Select Keyframe Label Group",
+    "rawLabel": "Select Keyframe Label Group"
+  },
+  {
+    "id": 2370,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Purge_2370",
+    "label": "Purge",
+    "rawLabel": "Purge"
+  },
+  {
+    "id": 2142,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/EditOriginal_2142",
+    "label": "Edit Original...",
+    "rawLabel": "Edit Original..."
+  },
+  {
+    "id": 3697,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/EditinAdobeAudition_3697",
+    "label": "Edit in Adobe Audition",
+    "rawLabel": "Edit in Adobe Audition"
+  },
+  {
+    "id": 2265,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/Templates_2265",
+    "label": "Templates",
+    "rawLabel": "Te&mplates"
+  },
+  {
+    "id": 10426,
+    "group": "0003",
+    "key": "$$$/AE/MenuID/0003/KSV_10426",
+    "label": "Keyboard Shortcuts",
+    "rawLabel": "Keyboard Shortcuts"
+  },
+  {
+    "id": 2000,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/NewComposition_2000",
+    "label": "New Composition...",
+    "rawLabel": "New &Composition..."
+  },
+  {
+    "id": 2007,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/CompositionSettings_2007",
+    "label": "Composition Settings...",
+    "rawLabel": "Composi&tion Settings..."
+  },
+  {
+    "id": 2012,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/SetPosterTime_2012",
+    "label": "Set Poster Time",
+    "rawLabel": "S&et Poster Time"
+  },
+  {
+    "id": 2360,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/TrimComptoWorkArea_2360",
+    "label": "Trim Comp to Work Area",
+    "rawLabel": "Trim Comp to &Work Area"
+  },
+  {
+    "id": 2997,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/CropComptoRegionofInterest_2997",
+    "label": "Crop Comp to Region of Interest",
+    "rawLabel": "Crop Comp to Reg&ion of Interest"
+  },
+  {
+    "id": 3800,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/AddToAMERenderQueue_3800",
+    "label": "Add to Adobe Media Encoder Queue...",
+    "rawLabel": "Add to Adobe Media Encoder Queue..."
+  },
+  {
+    "id": 2161,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/AddtoRenderQueue_2161",
+    "label": "Add to Render Queue",
+    "rawLabel": "&Add to Render Queue"
+  },
+  {
+    "id": 2154,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/AddOutputModule_2154",
+    "label": "Add Output Module",
+    "rawLabel": "A&dd Output Module"
+  },
+  {
+    "id": 2131,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/Preview_2131",
+    "label": "Preview",
+    "rawLabel": "&Preview"
+  },
+  {
+    "id": 2233,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/SaveFrameAs_2233",
+    "label": "Save Frame As",
+    "rawLabel": "&Save Frame As"
+  },
+  {
+    "id": 2780,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/Prerender_2780",
+    "label": "Pre-render...",
+    "rawLabel": "Pre-render..."
+  },
+  {
+    "id": 2125,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/SavePreview_2125",
+    "label": "Save Current Preview...",
+    "rawLabel": "Sa&ve Current Preview..."
+  },
+  {
+    "id": 4150,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/TaffyTimeHeir_4150",
+    "label": "Responsive Design #{mdash} Time",
+    "rawLabel": "Responsive Design #{mdash} Time"
+  },
+  {
+    "id": 2258,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/CompFlowchartView_2258",
+    "label": "Composition Flowchart",
+    "rawLabel": "Composition &Flowchart"
+  },
+  {
+    "id": 3792,
+    "group": "0005",
+    "key": "$$$/AE/MenuID/0005/OpenMiniFlowPopup_3792",
+    "label": "Composition Mini-Flowchart",
+    "rawLabel": "Composition Mi&ni-Flowchart"
+  },
+  {
+    "id": 2606,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/New_2606",
+    "label": "New",
+    "rawLabel": "&New"
+  },
+  {
+    "id": 2021,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/LayerSettings_2021",
+    "label": "Layer Settings...",
+    "rawLabel": "Layer &Settings..."
+  },
+  {
+    "id": 3784,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/OpenLayer_3784",
+    "label": "Open Layer",
+    "rawLabel": "&Open Layer"
+  },
+  {
+    "id": 2523,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/OpenSourceWindow_2523",
+    "label": "Open Layer Source",
+    "rawLabel": "Open Layer So&urce"
+  },
+  {
+    "id": 2040,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/Mask_2040",
+    "label": "Mask",
+    "rawLabel": "&Mask"
+  },
+  {
+    "id": 3745,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/MaskandShapePath_3745",
+    "label": "Mask and Shape Path",
+    "rawLabel": "Mask and Shape Path"
+  },
+  {
+    "id": 2041,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/Quality_2041",
+    "label": "Quality",
+    "rawLabel": "&Quality"
+  },
+  {
+    "id": 2053,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/Switches_2053",
+    "label": "Switches",
+    "rawLabel": "S&witches"
+  },
+  {
+    "id": 2020,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/Transform_2020",
+    "label": "Transform",
+    "rawLabel": "&Transform"
+  },
+  {
+    "id": 3155,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/Time_3155",
+    "label": "Time",
+    "rawLabel": "Time"
+  },
+  {
+    "id": 2289,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/FrameBlending_2289",
+    "label": "Frame Blending",
+    "rawLabel": "Frame Blending"
+  },
+  {
+    "id": 2541,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/3DLayer_2541",
+    "label": "3D Layer",
+    "rawLabel": "3D Layer"
+  },
+  {
+    "id": 3081,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/GuideLayer_3081",
+    "label": "Guide Layer",
+    "rawLabel": "Guide Layer"
+  },
+  {
+    "id": 3972,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/EnvironLayer_3972",
+    "label": "Environment Layer",
+    "rawLabel": "Environment Layer"
+  },
+  {
+    "id": 2190,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/PreserveTransparency_2190",
+    "label": "Preserve Transparency",
+    "rawLabel": "Pr&eserve Transparency"
+  },
+  {
+    "id": 2162,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/BlendingMode_2162",
+    "label": "Blending Mode",
+    "rawLabel": "Blen&ding Mode"
+  },
+  {
+    "id": 2781,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/NextBlendingMode_2781",
+    "label": "Next Blending Mode",
+    "rawLabel": "Next Blending Mode"
+  },
+  {
+    "id": 2782,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/PreviousBlendingMode_2782",
+    "label": "Previous Blending Mode",
+    "rawLabel": "Previous Blending Mode"
+  },
+  {
+    "id": 2269,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/TrackMatte_2269",
+    "label": "Track Matte",
+    "rawLabel": "Tr&ack Matte"
+  },
+  {
+    "id": 3739,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/LayerStyles_3739",
+    "label": "Layer Styles",
+    "rawLabel": "Layer Styles"
+  },
+  {
+    "id": 3798,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/Arrange_3798",
+    "label": "Arrange",
+    "rawLabel": "Arrange"
+  },
+  {
+    "id": 4043,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/Reveal_4043",
+    "label": "Reveal",
+    "rawLabel": "Reveal"
+  },
+  {
+    "id": 4044,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/Create_4044",
+    "label": "Create",
+    "rawLabel": "Create"
+  },
+  {
+    "id": 3044,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/Autotrace_3044",
+    "label": "Auto-trace...",
+    "rawLabel": "Auto-trace..."
+  },
+  {
+    "id": 2071,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/Precompose_2071",
+    "label": "Pre-compose...",
+    "rawLabel": "&Pre-compose..."
+  },
+  {
+    "id": 2163,
+    "group": "0007",
+    "key": "$$$/AE/MenuID/0007/EffectControls_2163",
+    "label": "Effect Controls",
+    "rawLabel": "&Effect Controls"
+  },
+  {
+    "id": 2452,
+    "group": "0007",
+    "key": "$$$/AE/MenuID/0007/LastEffect_2452",
+    "label": "Last Effect",
+    "rawLabel": "&Last Effect"
+  },
+  {
+    "id": 2072,
+    "group": "0007",
+    "key": "$$$/AE/MenuID/0007/RemoveAll_2072",
+    "label": "Remove All",
+    "rawLabel": "&Remove All"
+  },
+  {
+    "id": 2738,
+    "group": "0008",
+    "key": "$$$/AE/MenuID/0008/Workspace_2738",
+    "label": "Workspace",
+    "rawLabel": "Work&space"
+  },
+  {
+    "id": 3707,
+    "group": "0008",
+    "key": "$$$/AE/MenuID/0008/AssignWorkspaceShortcut_3707",
+    "label": "Assign Workspace Shortcut",
+    "rawLabel": "Assign Workspace Shortcut"
+  },
+  {
+    "id": 4018,
+    "group": "0008",
+    "key": "$$$/AE/MenuID/0008/FindExtensions_4018",
+    "label": "Find Extensions on Exchange...",
+    "rawLabel": "Find Extensions on Exchange..."
+  },
+  {
+    "id": 4016,
+    "group": "0008",
+    "key": "$$$/AE/MenuID/0008/Extensions_4016",
+    "label": "Extensions",
+    "rawLabel": "Extensions"
+  },
+  {
+    "id": 3700,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/NewViewer_3700",
+    "label": "New Viewer",
+    "rawLabel": "New Viewer"
+  },
+  {
+    "id": 2092,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/ZoomIn_2092",
+    "label": "Zoom In",
+    "rawLabel": "Zoom In"
+  },
+  {
+    "id": 2093,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/ZoomOut_2093",
+    "label": "Zoom Out",
+    "rawLabel": "Zoom Out"
+  },
+  {
+    "id": 2037,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/Resolution_2037",
+    "label": "Resolution",
+    "rawLabel": "&Resolution"
+  },
+  {
+    "id": 3704,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/UseDisplayColorManagement_3704",
+    "label": "Use Display Color Management",
+    "rawLabel": "Use Display Color Management"
+  },
+  {
+    "id": 3703,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/SimulateOutput_3703",
+    "label": "Simulate Output",
+    "rawLabel": "Simulate Output"
+  },
+  {
+    "id": 2280,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/ShowRulers_2280",
+    "label": "Show Rulers",
+    "rawLabel": "Show Rulers"
+  },
+  {
+    "id": 2274,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/ShowGuides_2274",
+    "label": "Show Guides",
+    "rawLabel": "Show Guides"
+  },
+  {
+    "id": 2286,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/SnaptoGuides_2286",
+    "label": "Snap to Guides",
+    "rawLabel": "Snap to Guides"
+  },
+  {
+    "id": 2275,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/LockGuides_2275",
+    "label": "Lock Guides",
+    "rawLabel": "Lock Guides"
+  },
+  {
+    "id": 2276,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/ClearGuides_2276",
+    "label": "Clear Guides",
+    "rawLabel": "Clear Guides"
+  },
+  {
+    "id": 4158,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/ImportGuides_4158",
+    "label": "Import Guides...",
+    "rawLabel": "Import Guides..."
+  },
+  {
+    "id": 4159,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/ExportGuides_4159",
+    "label": "Export Guides...",
+    "rawLabel": "Export Guides..."
+  },
+  {
+    "id": 2277,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/ShowGrid_2277",
+    "label": "Show Grid",
+    "rawLabel": "Show Grid"
+  },
+  {
+    "id": 2278,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/SnaptoGrid_2278",
+    "label": "Snap to Grid",
+    "rawLabel": "Snap to Grid"
+  },
+  {
+    "id": 2776,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/ViewOptions_2776",
+    "label": "View Options...",
+    "rawLabel": "View Options..."
+  },
+  {
+    "id": 2435,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/ShowLayerControls_2435",
+    "label": "Show Layer Controls",
+    "rawLabel": "Show Layer Controls"
+  },
+  {
+    "id": 2642,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/Reset3DView_2642",
+    "label": "Reset 3D View",
+    "rawLabel": "Reset 3D View"
+  },
+  {
+    "id": 2645,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/CreateCameraFrom3DView_2645",
+    "label": "Create Camera from 3D View",
+    "rawLabel": "Create Camera from 3D View"
+  },
+  {
+    "id": 2650,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/SwitchViewLayout_2650",
+    "label": "Switch View Layout",
+    "rawLabel": "Switch View Layout"
+  },
+  {
+    "id": 2625,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/Switch3DView_2625",
+    "label": "Switch 3D View",
+    "rawLabel": "Switch 3D View"
+  },
+  {
+    "id": 2624,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/Assign3DViewShortcut_2624",
+    "label": "Assign 3D View Shortcut",
+    "rawLabel": "Assign 3D View Shortcut"
+  },
+  {
+    "id": 2703,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/SwitchtoLast3DView_2703",
+    "label": "Switch to Last 3D View",
+    "rawLabel": "Switch to Last 3D View"
+  },
+  {
+    "id": 2834,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/LookatSelectedLayers_2834",
+    "label": "Look at Selected Layers",
+    "rawLabel": "Look at Selected Layers"
+  },
+  {
+    "id": 2835,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/LookatAllLayers_2835",
+    "label": "Look at All Layers",
+    "rawLabel": "Look at All Layers"
+  },
+  {
+    "id": 2076,
+    "group": "0009",
+    "key": "$$$/AE/MenuID/0009/GotoTime_2076",
+    "label": "Go to Time...",
+    "rawLabel": "&Go to Time..."
+  },
+  {
+    "id": 4151,
+    "group": "TaffyTime",
+    "key": "$$$/AE/MenuID/TaffyTime/CreateIntro_4151",
+    "label": "Create Intro",
+    "rawLabel": "Create Intro"
+  },
+  {
+    "id": 4152,
+    "group": "TaffyTime",
+    "key": "$$$/AE/MenuID/TaffyTime/CreateOutro_4152",
+    "label": "Create Outro",
+    "rawLabel": "Create Outro"
+  },
+  {
+    "id": 4153,
+    "group": "TaffyTime",
+    "key": "$$$/AE/MenuID/TaffyTime/CreateProtectedRegion_4153",
+    "label": "Create Protected Region from Work Area",
+    "rawLabel": "Create Protected Region from Work Area"
+  },
+  {
+    "id": 3737,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/EnablePercharacter3D_3737",
+    "label": "Enable Per-character 3D",
+    "rawLabel": "Enable Per-character 3D"
+  },
+  {
+    "id": 3019,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/AnchorPoint_3019",
+    "label": "Anchor Point",
+    "rawLabel": "Anchor Point"
+  },
+  {
+    "id": 3020,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/Position_3020",
+    "label": "Position",
+    "rawLabel": "Position"
+  },
+  {
+    "id": 3021,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/Scale_3021",
+    "label": "Scale",
+    "rawLabel": "Scale"
+  },
+  {
+    "id": 3022,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/Skew_3022",
+    "label": "Skew",
+    "rawLabel": "Skew"
+  },
+  {
+    "id": 3023,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/Rotation_3023",
+    "label": "Rotation",
+    "rawLabel": "Rotation"
+  },
+  {
+    "id": 3042,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/Opacity_3042",
+    "label": "Opacity",
+    "rawLabel": "Opacity"
+  },
+  {
+    "id": 3052,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/AllTransformProperties_3052",
+    "label": "All Transform Properties",
+    "rawLabel": "All Transform Properties"
+  },
+  {
+    "id": 3039,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/FillColor_3039",
+    "label": "Fill Color",
+    "rawLabel": "Fill Color"
+  },
+  {
+    "id": 3040,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/StrokeColor_3040",
+    "label": "Stroke Color",
+    "rawLabel": "Stroke Color"
+  },
+  {
+    "id": 3024,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/StrokeWidth_3024",
+    "label": "Stroke Width",
+    "rawLabel": "Stroke Width"
+  },
+  {
+    "id": 3025,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/Tracking_3025",
+    "label": "Tracking",
+    "rawLabel": "Tracking"
+  },
+  {
+    "id": 3026,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/LineAnchor_3026",
+    "label": "Line Anchor",
+    "rawLabel": "Line Anchor"
+  },
+  {
+    "id": 3043,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/LineSpacing_3043",
+    "label": "Line Spacing",
+    "rawLabel": "Line Spacing"
+  },
+  {
+    "id": 3027,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/CharacterOffset_3027",
+    "label": "Character Offset",
+    "rawLabel": "Character Offset"
+  },
+  {
+    "id": 3028,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/CharacterValue_3028",
+    "label": "Character Value",
+    "rawLabel": "Character Value"
+  },
+  {
+    "id": 3698,
+    "group": "0018",
+    "key": "$$$/AE/MenuID/0018/Blur_3698",
+    "label": "Blur",
+    "rawLabel": "Blur"
+  },
+  {
+    "id": 3018,
+    "group": "0019",
+    "key": "$$$/AE/MenuID/0019/Range_3018",
+    "label": "Range",
+    "rawLabel": "Range"
+  },
+  {
+    "id": 3041,
+    "group": "0019",
+    "key": "$$$/AE/MenuID/0019/Wiggly_3041",
+    "label": "Wiggly",
+    "rawLabel": "Wiggly"
+  },
+  {
+    "id": 3063,
+    "group": "0019",
+    "key": "$$$/AE/MenuID/0019/Expression_3063",
+    "label": "Expression",
+    "rawLabel": "Expression"
+  },
+  {
+    "id": 3029,
+    "group": "0020",
+    "key": "$$$/AE/MenuID/0020/RGB_3029",
+    "label": "RGB",
+    "rawLabel": "RGB"
+  },
+  {
+    "id": 3030,
+    "group": "0020",
+    "key": "$$$/AE/MenuID/0020/Hue_3030",
+    "label": "Hue",
+    "rawLabel": "Hue"
+  },
+  {
+    "id": 3031,
+    "group": "0020",
+    "key": "$$$/AE/MenuID/0020/Saturation_3031",
+    "label": "Saturation",
+    "rawLabel": "Saturation"
+  },
+  {
+    "id": 3032,
+    "group": "0020",
+    "key": "$$$/AE/MenuID/0020/Brightness_3032",
+    "label": "Brightness",
+    "rawLabel": "Brightness"
+  },
+  {
+    "id": 3033,
+    "group": "0020",
+    "key": "$$$/AE/MenuID/0020/Opacity_3033",
+    "label": "Opacity",
+    "rawLabel": "Opacity"
+  },
+  {
+    "id": 3034,
+    "group": "0021",
+    "key": "$$$/AE/MenuID/0021/RGB_3034",
+    "label": "RGB",
+    "rawLabel": "RGB"
+  },
+  {
+    "id": 3035,
+    "group": "0021",
+    "key": "$$$/AE/MenuID/0021/Hue_3035",
+    "label": "Hue",
+    "rawLabel": "Hue"
+  },
+  {
+    "id": 3036,
+    "group": "0021",
+    "key": "$$$/AE/MenuID/0021/Saturation_3036",
+    "label": "Saturation",
+    "rawLabel": "Saturation"
+  },
+  {
+    "id": 3037,
+    "group": "0021",
+    "key": "$$$/AE/MenuID/0021/Brightness_3037",
+    "label": "Brightness",
+    "rawLabel": "Brightness"
+  },
+  {
+    "id": 3038,
+    "group": "0021",
+    "key": "$$$/AE/MenuID/0021/Opacity_3038",
+    "label": "Opacity",
+    "rawLabel": "Opacity"
+  },
+  {
+    "id": 2153,
+    "group": "0030",
+    "key": "$$$/AE/MenuID/0030/EnableTimeRemapping_2153",
+    "label": "Enable Time Remapping",
+    "rawLabel": "Enable Time Remapping"
+  },
+  {
+    "id": 2135,
+    "group": "0030",
+    "key": "$$$/AE/MenuID/0030/TimeReverseLayer_2135",
+    "label": "Time-Reverse Layer",
+    "rawLabel": "Time-Reverse Layer"
+  },
+  {
+    "id": 2024,
+    "group": "0030",
+    "key": "$$$/AE/MenuID/0030/TimeStretch_2024",
+    "label": "Time Stretch...",
+    "rawLabel": "Time Stret&ch..."
+  },
+  {
+    "id": 3695,
+    "group": "0030",
+    "key": "$$$/AE/MenuID/0030/FreezeFrame_3695",
+    "label": "Freeze Frame",
+    "rawLabel": "Freeze Frame"
+  },
+  {
+    "id": 4027,
+    "group": "0030",
+    "key": "$$$/AE/MenuID/0030/FreezeOnLastFrame_4027",
+    "label": "Freeze On Last Frame",
+    "rawLabel": "Freeze On Last Frame"
+  },
+  {
+    "id": 2154,
+    "group": "0127",
+    "key": "$$$/AE/MenuID/0127/AddOutputModule_2154",
+    "label": "Add Output Module",
+    "rawLabel": "Add Output Module"
+  },
+  {
+    "id": 2567,
+    "group": "0128",
+    "key": "$$$/AE/MenuID/0128/Settings_2567",
+    "label": "Settings...",
+    "rawLabel": "Settings..."
+  },
+  {
+    "id": 2539,
+    "group": "Various",
+    "key": "$$$/AE/MenuID/Various/UpdateMarkersFromSource_2539",
+    "label": "Update Markers From Source",
+    "rawLabel": "Update Markers From Source"
+  },
+  {
+    "id": 3999,
+    "group": "0128",
+    "key": "$$$/AE/MenuID/0128/GoToMarkerTime_3999",
+    "label": "Go To Marker Time",
+    "rawLabel": "Go To Marker Time"
+  },
+  {
+    "id": 2537,
+    "group": "0128",
+    "key": "$$$/AE/MenuID/0128/DeleteThisMarker_2537",
+    "label": "Delete This Marker",
+    "rawLabel": "Delete This Marker"
+  },
+  {
+    "id": 2538,
+    "group": "0128",
+    "key": "$$$/AE/MenuID/0128/DeleteAllMarkers_2538",
+    "label": "Delete All Markers",
+    "rawLabel": "Delete All Markers"
+  },
+  {
+    "id": 2565,
+    "group": "Various",
+    "key": "$$$/AE/MenuID/Various/LockMarkers_2565",
+    "label": "Lock Markers",
+    "rawLabel": "Lock Markers"
+  },
+  {
+    "id": 4154,
+    "group": "TaffyTime",
+    "key": "$$$/AE/MenuID/TaffyTime/EnableProtectedRegion_4154",
+    "label": "Enable Protected Region",
+    "rawLabel": "Enable Protected Region"
+  },
+  {
+    "id": 2367,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/NewMask_2367",
+    "label": "New Mask",
+    "rawLabel": "New Mask"
+  },
+  {
+    "id": 2068,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/MaskShape_2068",
+    "label": "Mask Shape...",
+    "rawLabel": "Mask Shape..."
+  },
+  {
+    "id": 2069,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/MaskFeather_2069",
+    "label": "Mask Feather...",
+    "rawLabel": "Mask Feather..."
+  },
+  {
+    "id": 2453,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/MaskOpacity_2453",
+    "label": "Mask Opacity...",
+    "rawLabel": "Mask Opacity..."
+  },
+  {
+    "id": 2736,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/MaskExpansion_2736",
+    "label": "Mask Expansion...",
+    "rawLabel": "Mask Expansion..."
+  },
+  {
+    "id": 2448,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/ResetMask_2448",
+    "label": "Reset Mask",
+    "rawLabel": "Reset Mask"
+  },
+  {
+    "id": 2368,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/RemoveMask_2368",
+    "label": "Remove Mask",
+    "rawLabel": "Remove Mask"
+  },
+  {
+    "id": 2369,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/RemoveAllMasks_2369",
+    "label": "Remove All Masks",
+    "rawLabel": "Remove All Masks"
+  },
+  {
+    "id": 2440,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/Mode_2440",
+    "label": "Mode",
+    "rawLabel": "Mode"
+  },
+  {
+    "id": 2052,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/Inverted_2052",
+    "label": "Inverted",
+    "rawLabel": "Inverted"
+  },
+  {
+    "id": 2454,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/Locked_2454",
+    "label": "Locked",
+    "rawLabel": "Locked"
+  },
+  {
+    "id": 2797,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/MotionBlur_2797",
+    "label": "Motion Blur",
+    "rawLabel": "Motion Blur"
+  },
+  {
+    "id": 3987,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/FeatherFalloff_3987",
+    "label": "Feather Falloff",
+    "rawLabel": "Feather Falloff"
+  },
+  {
+    "id": 2456,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/UnlockAllMasks_2456",
+    "label": "Unlock All Masks",
+    "rawLabel": "Unlock All Masks"
+  },
+  {
+    "id": 2455,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/LockOtherMasks_2455",
+    "label": "Lock Other Masks",
+    "rawLabel": "Lock Other Masks"
+  },
+  {
+    "id": 2524,
+    "group": "0130",
+    "key": "$$$/AE/MenuID/0130/HideLockedMasks_2524",
+    "label": "Hide Locked Masks",
+    "rawLabel": "Hide Locked Masks"
+  },
+  {
+    "id": 3053,
+    "group": "0168",
+    "key": "$$$/AE/MenuID/0168/RotoBezier_3053",
+    "label": "RotoBezier",
+    "rawLabel": "RotoBezier"
+  },
+  {
+    "id": 2374,
+    "group": "0168",
+    "key": "$$$/AE/MenuID/0168/Closed_2374",
+    "label": "Closed",
+    "rawLabel": "Closed"
+  },
+  {
+    "id": 2768,
+    "group": "0168",
+    "key": "$$$/AE/MenuID/0168/SetFirstVertex_2768",
+    "label": "Set First Vertex",
+    "rawLabel": "Set First Vertex"
+  },
+  {
+    "id": 2051,
+    "group": "0168",
+    "key": "$$$/AE/MenuID/0168/FreeTransformPoints_2051",
+    "label": "Free Transform Points",
+    "rawLabel": "Free Transform Points"
+  },
+  {
+    "id": 2045,
+    "group": "0131",
+    "key": "$$$/AE/MenuID/0131/Best_2045",
+    "label": "Best",
+    "rawLabel": "Best"
+  },
+  {
+    "id": 2044,
+    "group": "0131",
+    "key": "$$$/AE/MenuID/0131/Draft_2044",
+    "label": "Draft",
+    "rawLabel": "Draft"
+  },
+  {
+    "id": 2042,
+    "group": "0131",
+    "key": "$$$/AE/MenuID/0131/Wireframe_2042",
+    "label": "Wireframe",
+    "rawLabel": "Wireframe"
+  },
+  {
+    "id": 10207,
+    "group": "0131",
+    "key": "$$$/AE/MenuID/0131/Bilinear_10207",
+    "label": "Bilinear",
+    "rawLabel": "Bilinear"
+  },
+  {
+    "id": 10208,
+    "group": "0131",
+    "key": "$$$/AE/MenuID/0131/Bicubic_10208",
+    "label": "Bicubic",
+    "rawLabel": "Bicubic"
+  },
+  {
+    "id": 2048,
+    "group": "0132",
+    "key": "$$$/AE/MenuID/0132/Full_2048",
+    "label": "Full",
+    "rawLabel": "Full"
+  },
+  {
+    "id": 2047,
+    "group": "0132",
+    "key": "$$$/AE/MenuID/0132/Half_2047",
+    "label": "Half",
+    "rawLabel": "Half"
+  },
+  {
+    "id": 2081,
+    "group": "0132",
+    "key": "$$$/AE/MenuID/0132/Third_2081",
+    "label": "Third",
+    "rawLabel": "Third"
+  },
+  {
+    "id": 2046,
+    "group": "0132",
+    "key": "$$$/AE/MenuID/0132/Quarter_2046",
+    "label": "Quarter",
+    "rawLabel": "Quarter"
+  },
+  {
+    "id": 2049,
+    "group": "0132",
+    "key": "$$$/AE/MenuID/0132/Custom_2049",
+    "label": "Custom...",
+    "rawLabel": "Custom..."
+  },
+  {
+    "id": 2054,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/HideOtherVideo_2054",
+    "label": "Hide Other Video",
+    "rawLabel": "Hide Other Video"
+  },
+  {
+    "id": 2055,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/ShowAllVideo_2055",
+    "label": "Show All Video",
+    "rawLabel": "Show All Video"
+  },
+  {
+    "id": 2244,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/UnlockAllLayers_2244",
+    "label": "Unlock All Layers",
+    "rawLabel": "Unlock All Layers"
+  },
+  {
+    "id": 10450,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/EnableExpressions_10450",
+    "label": "Enable Expressions",
+    "rawLabel": "Enable Expressions"
+  },
+  {
+    "id": 10451,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/DisableExpressions_10451",
+    "label": "Disable Expressions",
+    "rawLabel": "Disable Expressions"
+  },
+  {
+    "id": 2113,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/Shy_2113",
+    "label": "Shy",
+    "rawLabel": "Shy"
+  },
+  {
+    "id": 2114,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/Lock_2114",
+    "label": "Lock",
+    "rawLabel": "Lock"
+  },
+  {
+    "id": 2056,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/Audio_2056",
+    "label": "Audio",
+    "rawLabel": "Audio"
+  },
+  {
+    "id": 2059,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/Video_2059",
+    "label": "Video",
+    "rawLabel": "Video"
+  },
+  {
+    "id": 2566,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/Solo_2566",
+    "label": "Solo",
+    "rawLabel": "Solo"
+  },
+  {
+    "id": 2062,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/Effect_2062",
+    "label": "Effect",
+    "rawLabel": "Effect"
+  },
+  {
+    "id": 2160,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/Collapse_2160",
+    "label": "Collapse",
+    "rawLabel": "Collapse"
+  },
+  {
+    "id": 2116,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/MotionBlur_2116",
+    "label": "Motion Blur",
+    "rawLabel": "Motion Blur"
+  },
+  {
+    "id": 2263,
+    "group": "0135",
+    "key": "$$$/AE/MenuID/0135/AdjustmentLayer_2263",
+    "label": "Adjustment Layer",
+    "rawLabel": "Adjustment Layer"
+  },
+  {
+    "id": 2605,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/Reset_2605",
+    "label": "Reset",
+    "rawLabel": "&Reset"
+  },
+  {
+    "id": 2101,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/1_2101",
+    "label": "^1...",
+    "rawLabel": "^1..."
+  },
+  {
+    "id": 2065,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/Position_2065",
+    "label": "Position...",
+    "rawLabel": "Position..."
+  },
+  {
+    "id": 2066,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/Scale_2066",
+    "label": "Scale...",
+    "rawLabel": "Scale..."
+  },
+  {
+    "id": 2623,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/Orientation_2623",
+    "label": "Orientation...",
+    "rawLabel": "Orientation..."
+  },
+  {
+    "id": 2792,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/Rotation_2792",
+    "label": "Rotation...",
+    "rawLabel": "Rotation..."
+  },
+  {
+    "id": 2070,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/Opacity_2070",
+    "label": "Opacity...",
+    "rawLabel": "Opacity..."
+  },
+  {
+    "id": 3766,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/FlipHorizontal_3766",
+    "label": "Flip Horizontal",
+    "rawLabel": "Flip Horizontal"
+  },
+  {
+    "id": 3767,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/FlipVertical_3767",
+    "label": "Flip Vertical",
+    "rawLabel": "Flip Vertical"
+  },
+  {
+    "id": 3819,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/CenterInView_3819",
+    "label": "Center In View",
+    "rawLabel": "Center In View"
+  },
+  {
+    "id": 10312,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/CenterAnchor_10312",
+    "label": "Center Anchor Point in Layer Content",
+    "rawLabel": "Center Anchor Point in Layer Content"
+  },
+  {
+    "id": 2156,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/FittoComp_2156",
+    "label": "Fit to Comp",
+    "rawLabel": "Fit to Comp"
+  },
+  {
+    "id": 2732,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/FittoCompWidth_2732",
+    "label": "Fit to Comp Width",
+    "rawLabel": "Fit to Comp Width"
+  },
+  {
+    "id": 2733,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/FittoCompHeight_2733",
+    "label": "Fit to Comp Height",
+    "rawLabel": "Fit to Comp Height"
+  },
+  {
+    "id": 2165,
+    "group": "0136",
+    "key": "$$$/AE/MenuID/0136/AutoOrient_2165",
+    "label": "Auto-Orient...",
+    "rawLabel": "Auto-Orient..."
+  },
+  {
+    "id": 2049,
+    "group": "0137",
+    "key": "$$$/AE/MenuID/0137/Custom_2049",
+    "label": "Custom...",
+    "rawLabel": "Custom..."
+  },
+  {
+    "id": 2003,
+    "group": "0149",
+    "key": "$$$/AE/MenuID/0149/File_2003",
+    "label": "File...",
+    "rawLabel": "File..."
+  },
+  {
+    "id": 2236,
+    "group": "0149",
+    "key": "$$$/AE/MenuID/0149/MultipleFiles_2236",
+    "label": "Multiple Files...",
+    "rawLabel": "Multiple Files..."
+  },
+  {
+    "id": 4022,
+    "group": "0149",
+    "key": "$$$/AE/MenuID/0149/ImportCCLibraries_4022",
+    "label": "From Libraries...",
+    "rawLabel": "From Libraries..."
+  },
+  {
+    "id": 2118,
+    "group": "0150",
+    "key": "$$$/AE/MenuID/0150/File_2118",
+    "label": "File...",
+    "rawLabel": "File..."
+  },
+  {
+    "id": 2119,
+    "group": "0150",
+    "key": "$$$/AE/MenuID/0150/None_2119",
+    "label": "None",
+    "rawLabel": "None"
+  },
+  {
+    "id": 2025,
+    "group": "0151",
+    "key": "$$$/AE/MenuID/0151/PICT_2025",
+    "label": "PICT",
+    "rawLabel": "PICT"
+  },
+  {
+    "id": 3566,
+    "group": "0152",
+    "key": "$$$/AE/MenuID/0152/ResetWorkspace_3566",
+    "label": "Reset to Saved Layout",
+    "rawLabel": "Reset to Saved Layout"
+  },
+  {
+    "id": 2739,
+    "group": "0152",
+    "key": "$$$/AE/MenuID/0152/SaveWorkspace_2739",
+    "label": "Save Changes to this Workspace",
+    "rawLabel": "Save Changes to this Workspace"
+  },
+  {
+    "id": 3565,
+    "group": "0152",
+    "key": "$$$/AE/MenuID/0152/NewWorkspace_3565",
+    "label": "Save as New Workspace...",
+    "rawLabel": "Save as New Workspace..."
+  },
+  {
+    "id": 4023,
+    "group": "0152",
+    "key": "$$$/AE/MenuID/0152/EditWorkspace_4023",
+    "label": "Edit Workspaces...",
+    "rawLabel": "Edit Workspaces..."
+  },
+  {
+    "id": 2077,
+    "group": "0159",
+    "key": "$$$/AE/MenuID/0159/Main_2077",
+    "label": "Main...",
+    "rawLabel": "Main..."
+  },
+  {
+    "id": 2103,
+    "group": "0159",
+    "key": "$$$/AE/MenuID/0159/Proxy_2103",
+    "label": "Proxy...",
+    "rawLabel": "Proxy..."
+  },
+  {
+    "id": 2254,
+    "group": "0159",
+    "key": "$$$/AE/MenuID/0159/RememberInterpretation_2254",
+    "label": "Remember Interpretation",
+    "rawLabel": "Remember Interpretation"
+  },
+  {
+    "id": 2255,
+    "group": "0159",
+    "key": "$$$/AE/MenuID/0159/ApplyInterpretation_2255",
+    "label": "Apply Interpretation",
+    "rawLabel": "Apply Interpretation"
+  },
+  {
+    "id": 2359,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/General_2359",
+    "label": "General...",
+    "rawLabel": "G&eneral..."
+  },
+  {
+    "id": 3134,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/StartupAndRepair_3134",
+    "label": "Startup And Repair...",
+    "rawLabel": "&Startup And Repair..."
+  },
+  {
+    "id": 2705,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/Previews_2705",
+    "label": "Previews...",
+    "rawLabel": "&Previews..."
+  },
+  {
+    "id": 2361,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/Display_2361",
+    "label": "Display...",
+    "rawLabel": "&Display..."
+  },
+  {
+    "id": 2362,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/Import_2362",
+    "label": "Import...",
+    "rawLabel": "&Import..."
+  },
+  {
+    "id": 2363,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/Output_2363",
+    "label": "Output...",
+    "rawLabel": "&Output..."
+  },
+  {
+    "id": 2364,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/GridsGuides_2364",
+    "label": "Grids  Guides...",
+    "rawLabel": "Grids && Guides..."
+  },
+  {
+    "id": 2365,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/Labels_2365",
+    "label": "Labels...",
+    "rawLabel": "La&bels..."
+  },
+  {
+    "id": 2439,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/DiskCaching_2439",
+    "label": "Media  Disk Cache...",
+    "rawLabel": "Media && Disk Cache..."
+  },
+  {
+    "id": 2704,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/VideoPreview_2704",
+    "label": "Video Preview...",
+    "rawLabel": "&Video Preview..."
+  },
+  {
+    "id": 3071,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/UserInterfaceColors_3071",
+    "label": "Appearance...",
+    "rawLabel": "Appearance..."
+  },
+  {
+    "id": 3129,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/NewProject_3129",
+    "label": "New Project...",
+    "rawLabel": "New Project..."
+  },
+  {
+    "id": 3122,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/AutoSave_3122",
+    "label": "Auto-Save...",
+    "rawLabel": "Auto-Save..."
+  },
+  {
+    "id": 3124,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/MemoryMultiprocessing_3124",
+    "label": "Memory  Performance...",
+    "rawLabel": "Memory && Performance..."
+  },
+  {
+    "id": 3125,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/AudioHardware_3125",
+    "label": "Audio Hardware...",
+    "rawLabel": "Audio Hardware..."
+  },
+  {
+    "id": 3126,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/AudioOutputMapping_3126",
+    "label": "Audio Output Mapping...",
+    "rawLabel": "Audio Output Mapping..."
+  },
+  {
+    "id": 3130,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/Type_3130",
+    "label": "Type...",
+    "rawLabel": "Type..."
+  },
+  {
+    "id": 3131,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/ScriptsExpressions_3131",
+    "label": "Scripting  Expressions...",
+    "rawLabel": "Scripting && Expressions..."
+  },
+  {
+    "id": 3132,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/Camera3D_3132",
+    "label": "3D...",
+    "rawLabel": "3D..."
+  },
+  {
+    "id": 3133,
+    "group": "0160",
+    "key": "$$$/AE/MenuID/0160/Notifications_3133",
+    "label": "Notifications...",
+    "rawLabel": "Notifications..."
+  },
+  {
+    "id": 2290,
+    "group": "0162",
+    "key": "$$$/AE/MenuID/0162/Off_2290",
+    "label": "Off",
+    "rawLabel": "Off"
+  },
+  {
+    "id": 2291,
+    "group": "0162",
+    "key": "$$$/AE/MenuID/0162/FrameMix_2291",
+    "label": "Frame Mix",
+    "rawLabel": "Frame Mix"
+  },
+  {
+    "id": 2292,
+    "group": "0162",
+    "key": "$$$/AE/MenuID/0162/PixelMotion_2292",
+    "label": "Pixel Motion",
+    "rawLabel": "Pixel Motion"
+  },
+  {
+    "id": 10314,
+    "group": "0163",
+    "key": "$$$/AE/MenuID/0163/PlayPreview_10314",
+    "label": "Play Current Preview",
+    "rawLabel": "&Play Current Preview"
+  },
+  {
+    "id": 10550,
+    "group": "0163",
+    "key": "$$$/AE/MenuID/0163/PlayPreview_10550",
+    "label": "Cache Frames When Idle",
+    "rawLabel": "&Cache Frames When Idle"
+  },
+  {
+    "id": 2434,
+    "group": "0163",
+    "key": "$$$/AE/MenuID/0163/Audio_2434",
+    "label": "Audio",
+    "rawLabel": "Audio"
+  },
+  {
+    "id": 3700,
+    "group": "0164",
+    "key": "$$$/AE/MenuID/0164/NewViewer_3700",
+    "label": "Viewer",
+    "rawLabel": "&Viewer"
+  },
+  {
+    "id": 2836,
+    "group": "0164",
+    "key": "$$$/AE/MenuID/0164/Text_2836",
+    "label": "Text",
+    "rawLabel": "&Text"
+  },
+  {
+    "id": 2038,
+    "group": "0164",
+    "key": "$$$/AE/MenuID/0164/Solid_2038",
+    "label": "Solid...",
+    "rawLabel": "&Solid..."
+  },
+  {
+    "id": 2563,
+    "group": "0164",
+    "key": "$$$/AE/MenuID/0164/Light_2563",
+    "label": "Light...",
+    "rawLabel": "&Light..."
+  },
+  {
+    "id": 2564,
+    "group": "0164",
+    "key": "$$$/AE/MenuID/0164/Camera_2564",
+    "label": "Camera...",
+    "rawLabel": "&Camera..."
+  },
+  {
+    "id": 2767,
+    "group": "0164",
+    "key": "$$$/AE/MenuID/0164/NullObject_2767",
+    "label": "Null Object",
+    "rawLabel": "&Null Object"
+  },
+  {
+    "id": 3736,
+    "group": "0164",
+    "key": "$$$/AE/MenuID/0164/ShapeLayer_3736",
+    "label": "Shape Layer",
+    "rawLabel": "Shape Layer"
+  },
+  {
+    "id": 2279,
+    "group": "0164",
+    "key": "$$$/AE/MenuID/0164/AdjustmentLayer_2279",
+    "label": "Adjustment Layer",
+    "rawLabel": "&Adjustment Layer"
+  },
+  {
+    "id": 4049,
+    "group": "0164",
+    "key": "$$$/AE/MenuID/0164/CAFillLayer_4049",
+    "label": "Content-Aware Fill Layer...",
+    "rawLabel": "Content-Aware Fill Layer..."
+  },
+  {
+    "id": 3148,
+    "group": "0164",
+    "key": "$$$/AE/MenuID/0164/AdobePhotoshopFile_3148",
+    "label": "Adobe Photoshop File...",
+    "rawLabel": "Adobe P&hotoshop File..."
+  },
+  {
+    "id": 4008,
+    "group": "0164",
+    "key": "$$$/AE/MenuID/0164/Cinema4DFile_4008",
+    "label": "Maxon Cinema 4D File...",
+    "rawLabel": "Maxon &Cinema 4D File..."
+  },
+  {
+    "id": 2778,
+    "group": "0165",
+    "key": "$$$/AE/MenuID/0165/Still_2778",
+    "label": "Still...",
+    "rawLabel": "Still..."
+  },
+  {
+    "id": 2779,
+    "group": "0165",
+    "key": "$$$/AE/MenuID/0165/Movie_2779",
+    "label": "Movie...",
+    "rawLabel": "Movie..."
+  },
+  {
+    "id": 2482,
+    "group": "0348",
+    "key": "$$$/AE/MenuID/0348/CollectFiles_2482",
+    "label": "Collect Files...",
+    "rawLabel": "Collect Files..."
+  },
+  {
+    "id": 2107,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/ConsolidateAllFootage_2107",
+    "label": "Consolidate All Footage",
+    "rawLabel": "Consoli&date All Footage"
+  },
+  {
+    "id": 2109,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/RemoveUnusedFootage_2109",
+    "label": "Remove Unused Footage",
+    "rawLabel": "Re&move Unused Footage"
+  },
+  {
+    "id": 2735,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/ReduceProject_2735",
+    "label": "Reduce Project",
+    "rawLabel": "Reduce Project"
+  },
+  {
+    "id": 2155,
+    "group": "0166",
+    "key": "$$$/AE/MenuID/0166/Custom_2155",
+    "label": "Custom...",
+    "rawLabel": "Custom..."
+  },
+  {
+    "id": 2649,
+    "group": "335",
+    "key": "$$$/AE/MenuID/335/CreateCameraFrom3DView_2649",
+    "label": "Create Camera from 3D View",
+    "rawLabel": "Create Camera from 3D View"
+  },
+  {
+    "id": 2647,
+    "group": "335",
+    "key": "$$$/AE/MenuID/335/Reset3DView_2647",
+    "label": "Reset 3D View",
+    "rawLabel": "Reset 3D View"
+  },
+  {
+    "id": 2078,
+    "group": "0170",
+    "key": "$$$/AE/MenuID/0170/File_2078",
+    "label": "File...",
+    "rawLabel": "File..."
+  },
+  {
+    "id": 3070,
+    "group": "0170",
+    "key": "$$$/AE/MenuID/0170/WithLayeredComp_3070",
+    "label": "With Layered Comp",
+    "rawLabel": "With Layered Comp"
+  },
+  {
+    "id": 2310,
+    "group": "0172",
+    "key": "$$$/AE/MenuID/0172/RecentFootageList_2310",
+    "label": "Recent Footage List",
+    "rawLabel": "Recent Footage List"
+  },
+  {
+    "id": 2330,
+    "group": "0173",
+    "key": "$$$/AE/MenuID/0173/RecentProjectList_2330",
+    "label": "Recent Project List",
+    "rawLabel": "Recent Project List"
+  },
+  {
+    "id": 10702,
+    "group": "0174",
+    "key": "$$$/AE/MenuID/0174/AllCache_10702",
+    "label": "All Cache...",
+    "rawLabel": "All Cache..."
+  },
+  {
+    "id": 10200,
+    "group": "0174",
+    "key": "$$$/AE/MenuID/0174/AllMemoryDiskCache_10200",
+    "label": "All Memory  Disk Cache...",
+    "rawLabel": "All Memory && Disk Cache..."
+  },
+  {
+    "id": 2373,
+    "group": "0174",
+    "key": "$$$/AE/MenuID/0174/All_2373",
+    "label": "All Memory",
+    "rawLabel": "All Memory"
+  },
+  {
+    "id": 10700,
+    "group": "0174",
+    "key": "$$$/AE/MenuID/0174/AllDiskCache_10700",
+    "label": "All Disk Cache...",
+    "rawLabel": "All Disk Cache..."
+  },
+  {
+    "id": 10701,
+    "group": "0174",
+    "key": "$$$/AE/MenuID/0174/All3DCache_10701",
+    "label": "All 3D Cache...",
+    "rawLabel": "All 3D Cache..."
+  },
+  {
+    "id": 2371,
+    "group": "0174",
+    "key": "$$$/AE/MenuID/0174/Undo_2371",
+    "label": "Undo",
+    "rawLabel": "Undo"
+  },
+  {
+    "id": 2372,
+    "group": "0174",
+    "key": "$$$/AE/MenuID/0174/ImageCaches_2372",
+    "label": "Image Cache Memory",
+    "rawLabel": "Image Cache Memory"
+  },
+  {
+    "id": 2481,
+    "group": "0174",
+    "key": "$$$/AE/MenuID/0174/Snapshot_2481",
+    "label": "Snapshot",
+    "rawLabel": "Snapshot"
+  },
+  {
+    "id": 2441,
+    "group": "0175",
+    "key": "$$$/AE/MenuID/0175/None_2441",
+    "label": "None",
+    "rawLabel": "None"
+  },
+  {
+    "id": 2442,
+    "group": "0175",
+    "key": "$$$/AE/MenuID/0175/Add_2442",
+    "label": "Add",
+    "rawLabel": "Add"
+  },
+  {
+    "id": 2443,
+    "group": "0175",
+    "key": "$$$/AE/MenuID/0175/Subtract_2443",
+    "label": "Subtract",
+    "rawLabel": "Subtract"
+  },
+  {
+    "id": 2444,
+    "group": "0175",
+    "key": "$$$/AE/MenuID/0175/Intersect_2444",
+    "label": "Intersect",
+    "rawLabel": "Intersect"
+  },
+  {
+    "id": 2445,
+    "group": "0175",
+    "key": "$$$/AE/MenuID/0175/Lighten_2445",
+    "label": "Lighten",
+    "rawLabel": "Lighten"
+  },
+  {
+    "id": 2446,
+    "group": "0175",
+    "key": "$$$/AE/MenuID/0175/Darken_2446",
+    "label": "Darken",
+    "rawLabel": "Darken"
+  },
+  {
+    "id": 2447,
+    "group": "0175",
+    "key": "$$$/AE/MenuID/0175/Difference_2447",
+    "label": "Difference",
+    "rawLabel": "Difference"
+  },
+  {
+    "id": 2460,
+    "group": "0177",
+    "key": "$$$/AE/MenuID/0177/RecentFavoritesList_2460",
+    "label": "Recent Favorites List",
+    "rawLabel": "Recent Favorites List"
+  },
+  {
+    "id": 10205,
+    "group": "0178",
+    "key": "$$$/AE/MenuID/0178/AddToAMERenderQueue_10205",
+    "label": "Add to Adobe Media Encoder Queue...",
+    "rawLabel": "Add to Adobe Media Encoder Queue..."
+  },
+  {
+    "id": 3984,
+    "group": "0178",
+    "key": "$$$/AE/MenuID/0178/AddtoRenderQueue_3984",
+    "label": "Add to Render Queue",
+    "rawLabel": "&Add to Render Queue"
+  },
+  {
+    "id": 2641,
+    "group": "0179",
+    "key": "$$$/AE/MenuID/0179/EditValue_2641",
+    "label": "Edit Value...",
+    "rawLabel": "Edit Value..."
+  },
+  {
+    "id": 2644,
+    "group": "0179",
+    "key": "$$$/AE/MenuID/0179/EditProperties_2644",
+    "label": "Edit Properties...",
+    "rawLabel": "Edit Properties..."
+  },
+  {
+    "id": 3764,
+    "group": "0179",
+    "key": "$$$/AE/MenuID/0179/SeparateDimensions_3764",
+    "label": "Separate Dimensions",
+    "rawLabel": "Separate Dimensions"
+  },
+  {
+    "id": 2518,
+    "group": "0179",
+    "key": "$$$/AE/MenuID/0179/AddKeyframe_2518",
+    "label": "Add Keyframe",
+    "rawLabel": "Add Keyframe"
+  },
+  {
+    "id": 4208,
+    "group": "0179",
+    "key": "$$$/AE/MenuID/0179/NextKeyframe_4208",
+    "label": "Remove All Keyframes",
+    "rawLabel": "Remove All Keyframes"
+  },
+  {
+    "id": 2519,
+    "group": "0179",
+    "key": "$$$/AE/MenuID/0179/PreviousKeyframe_2519",
+    "label": "Previous Keyframe",
+    "rawLabel": "Previous Keyframe"
+  },
+  {
+    "id": 2520,
+    "group": "0179",
+    "key": "$$$/AE/MenuID/0179/NextKeyframe_2520",
+    "label": "Next Keyframe",
+    "rawLabel": "Next Keyframe"
+  },
+  {
+    "id": 2521,
+    "group": "0179",
+    "key": "$$$/AE/MenuID/0179/Reset_2521",
+    "label": "Reset",
+    "rawLabel": "Reset"
+  },
+  {
+    "id": 4209,
+    "group": "0179",
+    "key": "$$$/AE/MenuID/0179/EditExpression_4209",
+    "label": "Edit Expression",
+    "rawLabel": "Edit Expression"
+  },
+  {
+    "id": 2536,
+    "group": "0179",
+    "key": "$$$/AE/MenuID/0179/RevealinTimeline_2536",
+    "label": "Reveal in Timeline",
+    "rawLabel": "Reveal in Timeline"
+  },
+  {
+    "id": 4042,
+    "group": "0179",
+    "key": "$$$/AE/MenuID/0179/AddPropToCapsules_4042",
+    "label": "Add Property to Essential Graphics",
+    "rawLabel": "Add Property to Essential Graphics"
+  },
+  {
+    "id": 2008,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/RenameLayer_2008",
+    "label": "Rename",
+    "rawLabel": "Rename"
+  },
+  {
+    "id": 18,
+    "group": "0282",
+    "key": "$$$/AE/MenuID/0282/Cut_18",
+    "label": "Cut",
+    "rawLabel": "Cu&t"
+  },
+  {
+    "id": 19,
+    "group": "0282",
+    "key": "$$$/AE/MenuID/0282/Copy_19",
+    "label": "Copy",
+    "rawLabel": "&Copy"
+  },
+  {
+    "id": 20,
+    "group": "0282",
+    "key": "$$$/AE/MenuID/0282/Paste_20",
+    "label": "Paste",
+    "rawLabel": "&Paste"
+  },
+  {
+    "id": 2080,
+    "group": "0333",
+    "key": "$$$/AE/MenuID/0333/Duplicate_2080",
+    "label": "Duplicate",
+    "rawLabel": "Duplicate"
+  },
+  {
+    "id": 2018,
+    "group": "6000",
+    "key": "$$$/AE/MenuID/6000/MoveUp_2018",
+    "label": "Move Up",
+    "rawLabel": "Move Up"
+  },
+  {
+    "id": 2019,
+    "group": "6000",
+    "key": "$$$/AE/MenuID/6000/MoveDown_2019",
+    "label": "Move Down",
+    "rawLabel": "Move Down"
+  },
+  {
+    "id": 2016,
+    "group": "6000",
+    "key": "$$$/AE/MenuID/6000/MoveToTop_2016",
+    "label": "Move To Top",
+    "rawLabel": "Move To Top"
+  },
+  {
+    "id": 2017,
+    "group": "6000",
+    "key": "$$$/AE/MenuID/6000/MoveToBottom_2017",
+    "label": "Move To Bottom",
+    "rawLabel": "Move To Bottom"
+  },
+  {
+    "id": 2073,
+    "group": "6000",
+    "key": "$$$/AE/MenuID/6000/About_2073",
+    "label": "About",
+    "rawLabel": "About"
+  },
+  {
+    "id": 10311,
+    "group": "0349",
+    "key": "$$$/AE/MenuID/0349/TrackMask_10311",
+    "label": "Track Mask",
+    "rawLabel": "Track Mask"
+  },
+  {
+    "id": 2557,
+    "group": "0180",
+    "key": "$$$/AE/MenuID/0180/Shutter180Phase0_2557",
+    "label": "Shutter 180 Phase 0",
+    "rawLabel": "Shutter 180 Phase 0"
+  },
+  {
+    "id": 2558,
+    "group": "0180",
+    "key": "$$$/AE/MenuID/0180/Shutter360Phase0_2558",
+    "label": "Shutter 360 Phase 0",
+    "rawLabel": "Shutter 360 Phase 0"
+  },
+  {
+    "id": 2559,
+    "group": "0180",
+    "key": "$$$/AE/MenuID/0180/Shutter90Phase0_2559",
+    "label": "Shutter 90 Phase 0",
+    "rawLabel": "Shutter 90 Phase 0"
+  },
+  {
+    "id": 2560,
+    "group": "0180",
+    "key": "$$$/AE/MenuID/0180/Shutter180Phase180_2560",
+    "label": "Shutter 180 Phase 180",
+    "rawLabel": "Shutter 180 Phase 180"
+  },
+  {
+    "id": 2561,
+    "group": "0180",
+    "key": "$$$/AE/MenuID/0180/Shutter720Phase360_2561",
+    "label": "Shutter720 Phase -360",
+    "rawLabel": "Shutter720 Phase -360"
+  },
+  {
+    "id": 2836,
+    "group": "0181",
+    "key": "$$$/AE/MenuID/0181/Text_2836",
+    "label": "Text",
+    "rawLabel": "&Text"
+  },
+  {
+    "id": 2038,
+    "group": "0181",
+    "key": "$$$/AE/MenuID/0181/Solid_2038",
+    "label": "Solid...",
+    "rawLabel": "&Solid..."
+  },
+  {
+    "id": 2563,
+    "group": "0181",
+    "key": "$$$/AE/MenuID/0181/Light_2563",
+    "label": "Light...",
+    "rawLabel": "&Light..."
+  },
+  {
+    "id": 2564,
+    "group": "0181",
+    "key": "$$$/AE/MenuID/0181/Camera_2564",
+    "label": "Camera...",
+    "rawLabel": "&Camera..."
+  },
+  {
+    "id": 2767,
+    "group": "0181",
+    "key": "$$$/AE/MenuID/0181/NullObject_2767",
+    "label": "Null Object",
+    "rawLabel": "&Null Object"
+  },
+  {
+    "id": 3736,
+    "group": "0181",
+    "key": "$$$/AE/MenuID/0181/ShapeLayer_3736",
+    "label": "Shape Layer",
+    "rawLabel": "Shape Layer"
+  },
+  {
+    "id": 2279,
+    "group": "0181",
+    "key": "$$$/AE/MenuID/0181/AdjustmentLayer_2279",
+    "label": "Adjustment Layer",
+    "rawLabel": "&Adjustment Layer"
+  },
+  {
+    "id": 4049,
+    "group": "0181",
+    "key": "$$$/AE/MenuID/0181/CAFillLayer_4049",
+    "label": "Content-Aware Fill Layer...",
+    "rawLabel": "Content-Aware Fill Layer..."
+  },
+  {
+    "id": 3148,
+    "group": "0181",
+    "key": "$$$/AE/MenuID/0181/AdobePhotoshopFile_3148",
+    "label": "Adobe Photoshop File...",
+    "rawLabel": "Adobe P&hotoshop File..."
+  },
+  {
+    "id": 4008,
+    "group": "0181",
+    "key": "$$$/AE/MenuID/0181/Cinema4DFile_4008",
+    "label": "Maxon Cinema 4D File...",
+    "rawLabel": "Maxon &Cinema 4D File..."
+  },
+  {
+    "id": 2626,
+    "group": "0183",
+    "key": "$$$/AE/MenuID/0183/A_2626",
+    "label": "A",
+    "rawLabel": "A"
+  },
+  {
+    "id": 2627,
+    "group": "0183",
+    "key": "$$$/AE/MenuID/0183/B_2627",
+    "label": "B",
+    "rawLabel": "B"
+  },
+  {
+    "id": 2628,
+    "group": "0183",
+    "key": "$$$/AE/MenuID/0183/C_2628",
+    "label": "C",
+    "rawLabel": "C"
+  },
+  {
+    "id": 2710,
+    "group": "0184",
+    "key": "$$$/AE/MenuID/0184/ActiveCamera_2710",
+    "label": "Active Camera (Default)",
+    "rawLabel": "Active Camera (Default)"
+  },
+  {
+    "id": 10512,
+    "group": "0184",
+    "key": "$$$/AE/MenuID/0184/Default_10512",
+    "label": "Default",
+    "rawLabel": "Default"
+  },
+  {
+    "id": 2711,
+    "group": "0184",
+    "key": "$$$/AE/MenuID/0184/Front_2711",
+    "label": "Front",
+    "rawLabel": "Front"
+  },
+  {
+    "id": 2712,
+    "group": "0184",
+    "key": "$$$/AE/MenuID/0184/Left_2712",
+    "label": "Left",
+    "rawLabel": "Left"
+  },
+  {
+    "id": 2713,
+    "group": "0184",
+    "key": "$$$/AE/MenuID/0184/Top_2713",
+    "label": "Top",
+    "rawLabel": "Top"
+  },
+  {
+    "id": 2714,
+    "group": "0184",
+    "key": "$$$/AE/MenuID/0184/Back_2714",
+    "label": "Back",
+    "rawLabel": "Back"
+  },
+  {
+    "id": 2715,
+    "group": "0184",
+    "key": "$$$/AE/MenuID/0184/Right_2715",
+    "label": "Right",
+    "rawLabel": "Right"
+  },
+  {
+    "id": 2716,
+    "group": "0184",
+    "key": "$$$/AE/MenuID/0184/Bottom_2716",
+    "label": "Bottom",
+    "rawLabel": "Bottom"
+  },
+  {
+    "id": 2717,
+    "group": "0184",
+    "key": "$$$/AE/MenuID/0184/CustomView1_2717",
+    "label": "Custom View 1",
+    "rawLabel": "Custom View 1"
+  },
+  {
+    "id": 2718,
+    "group": "0184",
+    "key": "$$$/AE/MenuID/0184/CustomView2_2718",
+    "label": "Custom View 2",
+    "rawLabel": "Custom View 2"
+  },
+  {
+    "id": 2719,
+    "group": "0184",
+    "key": "$$$/AE/MenuID/0184/CustomView3_2719",
+    "label": "Custom View 3",
+    "rawLabel": "Custom View 3"
+  },
+  {
+    "id": 2648,
+    "group": "0184",
+    "key": "$$$/AE/MenuID/0184/Reset3DView_2648",
+    "label": "Reset 3D View",
+    "rawLabel": "Reset 3D View"
+  },
+  {
+    "id": 2691,
+    "group": "0357",
+    "key": "$$$/AE/MenuID/0357/1Up_2691",
+    "label": "1 View",
+    "rawLabel": "1 View"
+  },
+  {
+    "id": 2692,
+    "group": "0357",
+    "key": "$$$/AE/MenuID/0357/2Up_2692",
+    "label": "2 Views",
+    "rawLabel": "2 Views"
+  },
+  {
+    "id": 2693,
+    "group": "0357",
+    "key": "$$$/AE/MenuID/0357/3Up_2693",
+    "label": "4 Views",
+    "rawLabel": "4 Views"
+  },
+  {
+    "id": 2699,
+    "group": "0357",
+    "key": "$$$/AE/MenuID/0357/ShareViewOptions_2699",
+    "label": "Share View Options",
+    "rawLabel": "Share View Options"
+  },
+  {
+    "id": 3705,
+    "group": "0191",
+    "key": "$$$/AE/MenuID/0191/NoOutputSimulation_3705",
+    "label": "No Output Simulation",
+    "rawLabel": "No Output Simulation"
+  },
+  {
+    "id": 3754,
+    "group": "0191",
+    "key": "$$$/AE/MenuID/0191/HDTVRec709_3754",
+    "label": "HDTV (Rec. 709)",
+    "rawLabel": "HDTV (Rec. 709)"
+  },
+  {
+    "id": 3755,
+    "group": "0191",
+    "key": "$$$/AE/MenuID/0191/SDTVNTSC_3755",
+    "label": "SDTV NTSC",
+    "rawLabel": "SDTV NTSC"
+  },
+  {
+    "id": 3756,
+    "group": "0191",
+    "key": "$$$/AE/MenuID/0191/SDTVPAL_3756",
+    "label": "SDTV PAL",
+    "rawLabel": "SDTV PAL"
+  },
+  {
+    "id": 3757,
+    "group": "0191",
+    "key": "$$$/AE/MenuID/0191/MacintoshRGB_3757",
+    "label": "Legacy Macintosh RGB (Gamma 1.8)",
+    "rawLabel": "Legacy Macintosh RGB (Gamma 1.8)"
+  },
+  {
+    "id": 3758,
+    "group": "0191",
+    "key": "$$$/AE/MenuID/0191/WindowsRGB_3758",
+    "label": "Internet Standard RGB (sRGB)",
+    "rawLabel": "Internet Standard RGB (sRGB)"
+  },
+  {
+    "id": 3706,
+    "group": "0191",
+    "key": "$$$/AE/MenuID/0191/Kodak5218toKodak2383_3706",
+    "label": "Kodak 5218 to Kodak 2383",
+    "rawLabel": "Kodak 5218 to Kodak 2383"
+  },
+  {
+    "id": 3814,
+    "group": "0191",
+    "key": "$$$/AE/MenuID/0191/UCFtoKodak2383_3814",
+    "label": "Universal Camera Film to Kodak 2383",
+    "rawLabel": "Universal Camera Film to Kodak 2383"
+  },
+  {
+    "id": 3759,
+    "group": "0191",
+    "key": "$$$/AE/MenuID/0191/MyCustomRGB_3759",
+    "label": "My Custom RGB",
+    "rawLabel": "My Custom RGB"
+  },
+  {
+    "id": 3760,
+    "group": "0191",
+    "key": "$$$/AE/MenuID/0191/Custom_3760",
+    "label": "Custom...",
+    "rawLabel": "Custom..."
+  },
+  {
+    "id": 2824,
+    "group": "0192",
+    "key": "$$$/AE/MenuID/0192/OneCompView_2824",
+    "label": "One Comp View",
+    "rawLabel": "One Comp View"
+  },
+  {
+    "id": 2825,
+    "group": "0192",
+    "key": "$$$/AE/MenuID/0192/TwoCompViews_2825",
+    "label": "Two Comp Views",
+    "rawLabel": "Two Comp Views"
+  },
+  {
+    "id": 2826,
+    "group": "0192",
+    "key": "$$$/AE/MenuID/0192/FourCompViews_2826",
+    "label": "Four Comp Views",
+    "rawLabel": "Four Comp Views"
+  },
+  {
+    "id": 3016,
+    "group": "0193",
+    "key": "$$$/AE/MenuID/0193/NewBrush_3016",
+    "label": "New Brush...",
+    "rawLabel": "New Brush..."
+  },
+  {
+    "id": 3017,
+    "group": "0193",
+    "key": "$$$/AE/MenuID/0193/RenameBrush_3017",
+    "label": "Rename Brush...",
+    "rawLabel": "Rename Brush..."
+  },
+  {
+    "id": 3018,
+    "group": "0193",
+    "key": "$$$/AE/MenuID/0193/DeleteBrush_3018",
+    "label": "Delete Brush",
+    "rawLabel": "Delete Brush"
+  },
+  {
+    "id": 3708,
+    "group": "0195",
+    "key": "$$$/AE/MenuID/0195/A_3708",
+    "label": "A",
+    "rawLabel": "A"
+  },
+  {
+    "id": 3709,
+    "group": "0195",
+    "key": "$$$/AE/MenuID/0195/B_3709",
+    "label": "B",
+    "rawLabel": "B"
+  },
+  {
+    "id": 3710,
+    "group": "0195",
+    "key": "$$$/AE/MenuID/0195/C_3710",
+    "label": "C",
+    "rawLabel": "C"
+  },
+  {
+    "id": 2553,
+    "group": "0196",
+    "key": "$$$/AE/MenuID/0196/NewPremiereProSequence_2553",
+    "label": "New Premiere Pro Sequence...",
+    "rawLabel": "New Premiere Pro Sequence..."
+  },
+  {
+    "id": 2554,
+    "group": "0196",
+    "key": "$$$/AE/MenuID/0196/ImportPremiereProSequence_2554",
+    "label": "Import Premiere Pro Sequence...",
+    "rawLabel": "Import Premiere Pro Sequence..."
+  },
+  {
+    "id": 2016,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/BringtoFront_2016",
+    "label": "Bring to Front",
+    "rawLabel": "Bring to Front"
+  },
+  {
+    "id": 2018,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/BringForward_2018",
+    "label": "Bring Forward",
+    "rawLabel": "Bring Forward"
+  },
+  {
+    "id": 2019,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/SendBackward_2019",
+    "label": "Send Backward",
+    "rawLabel": "Send Backward"
+  },
+  {
+    "id": 2017,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/SendtoBack_2017",
+    "label": "Send to Back",
+    "rawLabel": "Send to Back"
+  },
+  {
+    "id": 2769,
+    "group": "0207",
+    "key": "$$$/AE/MenuID/0207/Custom_2769",
+    "label": "Custom...",
+    "rawLabel": "Custom..."
+  },
+  {
+    "id": 2776,
+    "group": "0212",
+    "key": "$$$/AE/MenuID/0212/ViewOptions_2776",
+    "label": "View Options...",
+    "rawLabel": "View Options..."
+  },
+  {
+    "id": 2798,
+    "group": "0219",
+    "key": "$$$/AE/MenuID/0219/SameAsLayer_2798",
+    "label": "Same As Layer",
+    "rawLabel": "Same As Layer"
+  },
+  {
+    "id": 2799,
+    "group": "0219",
+    "key": "$$$/AE/MenuID/0219/On_2799",
+    "label": "On",
+    "rawLabel": "On"
+  },
+  {
+    "id": 2800,
+    "group": "0219",
+    "key": "$$$/AE/MenuID/0219/Off_2800",
+    "label": "Off",
+    "rawLabel": "Off"
+  },
+  {
+    "id": 2049,
+    "group": "0220",
+    "key": "$$$/AE/MenuID/0220/Custom_2049",
+    "label": "Custom...",
+    "rawLabel": "Custom..."
+  },
+  {
+    "id": 2104,
+    "group": "0234",
+    "key": "$$$/AE/MenuID/0234/File_2104",
+    "label": "File...",
+    "rawLabel": "File..."
+  },
+  {
+    "id": 2007,
+    "group": "0243",
+    "key": "$$$/AE/MenuID/0243/CompositionSettings_2007",
+    "label": "Composition Settings...",
+    "rawLabel": "Composition Settings..."
+  },
+  {
+    "id": 2777,
+    "group": "0238",
+    "key": "$$$/AE/MenuID/0238/CreateProxy_2777",
+    "label": "Create Proxy",
+    "rawLabel": "Create Proxy"
+  },
+  {
+    "id": 3745,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/MaskandShapePath_3745",
+    "label": "Mask and Shape Path",
+    "rawLabel": "Mask and Shape Path"
+  },
+  {
+    "id": 4045,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/TrackAndStabilize_4045",
+    "label": "Track  Stabilize",
+    "rawLabel": "Track && Stabilize"
+  },
+  {
+    "id": 4046,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/Open_4046",
+    "label": "Open",
+    "rawLabel": "Open"
+  },
+  {
+    "id": 3842,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/Camera_3842",
+    "label": "Camera",
+    "rawLabel": "Camera"
+  },
+  {
+    "id": 2157,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/AddMarker_2157",
+    "label": "Add Marker",
+    "rawLabel": "Add Ma&rker"
+  },
+  {
+    "id": 2517,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/RevealLayerSourceinProject_2517",
+    "label": "Reveal Layer Source in Project",
+    "rawLabel": "Reveal Layer Source in Project"
+  },
+  {
+    "id": 2522,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/RevealLayerinProjectFlowchartView_2522",
+    "label": "Reveal Layer in Project Flowchart",
+    "rawLabel": "Reveal Layer in Project Flowchart"
+  },
+  {
+    "id": 3696,
+    "group": "0243",
+    "key": "$$$/AE/MenuID/0243/RevealCompositioninProject_3696",
+    "label": "Reveal Composition in Project",
+    "rawLabel": "Reveal Composition in Project"
+  },
+  {
+    "id": 2731,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/RevealExpressionErrors_2731",
+    "label": "Reveal Expression Errors",
+    "rawLabel": "Reveal Expression Errors"
+  },
+  {
+    "id": 3799,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/ConvertToEditable_3799",
+    "label": "Convert to Editable Text",
+    "rawLabel": "Convert to Editable Text"
+  },
+  {
+    "id": 3781,
+    "group": "Various",
+    "key": "$$$/AE/MenuID/Various/CreateOutlineShape_3781",
+    "label": "Create Shapes from Text",
+    "rawLabel": "Create Shapes from Text"
+  },
+  {
+    "id": 2933,
+    "group": "Various",
+    "key": "$$$/AE/MenuID/Various/CreateOutlineMasks_2933",
+    "label": "Create Masks from Text",
+    "rawLabel": "Create Masks from Text"
+  },
+  {
+    "id": 3973,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/CreateFootageOutlines_3973",
+    "label": "Create Shapes from Vector Layer",
+    "rawLabel": "Create Shapes from Vector Layer"
+  },
+  {
+    "id": 4036,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/CreateDataFootageLayerKeyframes_4036",
+    "label": "Create Keyframes from Data",
+    "rawLabel": "Create Keyframes from Data"
+  },
+  {
+    "id": 3983,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/Track3DCameraMotion_3983",
+    "label": "Track Camera",
+    "rawLabel": "Track Camera"
+  },
+  {
+    "id": 3986,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/WarpStabilizer_3986",
+    "label": "Warp Stabilizer VFX",
+    "rawLabel": "Warp Stabilizer VFX"
+  },
+  {
+    "id": 2568,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/Track2DMotion_2568",
+    "label": "Track Motion",
+    "rawLabel": "Track Motion"
+  },
+  {
+    "id": 10311,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/TrackMask_10311",
+    "label": "Track Mask",
+    "rawLabel": "Track Mask"
+  },
+  {
+    "id": 3734,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/OpenEffectControls_3734",
+    "label": "Open Effect Controls",
+    "rawLabel": "Open Effect Controls"
+  },
+  {
+    "id": 3784,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/OpenLayerWindow_3784",
+    "label": "Open Layer",
+    "rawLabel": "Open Layer"
+  },
+  {
+    "id": 2523,
+    "group": "0239",
+    "key": "$$$/AE/MenuID/0239/OpenLayerSourceWindow_2523",
+    "label": "Open Layer Source",
+    "rawLabel": "Open Layer Source"
+  },
+  {
+    "id": 2241,
+    "group": "0240",
+    "key": "$$$/AE/MenuID/0240/KeyframeValue_2241",
+    "label": "Keyframe Value",
+    "rawLabel": "Keyframe Value"
+  },
+  {
+    "id": 2240,
+    "group": "0240",
+    "key": "$$$/AE/MenuID/0240/EditValue_2240",
+    "label": "Edit Value...",
+    "rawLabel": "Edit Value..."
+  },
+  {
+    "id": 3999,
+    "group": "0240",
+    "key": "$$$/AE/MenuID/0240/GoToKeyframeTime_3999",
+    "label": "Go To Keyframe Time",
+    "rawLabel": "Go To Keyframe Time"
+  },
+  {
+    "id": 2934,
+    "group": "0240",
+    "key": "$$$/AE/MenuID/0240/SelectEqualKeyframes_2934",
+    "label": "Select Equal Keyframes",
+    "rawLabel": "Select Equal Keyframes"
+  },
+  {
+    "id": 3072,
+    "group": "0240",
+    "key": "$$$/AE/MenuID/0240/SelectPreviousKeyframes_3072",
+    "label": "Select Previous Keyframes",
+    "rawLabel": "Select Previous Keyframes"
+  },
+  {
+    "id": 3073,
+    "group": "0240",
+    "key": "$$$/AE/MenuID/0240/SelectFollowingKeyframes_3073",
+    "label": "Select Following Keyframes",
+    "rawLabel": "Select Following Keyframes"
+  },
+  {
+    "id": 3153,
+    "group": "0240",
+    "key": "$$$/AE/MenuID/0240/RoveAcrossTime_3153",
+    "label": "Rove Across Time",
+    "rawLabel": "Rove Across Time"
+  },
+  {
+    "id": 3991,
+    "group": "0345",
+    "key": "$$$/AE/MenuID/0345/FeatherHold_3991",
+    "label": "Hold",
+    "rawLabel": "Hold"
+  },
+  {
+    "id": 2283,
+    "group": "0242",
+    "key": "$$$/AE/MenuID/0242/ImportRecentFootage_2283",
+    "label": "Import Recent Footage",
+    "rawLabel": "Import Recent Footage"
+  },
+  {
+    "id": 2131,
+    "group": "0243",
+    "key": "$$$/AE/MenuID/0243/Preview_2131",
+    "label": "Preview",
+    "rawLabel": "&Preview"
+  },
+  {
+    "id": 2,
+    "group": "0247",
+    "key": "$$$/AE/MenuID/0247/NewProject_2",
+    "label": "New Project",
+    "rawLabel": "New &Project"
+  },
+  {
+    "id": 2139,
+    "group": "0247",
+    "key": "$$$/AE/MenuID/0247/NewFolder_2139",
+    "label": "New Folder",
+    "rawLabel": "New &Folder"
+  },
+  {
+    "id": 3147,
+    "group": "0247",
+    "key": "$$$/AE/MenuID/0247/AdobePhotoshopFile_3147",
+    "label": "Adobe Photoshop File...",
+    "rawLabel": "Adobe P&hotoshop File..."
+  },
+  {
+    "id": 2149,
+    "group": "0248",
+    "key": "$$$/AE/MenuID/0248/RenderSettings_2149",
+    "label": "Render Settings...",
+    "rawLabel": "&Render Settings..."
+  },
+  {
+    "id": 2150,
+    "group": "0248",
+    "key": "$$$/AE/MenuID/0248/OutputModule_2150",
+    "label": "Output Module...",
+    "rawLabel": "Output &Module..."
+  },
+  {
+    "id": 2167,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Normal_2167",
+    "label": "Normal",
+    "rawLabel": "Normal"
+  },
+  {
+    "id": 2168,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Dissolve_2168",
+    "label": "Dissolve",
+    "rawLabel": "Dissolve"
+  },
+  {
+    "id": 2169,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/DancingDissolve_2169",
+    "label": "Dancing Dissolve",
+    "rawLabel": "Dancing Dissolve"
+  },
+  {
+    "id": 2178,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Darken_2178",
+    "label": "Darken",
+    "rawLabel": "Darken"
+  },
+  {
+    "id": 2171,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Multiply_2171",
+    "label": "Multiply",
+    "rawLabel": "Multiply"
+  },
+  {
+    "id": 2201,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/ColorBurn_2201",
+    "label": "Color Burn",
+    "rawLabel": "Color Burn"
+  },
+  {
+    "id": 2177,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/ClassicColorBurn_2177",
+    "label": "Classic Color Burn",
+    "rawLabel": "Classic Color Burn"
+  },
+  {
+    "id": 2203,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/LinearBurn_2203",
+    "label": "Linear Burn",
+    "rawLabel": "Linear Burn"
+  },
+  {
+    "id": 2209,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/DarkerColor_2209",
+    "label": "Darker Color",
+    "rawLabel": "Darker Color"
+  },
+  {
+    "id": 2170,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Add_2170",
+    "label": "Add",
+    "rawLabel": "Add"
+  },
+  {
+    "id": 2179,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Lighten_2179",
+    "label": "Lighten",
+    "rawLabel": "Lighten"
+  },
+  {
+    "id": 2172,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Screen_2172",
+    "label": "Screen",
+    "rawLabel": "Screen"
+  },
+  {
+    "id": 2200,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/ColorDodge_2200",
+    "label": "Color Dodge",
+    "rawLabel": "Color Dodge"
+  },
+  {
+    "id": 2176,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/ClassicColorDodge_2176",
+    "label": "Classic Color Dodge",
+    "rawLabel": "Classic Color Dodge"
+  },
+  {
+    "id": 2202,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/LinearDodge_2202",
+    "label": "Linear Dodge",
+    "rawLabel": "Linear Dodge"
+  },
+  {
+    "id": 2208,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/LighterColor_2208",
+    "label": "Lighter Color",
+    "rawLabel": "Lighter Color"
+  },
+  {
+    "id": 2173,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Overlay_2173",
+    "label": "Overlay",
+    "rawLabel": "Overlay"
+  },
+  {
+    "id": 2174,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/SoftLight_2174",
+    "label": "Soft Light",
+    "rawLabel": "Soft Light"
+  },
+  {
+    "id": 2175,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/HardLight_2175",
+    "label": "Hard Light",
+    "rawLabel": "Hard Light"
+  },
+  {
+    "id": 2204,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/LinearLight_2204",
+    "label": "Linear Light",
+    "rawLabel": "Linear Light"
+  },
+  {
+    "id": 2205,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/VividLight_2205",
+    "label": "Vivid Light",
+    "rawLabel": "Vivid Light"
+  },
+  {
+    "id": 2206,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/PinLight_2206",
+    "label": "Pin Light",
+    "rawLabel": "Pin Light"
+  },
+  {
+    "id": 2207,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/HardMix_2207",
+    "label": "Hard Mix",
+    "rawLabel": "Hard Mix"
+  },
+  {
+    "id": 2199,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Difference_2199",
+    "label": "Difference",
+    "rawLabel": "Difference"
+  },
+  {
+    "id": 2180,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/ClassicDifference_2180",
+    "label": "Classic Difference",
+    "rawLabel": "Classic Difference"
+  },
+  {
+    "id": 2181,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Exclusion_2181",
+    "label": "Exclusion",
+    "rawLabel": "Exclusion"
+  },
+  {
+    "id": 2210,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Subtract_2210",
+    "label": "Subtract",
+    "rawLabel": "Subtract"
+  },
+  {
+    "id": 2211,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Divide_2211",
+    "label": "Divide",
+    "rawLabel": "Divide"
+  },
+  {
+    "id": 2182,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Hue_2182",
+    "label": "Hue",
+    "rawLabel": "Hue"
+  },
+  {
+    "id": 2183,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Saturation_2183",
+    "label": "Saturation",
+    "rawLabel": "Saturation"
+  },
+  {
+    "id": 2184,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Color_2184",
+    "label": "Color",
+    "rawLabel": "Color"
+  },
+  {
+    "id": 2185,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/Luminosity_2185",
+    "label": "Luminosity",
+    "rawLabel": "Luminosity"
+  },
+  {
+    "id": 2186,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/StencilAlpha_2186",
+    "label": "Stencil Alpha",
+    "rawLabel": "Stencil Alpha"
+  },
+  {
+    "id": 2187,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/StencilLuma_2187",
+    "label": "Stencil Luma",
+    "rawLabel": "Stencil Luma"
+  },
+  {
+    "id": 2188,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/SilhouetteAlpha_2188",
+    "label": "Silhouette Alpha",
+    "rawLabel": "Silhouette Alpha"
+  },
+  {
+    "id": 2189,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/SilhouetteLuma_2189",
+    "label": "Silhouette Luma",
+    "rawLabel": "Silhouette Luma"
+  },
+  {
+    "id": 2198,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/AlphaAdd_2198",
+    "label": "Alpha Add",
+    "rawLabel": "Alpha Add"
+  },
+  {
+    "id": 2197,
+    "group": "0249",
+    "key": "$$$/AE/MenuID/0249/LuminescentPremul_2197",
+    "label": "Luminescent Premul",
+    "rawLabel": "Luminescent Premul"
+  },
+  {
+    "id": 2191,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/NoTrackMatte_2191",
+    "label": "No Track Matte",
+    "rawLabel": "No Track Matte"
+  },
+  {
+    "id": 4229,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/SetTypeAlphaMatte_4229",
+    "label": "Alpha Matte",
+    "rawLabel": "Alpha Matte"
+  },
+  {
+    "id": 4230,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/SetTypeAlphaInvertedMatte_4230",
+    "label": "Alpha Inverted Matte",
+    "rawLabel": "Alpha Inverted Matte"
+  },
+  {
+    "id": 4231,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/SetTypeLumaMatte_4231",
+    "label": "Luma Matte",
+    "rawLabel": "Luma Matte"
+  },
+  {
+    "id": 4232,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/SetTypeLumaInvertedMatte_4232",
+    "label": "Luma Inverted Matte",
+    "rawLabel": "Luma Inverted Matte"
+  },
+  {
+    "id": 4233,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/TrackMatteAbove_4233",
+    "label": "Matte with Layer Above",
+    "rawLabel": "Matte with Layer Above"
+  },
+  {
+    "id": 4234,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/TrackMatteBelow_4234",
+    "label": "Matte with Layer Below",
+    "rawLabel": "Matte with Layer Below"
+  },
+  {
+    "id": 2192,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/AlphaMatte_2192",
+    "label": "Alpha Matte",
+    "rawLabel": "Alpha Matte"
+  },
+  {
+    "id": 2193,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/AlphaInvertedMatte_2193",
+    "label": "Alpha Inverted Matte",
+    "rawLabel": "Alpha Inverted Matte"
+  },
+  {
+    "id": 2194,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/LumaMatte_2194",
+    "label": "Luma Matte",
+    "rawLabel": "Luma Matte"
+  },
+  {
+    "id": 2195,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/LumaInvertedMatte_2195",
+    "label": "Luma Inverted Matte",
+    "rawLabel": "Luma Inverted Matte"
+  },
+  {
+    "id": 4235,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/AlphaMatteBelow_4235",
+    "label": "Alpha Matte",
+    "rawLabel": "Alpha Matte"
+  },
+  {
+    "id": 4236,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/AlphaInvertedMatteBelow_4236",
+    "label": "Alpha Inverted Matte",
+    "rawLabel": "Alpha Inverted Matte"
+  },
+  {
+    "id": 4237,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/LumaMatteBelow_4237",
+    "label": "Luma Matte",
+    "rawLabel": "Luma Matte"
+  },
+  {
+    "id": 4238,
+    "group": "0250",
+    "key": "$$$/AE/MenuID/0250/LumaInvertedMatteBelow_4238",
+    "label": "Luma Inverted Matte",
+    "rawLabel": "Luma Inverted Matte"
+  },
+  {
+    "id": 4015,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/EnableAutoStopwatch_4015",
+    "label": "Enable Auto-keyframe",
+    "rawLabel": "Enable Auto-keyframe"
+  },
+  {
+    "id": 2436,
+    "group": "0254",
+    "key": "$$$/AE/MenuID/0254/SelectLabelGroup_2436",
+    "label": "Select Label Group",
+    "rawLabel": "Select Label Group"
+  },
+  {
+    "id": 2350,
+    "group": "0254",
+    "key": "$$$/AE/MenuID/0254/None_2350",
+    "label": "None",
+    "rawLabel": "None"
+  },
+  {
+    "id": 4221,
+    "group": "0360",
+    "key": "$$$/AE/MenuID/0360/OnSelectedLayers_4221",
+    "label": "On Selected Layers",
+    "rawLabel": "On Selected Layers"
+  },
+  {
+    "id": 4222,
+    "group": "0360",
+    "key": "$$$/AE/MenuID/0360/OnAllLayers_4222",
+    "label": "On All Layers",
+    "rawLabel": "On All Layers"
+  },
+  {
+    "id": 23,
+    "group": "0282",
+    "key": "$$$/AE/MenuID/0282/SelectAll_23",
+    "label": "Select All",
+    "rawLabel": "Select &All"
+  },
+  {
+    "id": 21,
+    "group": "0282",
+    "key": "$$$/AE/MenuID/0282/Clear_21",
+    "label": "Clear",
+    "rawLabel": "Cl&ear"
+  },
+  {
+    "id": 3016,
+    "group": "0282",
+    "key": "$$$/AE/MenuID/0282/AnimateText_3016",
+    "label": "Animate Text",
+    "rawLabel": "Animate Text"
+  },
+  {
+    "id": 3017,
+    "group": "0282",
+    "key": "$$$/AE/MenuID/0282/AddTextSelector_3017",
+    "label": "Add Text Selector",
+    "rawLabel": "Add Text Selector"
+  },
+  {
+    "id": 3058,
+    "group": "0282",
+    "key": "$$$/AE/MenuID/0282/RemoveAllTextAnimators_3058",
+    "label": "Remove All Text Animators",
+    "rawLabel": "Remove All Text Animators"
+  },
+  {
+    "id": 2435,
+    "group": "0282",
+    "key": "$$$/AE/MenuID/0282/ShowLayerControls_2435",
+    "label": "Show Layer Controls",
+    "rawLabel": "Show Layer Controls"
+  },
+  {
+    "id": 3013,
+    "group": "0282",
+    "key": "$$$/AE/MenuID/0282/ShowTextPanels_3013",
+    "label": "Show Text Panels",
+    "rawLabel": "Show Text Panels"
+  },
+  {
+    "id": 3016,
+    "group": "0296",
+    "key": "$$$/AE/MenuID/0296/AnimateText_3016",
+    "label": "Animate Text",
+    "rawLabel": "Animate Text"
+  },
+  {
+    "id": 3017,
+    "group": "0296",
+    "key": "$$$/AE/MenuID/0296/AddTextSelector_3017",
+    "label": "Add Text Selector",
+    "rawLabel": "Add Text Selector"
+  },
+  {
+    "id": 3058,
+    "group": "0296",
+    "key": "$$$/AE/MenuID/0296/RemoveAllTextAnimators_3058",
+    "label": "Remove All Text Animators",
+    "rawLabel": "Remove All Text Animators"
+  },
+  {
+    "id": 3064,
+    "group": "0296",
+    "key": "$$$/AE/MenuID/0296/ConvertShape_3064",
+    "label": "Convert Shape",
+    "rawLabel": "Convert Shape"
+  },
+  {
+    "id": 3065,
+    "group": "0296",
+    "key": "$$$/AE/MenuID/0296/Horizontal_3065",
+    "label": "Horizontal",
+    "rawLabel": "Horizontal"
+  },
+  {
+    "id": 3066,
+    "group": "0296",
+    "key": "$$$/AE/MenuID/0296/Vertical_3066",
+    "label": "Vertical",
+    "rawLabel": "Vertical"
+  },
+  {
+    "id": 3013,
+    "group": "0296",
+    "key": "$$$/AE/MenuID/0296/ShowTextPanels_3013",
+    "label": "Show Text Panels",
+    "rawLabel": "Show Text Panels"
+  },
+  {
+    "id": 2158,
+    "group": "0333",
+    "key": "$$$/AE/MenuID/0333/DuplicatePreserveFile_2158",
+    "label": "Duplicate with File Name",
+    "rawLabel": "Duplicate with File Name"
+  },
+  {
+    "id": 2154,
+    "group": "0333",
+    "key": "$$$/AE/MenuID/0333/AddOutputModule_2154",
+    "label": "Add Output Module",
+    "rawLabel": "Add Output Module"
+  },
+  {
+    "id": 3696,
+    "group": "0333",
+    "key": "$$$/AE/MenuID/0333/RevealCompInPW_3696",
+    "label": "Reveal Composition in Project",
+    "rawLabel": "Reveal Composition in Project"
+  },
+  {
+    "id": 3016,
+    "group": "0702",
+    "key": "$$$/AE/MenuID/0702/Property_3016",
+    "label": "Property",
+    "rawLabel": "Property"
+  },
+  {
+    "id": 3017,
+    "group": "0702",
+    "key": "$$$/AE/MenuID/0702/Selector_3017",
+    "label": "Selector",
+    "rawLabel": "Selector"
+  },
+  {
+    "id": 3075,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/SaveAnimationPreset_3075",
+    "label": "Save Animation Preset...",
+    "rawLabel": "&Save Animation Preset..."
+  },
+  {
+    "id": 2450,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/ApplyAnimationPreset_2450",
+    "label": "Apply Animation Preset...",
+    "rawLabel": "&Apply Animation Preset..."
+  },
+  {
+    "id": 2451,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/RecentAnimationPresets_2451",
+    "label": "Recent Animation Presets",
+    "rawLabel": "R&ecent Animation Presets"
+  },
+  {
+    "id": 3691,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/BrowsePresets_3691",
+    "label": "Browse Presets...",
+    "rawLabel": "Browse Presets..."
+  },
+  {
+    "id": 2701,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/SetKeyframe_2701",
+    "label": "Set Keyframe",
+    "rawLabel": "Set Keyframe"
+  },
+  {
+    "id": 2226,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/ToggleHoldKeyframe_2226",
+    "label": "Toggle Hold Keyframe",
+    "rawLabel": "Toggle Hold Keyframe"
+  },
+  {
+    "id": 2227,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/KeyframeInterpolation_2227",
+    "label": "Keyframe Interpolation...",
+    "rawLabel": "Keyframe Interpolation..."
+  },
+  {
+    "id": 2228,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/KeyframeVelocity_2228",
+    "label": "Keyframe Velocity...",
+    "rawLabel": "Keyframe Velocity..."
+  },
+  {
+    "id": 2159,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/KeyframeAssistant_2159",
+    "label": "Keyframe Assistant",
+    "rawLabel": "&Keyframe Assistant"
+  },
+  {
+    "id": 3016,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/AnimateText_3016",
+    "label": "Animate Text",
+    "rawLabel": "Animate Text"
+  },
+  {
+    "id": 3017,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/AddTextSelector_3017",
+    "label": "Add Text Selector",
+    "rawLabel": "Add Text Selector"
+  },
+  {
+    "id": 3058,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/RemoveAllTextAnimators_3058",
+    "label": "Remove All Text Animators",
+    "rawLabel": "Remove All Text Animators"
+  },
+  {
+    "id": 2702,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/AddExpression_2702",
+    "label": "Add Expression",
+    "rawLabel": "Add Expression"
+  },
+  {
+    "id": 3764,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/SeparateDimensions_3764",
+    "label": "Separate Dimensions",
+    "rawLabel": "Separate Dimensions"
+  },
+  {
+    "id": 3983,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/Track3DCameraMotion_3983",
+    "label": "Track Camera",
+    "rawLabel": "Track Camera"
+  },
+  {
+    "id": 3986,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/WarpStabilizer_3986",
+    "label": "Warp Stabilizer VFX",
+    "rawLabel": "Warp Stabilizer VFX"
+  },
+  {
+    "id": 2568,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/TrackMotion_2568",
+    "label": "Track Motion",
+    "rawLabel": "Track Motion"
+  },
+  {
+    "id": 10311,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/TrackMask_10311",
+    "label": "Track Mask",
+    "rawLabel": "Track Mask"
+  },
+  {
+    "id": 2643,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/TrackthisProperty_2643",
+    "label": "Track this Property",
+    "rawLabel": "Track this Property"
+  },
+  {
+    "id": 2387,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/RevealPropertiesWithKeyframes_2387",
+    "label": "Reveal Properties with Keyframes",
+    "rawLabel": "Reveal Properties with Keyframes"
+  },
+  {
+    "id": 4011,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/RevealPropertiesWithAnimation_4011",
+    "label": "Reveal Properties with Animation",
+    "rawLabel": "Reveal Properties with Animation"
+  },
+  {
+    "id": 2771,
+    "group": "0013",
+    "key": "$$$/AE/MenuID/0013/RevealAllModifiedProperties_2771",
+    "label": "Reveal All Modified Properties",
+    "rawLabel": "Reveal All Modified Properties"
+  },
+  {
+    "id": 6,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/SaveAs_6",
+    "label": "Save As...",
+    "rawLabel": "Sa&ve As..."
+  },
+  {
+    "id": 2166,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/SaveaCopy_2166",
+    "label": "Save a Copy...",
+    "rawLabel": "Save a Cop&y..."
+  },
+  {
+    "id": 3785,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/SaveAsXML_3785",
+    "label": "Save a Copy As XML...",
+    "rawLabel": "Save a Copy As XML..."
+  },
+  {
+    "id": 3988,
+    "group": "0344",
+    "key": "$$$/AE/MenuID/0344/Smooth_3988",
+    "label": "Smooth",
+    "rawLabel": "Smooth"
+  },
+  {
+    "id": 3989,
+    "group": "0344",
+    "key": "$$$/AE/MenuID/0344/Linear_3989",
+    "label": "Linear",
+    "rawLabel": "Linear"
+  },
+  {
+    "id": 4227,
+    "group": "0007",
+    "key": "$$$/AE/MenuID/0007/EffectManager_4227",
+    "label": "Manage Effects...",
+    "rawLabel": "Manage Effects..."
+  },
+  {
+    "id": 10504,
+    "group": "0179",
+    "key": "$$$/AE/MenuID/0179/SyncPropertyToAudioBeats_10504",
+    "label": "Synchronize Property to Audio",
+    "rawLabel": "Synchronize Property to Audio"
+  },
+  {
+    "id": 10502,
+    "group": "0128",
+    "key": "$$$/AE/MenuID/0128/GenerateLayerMarkersFromAudioBeats_10502",
+    "label": "Add Markers at Audio Beats",
+    "rawLabel": "Add Markers at Audio Beats"
+  },
+  {
+    "id": 10503,
+    "group": "0128",
+    "key": "$$$/AE/MenuID/0128/GenerateLayerMarkersFromAudioEvents_10503",
+    "label": "Add Markers at Audio Events",
+    "rawLabel": "Add Markers at Audio Events"
+  },
+  {
+    "id": 3973,
+    "group": "0006",
+    "key": "$$$/AE/MenuID/0006/CreateFootageOutlines_3973",
+    "label": "Create Shapes from Vector Layer",
+    "rawLabel": "Create Shapes from Vector Layer"
+  },
+  {
+    "id": 2611,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/NoShortcut/ProjectSettings_2611",
+    "label": "Project Settings...",
+    "rawLabel": "Project Settings..."
+  },
+  {
+    "id": 2611,
+    "group": "0002",
+    "key": "$$$/AE/MenuID/0002/NoShortcut/TeamProjectSettings_2611",
+    "label": "Team Project Settings...",
+    "rawLabel": "Team Project Settings..."
+  },
+  {
+    "id": 3992,
+    "group": "0345",
+    "key": "$$$/AE/MenuID/0345/FeatherEditTension_3992",
+    "label": "Edit Tension...  (@0%)",
+    "rawLabel": "Edit Tension...  (@0%)"
+  },
+  {
+    "id": 3993,
+    "group": "0345",
+    "key": "$$$/AE/MenuID/0345/FeatherEditExtent_3993",
+    "label": "Edit Radius...  (@0)",
+    "rawLabel": "Edit Radius...  (@0)"
+  },
+  {
+    "id": 3993,
+    "group": "0345",
+    "key": "$$$/AE/MenuID/0345/FeatherEditCornerAngle_3993",
+    "label": "Edit Corner Angle...  (@0%)",
+    "rawLabel": "Edit Corner Angle...  (@0%)"
+  }
+]
