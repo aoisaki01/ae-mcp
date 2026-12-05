@@ -235,7 +235,7 @@ Every mutating tool and every `ae_batch_execute` run wraps its work inside one `
 - `ae_sketch_create_paper_bg`: graph-paper solid with constant 80x80px squares and synchronized `Anchor`/`Corner` parallax drift.
 - `ae_sketch_create_banner`: rounded comic banner with auto-measured text padding, `Body` above `Shadow`, slight tilt, and spring pop-in.
 - `ae_sketch_create_stage_shelf`: wooden shelf, brackets, whiteboard card, zero-offset SquashLand null, and optional landing dust puffs.
-- `ae_sketch_add_line_boil`: 6fps hand-drawn jitter (`ADBE Turbulent Displace` with `posterizeTime(6)`) and subtle scale breathing.
+- `ae_sketch_add_line_boil`: 6fps hand-inked crinkly outline (`ADBE Turbulent Displace` with `Amount: 8.5, Size: 6.0, Complexity: 4.0` plus `ADBE Roughen Edges` `Border: 2.2, Scale: 26`, both stepped with `posterizeTime(6)`) and subtle scale breathing.
 - `ae_sketch_add_highlighter_wipe`: 12-degree `ADBE Linear Wipe` synced to a sweeping highlighter bar.
 - `ae_sketch_create_karaoke_captions`: word-timed caption precomp using `SegoeUIBlack`, uniform cap-height baseline alignment, `#a9a49c` upcoming words, `#16161a` spoken words, and `#fbc50f` pop-in marker boxes.
 - `ae_sketch_create_chart`: animated line charts (Trim Paths, endpoint dots, callout pills) and stacked bar charts with top badges.

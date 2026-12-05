@@ -852,12 +852,17 @@ export function registerAllTools(server: McpServer) {
   registerCepTool(
     server,
     "ae_sketch_add_line_boil",
-    "Tambahkan efek Hand-Drawn Line Boil 6fps (Turbulent Displace) + Camera Breathe opsional pada layer/pre-comp",
+    "Add 6fps hand-inked crinkly line boil (high-complexity Turbulent Displace + optional Roughen Edges) and optional camera breathe",
     {
       ...layerRef,
       amount: z.number().optional(),
       size: z.number().optional(),
+      complexity: z.number().optional(),
       boilFps: z.number().optional(),
+      roughenEdges: z.boolean().optional(),
+      roughenBorder: z.number().optional(),
+      roughenSharpness: z.number().optional(),
+      roughenScale: z.number().optional(),
       cameraBreathe: z.boolean().optional(),
       breatheBase: z.number().optional(),
       breatheAmp: z.number().optional(),

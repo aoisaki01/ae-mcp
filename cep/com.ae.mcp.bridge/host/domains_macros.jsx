@@ -215,10 +215,12 @@
       var shelfY = a.shelfY !== undefined ? a.shelfY : (cardY + Math.round(cardH / 2) + 16);
       var shelfW = a.shelfWidth || 960;
 
-      // Wooden shelf + brackets
+      // Wooden shelf + brackets + subtle hand-drawn wood grain lines
       createBoxLayer(c, { name: "Shelf Bracket L", x: cx - shelfW / 2 + 75, y: shelfY + 34, w: 34, h: 44, r: 4, fill: "#6a401a", strokeW: 5, shadow: false, rot: 20, inT: 0, outT: dur });
       createBoxLayer(c, { name: "Shelf Bracket R", x: cx + shelfW / 2 - 75, y: shelfY + 34, w: 34, h: 44, r: 4, fill: "#6a401a", strokeW: 5, shadow: false, rot: -20, inT: 0, outT: dur });
       createBoxLayer(c, { name: "Wooden Shelf", x: cx, y: shelfY, w: shelfW, h: 34, r: 12, fill: "#8c5828", strokeW: 6, shadow: false, inT: 0, outT: dur });
+      createBoxLayer(c, { name: "Shelf Grain 1", x: cx - 190, y: shelfY - 4, w: 360, h: 4, r: 2, fill: "#6a401a", strokeW: 0, shadow: false, inT: 0, outT: dur });
+      createBoxLayer(c, { name: "Shelf Grain 2", x: cx + 210, y: shelfY + 5, w: 320, h: 4, r: 2, fill: "#6a401a", strokeW: 0, shadow: false, inT: 0, outT: dur });
 
       // CRITICAL ZERO-OFFSET PATTERN:
       // 1) Create Null AT RESTING POSE [cx, cardY] with Scale [100, 100] and NO keyframes yet
@@ -280,15 +282,34 @@
     });
   };
 
-  // ===================== 5. HAND-DRAWN 6FPS LINE BOIL + CAMERA BREATHE =====================
+  // ===================== 5. HAND-DRAWN 6FPS CRINKLY LINE BOIL + CAMERA BREATHE =====================
   H.ae_sketch_add_line_boil = function (a) {
     return AEMCP.withUndo("sketch_add_line_boil", function () {
       var c = AEMCP.getComp(a);
       var l = AEMCP.getLayer(c, a);
+      var fps = a.boilFps || 6;
+      var evoExpr = "posterizeTime(" + fps + "); random(0, 1000);";
+
+      // 1) High-complexity tight Turbulent Displace -> crisp hand-inked crinkle on all strokes & glyphs
       var td = l.property("ADBE Effect Parade").addProperty("ADBE Turbulent Displace");
-      td.property("Amount").setValue(a.amount !== undefined ? a.amount : 2.8);
-      td.property("Size").setValue(a.size !== undefined ? a.size : 16);
-      td.property("Evolution").expression = "posterizeTime(" + (a.boilFps || 6) + "); random(0, 1000);";
+      td.property("Displacement").setValue(1); // Turbulent
+      td.property("Amount").setValue(a.amount !== undefined ? a.amount : 8.5);
+      td.property("Size").setValue(a.size !== undefined ? a.size : 6.0);
+      td.property("Complexity").setValue(a.complexity !== undefined ? a.complexity : 4.0);
+      td.property("Evolution").expression = evoExpr;
+
+      // 2) Subtle Roughen Edges -> organic marker-on-paper tooth along outer alpha borders
+      var applyRoughen = a.roughenEdges !== false;
+      if (applyRoughen) {
+        var re = l.property("ADBE Effect Parade").addProperty("ADBE Roughen Edges");
+        re.property("Edge Type").setValue(1); // Roughen
+        re.property("Border").setValue(a.roughenBorder !== undefined ? a.roughenBorder : 2.2);
+        re.property("Edge Sharpness").setValue(a.roughenSharpness !== undefined ? a.roughenSharpness : 1.8);
+        re.property("Fractal Influence").setValue(1.0);
+        re.property("Scale").setValue(a.roughenScale !== undefined ? a.roughenScale : 26);
+        re.property("Complexity").setValue(4);
+        re.property("Evolution").expression = evoExpr;
+      }
 
       if (a.cameraBreathe) {
         var base = a.breatheBase || 102;
@@ -297,7 +318,7 @@
         l.property("ADBE Transform Group").property("ADBE Scale").expression =
           "var s = " + base + " + Math.sin((time - inPoint) * " + freq + ") * " + amp + "; [s, s];";
       }
-      return { layerId: l.id, boilApplied: true, cameraBreathe: !!a.cameraBreathe };
+      return { layerId: l.id, boilApplied: true, roughenEdges: applyRoughen, cameraBreathe: !!a.cameraBreathe };
     });
   };
 

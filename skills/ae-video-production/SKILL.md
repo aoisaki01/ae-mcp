@@ -31,7 +31,7 @@ Always use the v2.0 Domain 12 macro tools before dropping down to raw primitives
 | `ae_sketch_create_paper_bg` | Warm cream `#eee8dd` graph paper (`80px` grid, `ADBE Grid`) with smooth 2D parallax drift |
 | `ae_sketch_create_banner` | Auto-width hand-drawn pill banner (Body on top of Shadow, `#16161a` stroke, tilt, upright centered text, pop-in Easy Ease) |
 | `ae_sketch_create_stage_shelf` | Wooden shelf + brackets + whiteboard `#faf6ee` with **zero-offset `SquashLand` Null** & optional `DustPuffs` |
-| `ae_sketch_add_line_boil` | 6fps `Turbulent Displace` hand-drawn ink wobble (`posterizeTime(6); random(0, 1000);`) + optional `Camera Breathe` |
+| `ae_sketch_add_line_boil` | 6fps hand-inked crinkly outline (`ADBE Turbulent Displace` `Amount: 8.5, Size: 6.0, Complexity: 4.0` + `ADBE Roughen Edges` `Border: 2.2, Sharpness: 1.8, Scale: 26, Complexity: 4`, both `posterizeTime(6); random(0, 1000);`) + optional `Camera Breathe` |
 | `ae_sketch_add_highlighter_wipe` | Diagonal `-78°` `Linear Wipe` + synchronized sweeping `12°` highlighter bar with `#16161a` ink borders |
 | `ae_sketch_create_karaoke_captions` | Full `CaptionPill_Karaoke` pre-comp directly from Whisper word timestamps (`#a9a49c` → `#16161a` + popping `#fbc50f` keyword highlight pills) |
 | `ae_sketch_create_chart` | Animated Trim Paths **Line Chart** (axes, guides, endpoint dots, callout pills) or **Stacked Bar Chart** |
