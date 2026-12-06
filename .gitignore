@@ -7,3 +7,5 @@ website/node_modules/
 website/.next/
 website/out/
 website/.taste-skill/
+.vercel/
+website/.vercel/
