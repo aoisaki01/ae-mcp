@@ -12,7 +12,8 @@
 [How it works](#how-it-works) ·
 [Tool groups](#tool-groups-105-tools) ·
 [Quick start](#quick-start) ·
-[Audit docs](./docs/README.md)
+[Audit docs](./docs/README.md) ·
+[Website](https://aemcp.ixta.site)
 
 `ae-mcp` is a Model Context Protocol (MCP) server for Adobe After Effects 2024 (`v24.6.1`, Windows x64). An AI agent connected over stdio can build and edit real `.aep` projects with native compositions, shape layers, keyframes, expressions, audio tracks, and render queue jobs. Because everything lives as native AE layers, a human editor can open the project afterward and adjust any timing, path, or label by hand.
 
@@ -285,6 +286,7 @@ ae-mcp/
 │
 ├── assets/showcase/                       # Before/after renders, Remotion comparisons, and panel capture
 ├── docs/                                  # Local AE 2024 installation audit and tool specs (Indonesian)
+├── website/                               # Next.js 15 promotional site (aemcp.ixta.site)
 └── scripts/                               # install-cep.ps1 and test-mcp.mjs
 ```
 
