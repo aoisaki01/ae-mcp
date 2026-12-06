@@ -1,0 +1,2034 @@
+{
+ "url": "index.html",
+ "at": "2026-12-06T00:30:41.988Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.78,
+    0.5,
+    0.41,
+    0.81,
+    0.86,
+    0.85,
+    0.83,
+    0.48,
+    0.64,
+    0.46,
+    0.48,
+    0.65
+   ],
+   "motion": {
+    "elements": 34,
+    "css": 0,
+    "transitions": 4,
+    "scripted": 30,
+    "videos": 2,
+    "playingVideos": 2
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 10569,
+     "screens": 11.7,
+     "words": 1105,
+     "img": 10,
+     "video": 2,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 5,
+     "uiAbuse": false,
+     "realPictures": 9,
+     "videoCount": 1,
+     "uiPictures": 4,
+     "pictureSamples": [
+      "mcb_s2_stamp.png",
+      "mcb_s3_xray.png",
+      "mcb_s5_steps.png",
+      "after_v2_scene1_hook.png",
+      "crinkle_closeup.png",
+      "after_v2_transition_wipe.png",
+      "mcb_s6_house.png",
+      "ae_cep_bridge_live.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Drive After Effects via MCP",
+     "words": 5,
+     "chars": 27,
+     "lines": 2,
+     "size": 64.8,
+     "vw": 4.5,
+     "font": "Schibsted Grotesk",
+     "weight": 700,
+     "tracking": -0.03,
+     "leading": 0.98,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.43,
+     "top": 105,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Drive After Effects via MCP",
+     "words": 5,
+     "lines": 2,
+     "size": 64.8,
+     "font": "Schibsted Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Drive After Effects via MCP",
+      "words": 5,
+      "chars": 27,
+      "lines": 2,
+      "size": 64.8,
+      "vw": 4.5,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 105,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Real After Effects projects you can still edit",
+      "words": 8,
+      "chars": 46,
+      "lines": 2,
+      "size": 43.2,
+      "vw": 3,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 1216,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How one script builds a comp",
+      "words": 6,
+      "chars": 28,
+      "lines": 1,
+      "size": 43.2,
+      "vw": 3,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 2807,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Live GUI bridge and headless CLI",
+      "words": 6,
+      "chars": 32,
+      "lines": 2,
+      "size": 43.2,
+      "vw": 3,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.45,
+      "top": 6508,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "105 tools across twelve groups",
+      "words": 5,
+      "chars": 30,
+      "lines": 1,
+      "size": 43.2,
+      "vw": 3,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 7368,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Run it locally in four commands",
+      "words": 6,
+      "chars": 31,
+      "lines": 1,
+      "size": 43.2,
+      "vw": 3,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.45,
+      "top": 9395,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "ae-mcp",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 216,
+      "vw": 15,
+      "font": "Schibsted Grotesk",
+      "weight": 800,
+      "tracking": -0.05,
+      "leading": 0.85,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.86,
+      "top": 10360,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 7,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 6,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Schibsted Grotesk",
+       "share": 0.88,
+       "mono": false
+      },
+      {
+       "family": "monospace",
+       "share": 0.12,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      14,
+      17,
+      21,
+      43,
+      65,
+      216
+     ],
+     "sizeCount": 6,
+     "notLoaded": [],
+     "body": {
+      "font": "Schibsted Grotesk",
+      "size": 17,
+      "leading": 1.55,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 7.5
+     },
+     "measureChars": 64,
+     "max": {
+      "size": 216,
+      "vw": 15,
+      "font": "Schibsted Grotesk",
+      "text": "ae-mcp"
+     },
+     "monoShare": 0.12,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "monospace"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.06,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0a0d14",
+     "bodyBgHsl": {
+      "h": 222,
+      "s": 0.33,
+      "l": 0.06
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#141821",
+       "top": 256,
+       "hsl": {
+        "h": 222,
+        "s": 0.25,
+        "l": 0.1
+       }
+      },
+      {
+       "color": "#131824",
+       "top": 2764,
+       "hsl": {
+        "h": 222,
+        "s": 0.31,
+        "l": 0.11
+       }
+      },
+      {
+       "color": "#0a0d14",
+       "top": 7569,
+       "hsl": {
+        "h": 222,
+        "s": 0.33,
+        "l": 0.06
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#e9edf3",
+       "share": 0.49
+      },
+      {
+       "color": "#98a2b3",
+       "share": 0.42
+      },
+      {
+       "color": "#5a9bfc",
+       "share": 0.04
+      },
+      {
+       "color": "#dbe6f7",
+       "share": 0.03
+      },
+      {
+       "color": "#0a0d14",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#0a0d14",
+      "hsl": {
+       "h": 222,
+       "s": 0.33,
+       "l": 0.06
+      },
+      "fg": "#e9edf3"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 22,
+     "inHero": 4,
+     "radius": 2,
+     "height": 32,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "GitHub",
+      "Clone on GitHub",
+      "Play MP4 loop",
+      "Scrub frames"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 8,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 2975
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 6,
+     "fixed": false,
+     "height": 76,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "schibsted grotesk",
+     "schibsted grotesk fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 10569,
+    "margins": {
+     "left": 43,
+     "right": 57
+    },
+    "sections": [
+     {
+      "sel": "section.hero-section",
+      "tag": "section",
+      "top": 76,
+      "height": 996,
+      "words": 158,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Drive After Effects",
+       "size": 65,
+       "tag": "h1"
+      },
+      "left": 43,
+      "right": 59,
+      "textLeft": 43,
+      "textRight": 72,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#renders.band",
+      "tag": "section",
+      "top": 1072,
+      "height": 1692,
+      "words": 158,
+      "media": 6,
+      "middle": 58,
+      "heading": {
+       "text": "Real After Effects projects you can still edit",
+       "size": 43,
+       "tag": "h2"
+      },
+      "left": 43,
+      "right": 43,
+      "textLeft": 43,
+      "textRight": 87,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#pipeline.scene.is-live",
+      "tag": "section",
+      "top": 2764,
+      "height": 3600,
+      "words": 186,
+      "media": 4,
+      "middle": 48,
+      "heading": {
+       "text": "How one script builds a comp",
+       "size": 43,
+       "tag": "h2"
+      },
+      "left": 43,
+      "right": 43,
+      "textLeft": 43,
+      "textRight": 43,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section#architecture.band",
+      "tag": "section",
+      "top": 6364,
+      "height": 860,
+      "words": 157,
+      "media": 1,
+      "middle": 72,
+      "heading": {
+       "text": "Live GUI bridge and headless CLI",
+       "size": 43,
+       "tag": "h2"
+      },
+      "left": 57,
+      "right": 89,
+      "textLeft": 57,
+      "textRight": 89,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#tools.band.band-surface",
+      "tag": "section",
+      "top": 7224,
+      "height": 2028,
+      "words": 362,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "105 tools across twelve groups",
+       "size": 43,
+       "tag": "h2"
+      },
+      "left": 43,
+      "right": 101,
+      "textLeft": 43,
+      "textRight": 101,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#setup.band",
+      "tag": "section",
+      "top": 9251,
+      "height": 890,
+      "words": 134,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Run it locally in four commands",
+       "size": 43,
+       "tag": "h2"
+      },
+      "left": 43,
+      "right": 43,
+      "textLeft": 43,
+      "textRight": 57,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer.band-surface",
+      "tag": "footer",
+      "top": 10141,
+      "height": 427,
+      "words": 31,
+      "media": 0,
+      "middle": 162,
+      "heading": {
+       "text": "ae-mcp",
+       "size": 216,
+       "tag": "p"
+      },
+      "left": 43,
+      "right": 43,
+      "textLeft": 43,
+      "textRight": 43,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 7080,
+      "height": 280
+     },
+     {
+      "top": 9092,
+      "height": 296
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Drive After Effects via MCP",
+      "size": 65,
+      "top": 105,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 43,
+      "n": 12
+     },
+     {
+      "x": 749,
+      "n": 8
+     },
+     {
+      "x": 59,
+      "n": 5
+     },
+     {
+      "x": 736,
+      "n": 4
+     },
+     {
+      "x": 402,
+      "n": 2
+     },
+     {
+      "x": 1086,
+      "n": 2
+     },
+     {
+      "x": 851,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 34,
+    "bodySize": 17,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.11,
+    "voidBox": {
+     "x": 960,
+     "y": 480,
+     "w": 480,
+     "h": 300
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 11,
+   "filled": [
+    0.72,
+    0.7,
+    0.52,
+    0.75,
+    0.89,
+    0.61,
+    0.5,
+    0.26,
+    0.38,
+    0.62,
+    0.63
+   ],
+   "motion": {
+    "elements": 29,
+    "css": 0,
+    "transitions": 4,
+    "scripted": 25,
+    "videos": 2,
+    "playingVideos": 2
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 10672,
+     "screens": 10.4,
+     "words": 1105,
+     "img": 10,
+     "video": 2,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 5,
+     "uiAbuse": false,
+     "realPictures": 9,
+     "videoCount": 1,
+     "uiPictures": 4,
+     "pictureSamples": [
+      "mcb_s2_stamp.png",
+      "mcb_s3_xray.png",
+      "mcb_s5_steps.png",
+      "after_v2_scene1_hook.png",
+      "crinkle_closeup.png",
+      "after_v2_transition_wipe.png",
+      "mcb_s6_house.png",
+      "ae_cep_bridge_live.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Drive After Effects via MCP",
+     "words": 5,
+     "chars": 27,
+     "lines": 2,
+     "size": 34.6,
+     "vw": 4.5,
+     "font": "Schibsted Grotesk",
+     "weight": 700,
+     "tracking": -0.03,
+     "leading": 0.98,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.43,
+     "top": 84,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Drive After Effects via MCP",
+     "words": 5,
+     "lines": 2,
+     "size": 34.6,
+     "font": "Schibsted Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Drive After Effects via MCP",
+      "words": 5,
+      "chars": 27,
+      "lines": 2,
+      "size": 34.6,
+      "vw": 4.5,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 84,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Real After Effects projects you can still edit",
+      "words": 8,
+      "chars": 46,
+      "lines": 2,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.55,
+      "top": 1755,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How one script builds a comp",
+      "words": 6,
+      "chars": 28,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.55,
+      "top": 3790,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Live GUI bridge and headless CLI",
+      "words": 6,
+      "chars": 32,
+      "lines": 2,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.55,
+      "top": 5908,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "105 tools across twelve groups",
+      "words": 5,
+      "chars": 30,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.55,
+      "top": 6639,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Run it locally in four commands",
+      "words": 6,
+      "chars": 31,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.55,
+      "top": 9264,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "ae-mcp",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 115.2,
+      "vw": 15,
+      "font": "Schibsted Grotesk",
+      "weight": 800,
+      "tracking": -0.05,
+      "leading": 0.85,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.86,
+      "top": 10541,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 7,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 6,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Schibsted Grotesk",
+       "share": 0.88,
+       "mono": false
+      },
+      {
+       "family": "monospace",
+       "share": 0.12,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      14,
+      17,
+      21,
+      28,
+      35,
+      115
+     ],
+     "sizeCount": 6,
+     "notLoaded": [],
+     "body": {
+      "font": "Schibsted Grotesk",
+      "size": 17,
+      "leading": 1.55,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 7.5
+     },
+     "measureChars": 73,
+     "max": {
+      "size": 115.2,
+      "vw": 15,
+      "font": "Schibsted Grotesk",
+      "text": "ae-mcp"
+     },
+     "monoShare": 0.12,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "monospace"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.06,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0a0d14",
+     "bodyBgHsl": {
+      "h": 222,
+      "s": 0.33,
+      "l": 0.06
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#141821",
+       "top": 347,
+       "hsl": {
+        "h": 222,
+        "s": 0.25,
+        "l": 0.1
+       }
+      },
+      {
+       "color": "#0e1118",
+       "top": 434,
+       "hsl": {
+        "h": 222,
+        "s": 0.26,
+        "l": 0.07
+       }
+      },
+      {
+       "color": "#0a0d14",
+       "top": 2335,
+       "hsl": {
+        "h": 222,
+        "s": 0.33,
+        "l": 0.06
+       }
+      },
+      {
+       "color": "#131824",
+       "top": 3737,
+       "hsl": {
+        "h": 222,
+        "s": 0.31,
+        "l": 0.11
+       }
+      },
+      {
+       "color": "#1b2232",
+       "top": 4622,
+       "hsl": {
+        "h": 222,
+        "s": 0.3,
+        "l": 0.15
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#e9edf3",
+       "share": 0.49
+      },
+      {
+       "color": "#98a2b3",
+       "share": 0.42
+      },
+      {
+       "color": "#5a9bfc",
+       "share": 0.04
+      },
+      {
+       "color": "#dbe6f7",
+       "share": 0.03
+      },
+      {
+       "color": "#0a0d14",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#0a0d14",
+      "hsl": {
+       "h": 222,
+       "s": 0.33,
+       "l": 0.06
+      },
+      "fg": "#e9edf3"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 22,
+     "inHero": 4,
+     "radius": 2,
+     "height": 32,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "GitHub",
+      "Clone on GitHub",
+      "Play MP4 loop",
+      "Scrub frames"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 8,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 3961
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "video",
+      "ratio": 0.1
+     }
+    ],
+    "nav": {
+     "links": 6,
+     "fixed": false,
+     "height": 76,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "schibsted grotesk",
+     "schibsted grotesk fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 10672,
+    "margins": {
+     "left": 23,
+     "right": 23
+    },
+    "sections": [
+     {
+      "sel": "section.hero-section",
+      "tag": "section",
+      "top": 76,
+      "height": 1583,
+      "words": 158,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Drive After Effects",
+       "size": 35,
+       "tag": "h1"
+      },
+      "left": 23,
+      "right": 46,
+      "textLeft": 23,
+      "textRight": 56,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#renders.band",
+      "tag": "section",
+      "top": 1659,
+      "height": 2078,
+      "words": 158,
+      "media": 6,
+      "middle": 0,
+      "heading": {
+       "text": "Real After Effects projects you can still edit",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 23,
+      "right": 23,
+      "textLeft": 23,
+      "textRight": 59,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#pipeline.scene.is-rest",
+      "tag": "section",
+      "top": 3737,
+      "height": 1609,
+      "words": 186,
+      "media": 4,
+      "middle": 0,
+      "heading": {
+       "text": "How one script builds a comp",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 23,
+      "right": 34,
+      "textLeft": 23,
+      "textRight": 43,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#architecture.band",
+      "tag": "section",
+      "top": 5346,
+      "height": 1197,
+      "words": 157,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 23,
+      "right": 37,
+      "textLeft": 23,
+      "textRight": 131,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#tools.band.band-surface",
+      "tag": "section",
+      "top": 6543,
+      "height": 2624,
+      "words": 362,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "105 tools across twelve groups",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 23,
+      "right": 23,
+      "textLeft": 23,
+      "textRight": 39,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#setup.band",
+      "tag": "section",
+      "top": 9168,
+      "height": 1155,
+      "words": 134,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Run it locally in four commands",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 23,
+      "right": 23,
+      "textLeft": 23,
+      "textRight": 37,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer.band-surface",
+      "tag": "footer",
+      "top": 10323,
+      "height": 349,
+      "words": 31,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "ae-mcp",
+       "size": 115,
+       "tag": "p"
+      },
+      "left": 23,
+      "right": 144,
+      "textLeft": 23,
+      "textRight": 144,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Drive After Effects via MCP",
+      "size": 35,
+      "top": 84,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 23,
+      "n": 23
+     },
+     {
+      "x": 39,
+      "n": 7
+     },
+     {
+      "x": 408,
+      "n": 4
+     }
+    ],
+    "leftBlocks": 34,
+    "bodySize": 17,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.66,
+    0.92,
+    0.7,
+    0.47,
+    0.73,
+    0.7,
+    0.79,
+    0.86,
+    0.87,
+    0.87,
+    0.73,
+    0.8
+   ],
+   "motion": {
+    "elements": 29,
+    "css": 0,
+    "transitions": 4,
+    "scripted": 25,
+    "videos": 2,
+    "playingVideos": 2
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 15196,
+     "screens": 18,
+     "words": 1080,
+     "img": 10,
+     "video": 2,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 5,
+     "uiAbuse": false,
+     "realPictures": 9,
+     "videoCount": 1,
+     "uiPictures": 4,
+     "pictureSamples": [
+      "mcb_s2_stamp.png",
+      "mcb_s3_xray.png",
+      "mcb_s5_steps.png",
+      "after_v2_scene1_hook.png",
+      "crinkle_closeup.png",
+      "after_v2_transition_wipe.png",
+      "mcb_s6_house.png",
+      "ae_cep_bridge_live.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Drive After Effects via MCP",
+     "words": 5,
+     "chars": 27,
+     "lines": 2,
+     "size": 34,
+     "vw": 8.7,
+     "font": "Schibsted Grotesk",
+     "weight": 700,
+     "tracking": -0.03,
+     "leading": 0.98,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.77,
+     "top": 84,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Drive After Effects via MCP",
+     "words": 5,
+     "lines": 2,
+     "size": 34,
+     "font": "Schibsted Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Drive After Effects via MCP",
+      "words": 5,
+      "chars": 27,
+      "lines": 2,
+      "size": 34,
+      "vw": 8.7,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 84,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Real After Effects projects you can still edit",
+      "words": 8,
+      "chars": 46,
+      "lines": 2,
+      "size": 25.5,
+      "vw": 6.5,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 2106,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How one script builds a comp",
+      "words": 6,
+      "chars": 28,
+      "lines": 2,
+      "size": 25.5,
+      "vw": 6.5,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 4817,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Live GUI bridge and headless CLI",
+      "words": 6,
+      "chars": 32,
+      "lines": 2,
+      "size": 25.5,
+      "vw": 6.5,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 8696,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "105 tools across twelve groups",
+      "words": 5,
+      "chars": 30,
+      "lines": 2,
+      "size": 25.5,
+      "vw": 6.5,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 9711,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Run it locally in four commands",
+      "words": 6,
+      "chars": 31,
+      "lines": 2,
+      "size": 25.5,
+      "vw": 6.5,
+      "font": "Schibsted Grotesk",
+      "weight": 700,
+      "tracking": -0.025,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 13378,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "ae-mcp",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 59.5,
+      "vw": 15.3,
+      "font": "Schibsted Grotesk",
+      "weight": 800,
+      "tracking": -0.05,
+      "leading": 0.85,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 15110,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 7,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 6,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Schibsted Grotesk",
+       "share": 0.88,
+       "mono": false
+      },
+      {
+       "family": "monospace",
+       "share": 0.12,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      14,
+      17,
+      21,
+      26,
+      34,
+      60
+     ],
+     "sizeCount": 6,
+     "notLoaded": [],
+     "body": {
+      "font": "Schibsted Grotesk",
+      "size": 17,
+      "leading": 1.55,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 7.5
+     },
+     "measureChars": 41,
+     "max": {
+      "size": 59.5,
+      "vw": 15.3,
+      "font": "Schibsted Grotesk",
+      "text": "ae-mcp"
+     },
+     "monoShare": 0.12,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "monospace"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.06,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0a0d14",
+     "bodyBgHsl": {
+      "h": 222,
+      "s": 0.33,
+      "l": 0.06
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#141821",
+       "top": 436,
+       "hsl": {
+        "h": 222,
+        "s": 0.25,
+        "l": 0.1
+       }
+      },
+      {
+       "color": "#0e1118",
+       "top": 558,
+       "hsl": {
+        "h": 222,
+        "s": 0.26,
+        "l": 0.07
+       }
+      },
+      {
+       "color": "#171c27",
+       "top": 1424,
+       "hsl": {
+        "h": 221,
+        "s": 0.26,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#131824",
+       "top": 2376,
+       "hsl": {
+        "h": 222,
+        "s": 0.31,
+        "l": 0.11
+       }
+      },
+      {
+       "color": "#0a0d14",
+       "top": 2925,
+       "hsl": {
+        "h": 222,
+        "s": 0.33,
+        "l": 0.06
+       }
+      },
+      {
+       "color": "#1b2232",
+       "top": 7497,
+       "hsl": {
+        "h": 222,
+        "s": 0.3,
+        "l": 0.15
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#e9edf3",
+       "share": 0.49
+      },
+      {
+       "color": "#98a2b3",
+       "share": 0.43
+      },
+      {
+       "color": "#5a9bfc",
+       "share": 0.04
+      },
+      {
+       "color": "#dbe6f7",
+       "share": 0.03
+      },
+      {
+       "color": "#0a0d14",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#0a0d14",
+      "hsl": {
+       "h": 222,
+       "s": 0.33,
+       "l": 0.06
+      },
+      "fg": "#e9edf3"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 22,
+     "inHero": 4,
+     "radius": 2,
+     "height": 32,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "GitHub",
+      "Clone on GitHub",
+      "Play MP4 loop",
+      "Scrub frames"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 7,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 5038
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "video",
+      "ratio": 0.14
+     }
+    ],
+    "nav": {
+     "links": 2,
+     "fixed": false,
+     "height": 76,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "schibsted grotesk",
+     "schibsted grotesk fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 15196,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "section.hero-section",
+      "tag": "section",
+      "top": 76,
+      "height": 1935,
+      "words": 158,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Drive After Effects",
+       "size": 34,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 42,
+      "textLeft": 20,
+      "textRight": 42,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#renders.band",
+      "tag": "section",
+      "top": 2010,
+      "height": 2758,
+      "words": 158,
+      "media": 6,
+      "middle": 0,
+      "heading": {
+       "text": "Real After Effects projects you can still edit",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 32,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#pipeline.scene.is-rest",
+      "tag": "section",
+      "top": 4769,
+      "height": 3547,
+      "words": 186,
+      "media": 4,
+      "middle": 0,
+      "heading": {
+       "text": "How one script builds a comp",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 31,
+      "textLeft": 20,
+      "textRight": 32,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#architecture.band",
+      "tag": "section",
+      "top": 8315,
+      "height": 1300,
+      "words": 157,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Live GUI bridge and headless CLI",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 24,
+      "textLeft": 20,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#tools.band.band-surface",
+      "tag": "section",
+      "top": 9615,
+      "height": 3667,
+      "words": 341,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "105 tools across twelve groups",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 30,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#setup.band",
+      "tag": "section",
+      "top": 13282,
+      "height": 1509,
+      "words": 134,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Run it locally in four commands",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 27,
+      "textLeft": 20,
+      "textRight": 27,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer.band-surface",
+      "tag": "footer",
+      "top": 14792,
+      "height": 405,
+      "words": 31,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "ae-mcp",
+       "size": 60,
+       "tag": "p"
+      },
+      "left": 20,
+      "right": 28,
+      "textLeft": 20,
+      "textRight": 28,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Drive After Effects via MCP",
+      "size": 34,
+      "top": 84,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 23
+     },
+     {
+      "x": 36,
+      "n": 11
+     }
+    ],
+    "leftBlocks": 34,
+    "bodySize": 17,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\Users\\Carlos\\Desktop\\ae mcp\\website\\.taste-skill\\inspect\\desktop-fold.jpg",
+   "pages": [
+    "C:\\Users\\Carlos\\Desktop\\ae mcp\\website\\.taste-skill\\inspect\\desktop-page-01.jpg",
+    "C:\\Users\\Carlos\\Desktop\\ae mcp\\website\\.taste-skill\\inspect\\desktop-page-02.jpg",
+    "C:\\Users\\Carlos\\Desktop\\ae mcp\\website\\.taste-skill\\inspect\\desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "C:\\Users\\Carlos\\Desktop\\ae mcp\\website\\.taste-skill\\inspect\\tablet-fold.jpg",
+   "pages": [
+    "C:\\Users\\Carlos\\Desktop\\ae mcp\\website\\.taste-skill\\inspect\\tablet-page-01.jpg",
+    "C:\\Users\\Carlos\\Desktop\\ae mcp\\website\\.taste-skill\\inspect\\tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\Users\\Carlos\\Desktop\\ae mcp\\website\\.taste-skill\\inspect\\mobile-fold.jpg",
+   "pages": [
+    "C:\\Users\\Carlos\\Desktop\\ae mcp\\website\\.taste-skill\\inspect\\mobile-page-01.jpg",
+    "C:\\Users\\Carlos\\Desktop\\ae mcp\\website\\.taste-skill\\inspect\\mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

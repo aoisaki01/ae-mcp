@@ -1,19 +1,20 @@
 # After Effects 2024 MCP server (ae-mcp)
 
 [![Version](https://img.shields.io/badge/version-2.0.1-blue.svg)](#tool-groups-105-tools)
+[![Website](https://img.shields.io/badge/Live%20Studio%20Site-aoisaki01.github.io%2Fae--mcp-2D8CFF.svg)](https://aoisaki01.github.io/ae-mcp/)
 [![After Effects](https://img.shields.io/badge/Adobe%20After%20Effects-2024%20(v24.6.1)-9999FF.svg)](./docs/01-audit-instalasi-dan-runtime.md)
 [![MCP Tools](https://img.shields.io/badge/MCP%20Tools-105-success.svg)](#tool-groups-105-tools)
 [![Bridge](https://img.shields.io/badge/Bridge-CEP%2011%2F12%20%2B%20Headless%20CLI-orange.svg)](#how-it-works)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
+[Live Studio Site](https://aoisaki01.github.io/ae-mcp/) ·
 [Before and after](#before-and-after) ·
 [Remotion vs After Effects](#remotion-output-vs-native-after-effects) ·
 [Rendered frames](#rendered-frames-and-live-bridge) ·
 [How it works](#how-it-works) ·
 [Tool groups](#tool-groups-105-tools) ·
 [Quick start](#quick-start) ·
-[Audit docs](./docs/README.md) ·
-[Website](https://aemcp.ixta.site)
+[Audit docs](./docs/README.md)
 
 `ae-mcp` is a Model Context Protocol (MCP) server for Adobe After Effects 2024 (`v24.6.1`, Windows x64). An AI agent connected over stdio can build and edit real `.aep` projects with native compositions, shape layers, keyframes, expressions, audio tracks, and render queue jobs. Because everything lives as native AE layers, a human editor can open the project afterward and adjust any timing, path, or label by hand.
 
@@ -286,7 +287,6 @@ ae-mcp/
 │
 ├── assets/showcase/                       # Before/after renders, Remotion comparisons, and panel capture
 ├── docs/                                  # Local AE 2024 installation audit and tool specs (Indonesian)
-├── website/                               # Next.js 15 promotional site (aemcp.ixta.site)
 └── scripts/                               # install-cep.ps1 and test-mcp.mjs
 ```
 
