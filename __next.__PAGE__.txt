@@ -1,0 +1,44 @@
+1:"$Sreact.fragment"
+2:"/ae-mcp/_next/static/chunks/0fm3xjcears7m.js"
+3:I[88287,["$2"],"default"]
+4:I[74895,["$2"],"default"]
+8:"/ae-mcp/_next/static/chunks/2az-g0vee91xs.js"
+9:I[76296,["$2","$8"],"StudioTopBar"]
+a:I[10868,["$2","$8"],"HeroCompositor"]
+b:"TimelineScrubberSection"
+c:I[42560,["$2","$8"],"$b"]
+d:"ComparisonLabSection"
+e:I[64753,["$2","$8"],"$d"]
+f:"ArchitectureSection"
+10:I[61731,["$2","$8"],"$f"]
+11:"ToolExplorerSection"
+12:I[16471,["$2","$8"],"$11"]
+13:"QuickStartSection"
+14:I[76873,["$2","$8"],"$13"]
+15:I[33570,["$2","$8"],"default"]
+1f:"ViewportBoundary"
+20:I[51858,["$2"],"$1f"]
+21:"MetadataBoundary"
+22:I[51858,["$2"],"$21"]
+23:"$Sreact.suspense"
+24:I[49310,["$2"],"IconMark"]
+:HL["/ae-mcp/_next/static/chunks/0awpqwjwwxizc.css","style"]
+6:X
+7:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"min-h-screen bg-[#0B0B10] text-[#F4F5FA]","children":[["$","$L9",null,{}],["$","main",null,{"children":[["$","$La",null,{}],["$","$Lc",null,{}],["$","$Le",null,{}],["$","$L10",null,{}],["$","$L12",null,{}],["$","$L14",null,{}]]}],["$","footer",null,{"className":"bg-[#09090D] py-12 sm:py-16","children":["$","div",null,{"className":"mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8","children":[["$","div",null,{"className":"flex flex-col justify-between gap-8 border-b border-white/10 pb-10 md:flex-row md:items-end","children":[["$","div",null,{"children":[["$","div",null,{"className":"flex items-center gap-3","children":[["$","div",null,{"className":"flex h-10 w-10 items-center justify-center rounded-md border border-[#9999FF]/70 bg-[#00005B] text-[15px] font-bold text-[#9999FF]","children":"Ae"}],["$","span",null,{"className":"font-display text-[32px] font-bold tracking-[-0.04em] text-white sm:text-[44px]","children":"ae-mcp"}]]}],["$","p",null,{"className":"mt-3 max-w-[460px] text-[14px] leading-[1.6] text-[#9BA0B4]","children":"Adobe After Effects 2024 MCP Server by aoisaki01. Native compositions, keyframes, expressions, and batch rendering for AI coding agents."}]]}],["$","div",null,{"className":"grid grid-cols-1 gap-2.5 sm:grid-cols-2","children":[["$","a","GitHub Repository",{"href":"https://github.com/aoisaki01/ae-mcp","target":"_blank","rel":"noopener noreferrer","className":"inline-flex items-center gap-1.5 text-[13px] font-medium text-[#B8BDD1] transition-colors hover:text-white","children":[["$","span",null,{"children":"GitHub Repository"}],["$","$L15",null,{"icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"h-3.5 w-3.5 text-[#6E7387]"}]]}],["$","a","Master 9x16 .aep Template",{"href":"https://github.com/aoisaki01/ae-mcp/tree/main/templates","target":"_blank","rel":"noopener noreferrer","className":"inline-flex items-center gap-1.5 text-[13px] font-medium text-[#B8BDD1] transition-colors hover:text-white","children":[["$","span",null,{"children":"Master 9x16 .aep Template"}],["$","$L15",null,{"icon":"$7:0:1:d:r:props:children:0:props:children:2:props:children:props:children:0:props:children:1:props:children:0:props:children:1:props:icon","className":"h-3.5 w-3.5 text-[#6E7387]"}]]}],["$","a","ae-video-production Skill",{"href":"https://github.com/aoisaki01/ae-mcp/tree/main/skills/ae-video-production","target":"_blank","rel":"noopener noreferrer","className":"inline-flex items-center gap-1.5 text-[13px] font-medium text-[#B8BDD1] transition-colors hover:text-white","children":["$L16","$L17"]}],"$L18","$L19","$L1a"]}]]}],"$L1b"]}]}]]}],["$L1c"],"$L1d"]}],"p":"$@1e","v":null,"s":"$6"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ae-mcp/_next/static/chunks/0awpqwjwwxizc.css","precedence":"next"}],["$","script","script-0",{"src":"/ae-mcp/_next/static/chunks/0fm3xjcears7m.js","async":true}]],["$","html",null,{"lang":"en","className":"ZeoncW_variable PworYq_variable _48uFsW_variable dark scroll-smooth","children":["$","body",null,{"className":"min-h-screen bg-[#0B0B10] text-[#F4F5FA] antialiased selection:bg-[#2D8CFF]/30 selection:text-white","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$23",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ae-mcp | Adobe After Effects 2024 MCP Server (105 Native Tools)"}],["$","meta","1",{"name":"description","content":"Control Adobe After Effects 2024 natively with an AI agent. 105 MCP tools over a live CEP bridge and headless CLI to generate editable compositions, shape layers, keyframes, expressions, and MP4 renders."}],["$","link","2",{"rel":"icon","href":"/ae-mcp/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L24","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@25","v":null,"s":"$6"}},"u":"$@26","b":"E1bbEhnvKuwZl7Kmoceox"}
+27:I[51858,["$2"],"OutletBoundary"]
+16:["$","span",null,{"children":"ae-video-production Skill"}]
+17:["$","$L15",null,{"icon":"$7:0:1:d:r:props:children:0:props:children:2:props:children:props:children:0:props:children:1:props:children:0:props:children:1:props:icon","className":"h-3.5 w-3.5 text-[#6E7387]"}]
+18:["$","a","Local AE 2024 Audit Docs",{"href":"https://github.com/aoisaki01/ae-mcp/tree/main/docs","target":"_blank","rel":"noopener noreferrer","className":"inline-flex items-center gap-1.5 text-[13px] font-medium text-[#B8BDD1] transition-colors hover:text-white","children":[["$","span",null,{"children":"Local AE 2024 Audit Docs"}],["$","$L15",null,{"icon":"$7:0:1:d:r:props:children:0:props:children:2:props:children:props:children:0:props:children:1:props:children:0:props:children:1:props:icon","className":"h-3.5 w-3.5 text-[#6E7387]"}]]}]
+19:["$","a","Contributing (ES3 Rules)",{"href":"https://github.com/aoisaki01/ae-mcp/blob/main/CONTRIBUTING.md","target":"_blank","rel":"noopener noreferrer","className":"inline-flex items-center gap-1.5 text-[13px] font-medium text-[#B8BDD1] transition-colors hover:text-white","children":[["$","span",null,{"children":"Contributing (ES3 Rules)"}],["$","$L15",null,{"icon":"$7:0:1:d:r:props:children:0:props:children:2:props:children:props:children:0:props:children:1:props:children:0:props:children:1:props:icon","className":"h-3.5 w-3.5 text-[#6E7387]"}]]}]
+1a:["$","a","MIT License",{"href":"https://github.com/aoisaki01/ae-mcp/blob/main/LICENSE","target":"_blank","rel":"noopener noreferrer","className":"inline-flex items-center gap-1.5 text-[13px] font-medium text-[#B8BDD1] transition-colors hover:text-white","children":[["$","span",null,{"children":"MIT License"}],["$","$L15",null,{"icon":"$7:0:1:d:r:props:children:0:props:children:2:props:children:props:children:0:props:children:1:props:children:0:props:children:1:props:icon","className":"h-3.5 w-3.5 text-[#6E7387]"}]]}]
+1b:["$","div",null,{"className":"mt-6 flex flex-col justify-between gap-2 text-[12px] text-[#6E7387] sm:flex-row","children":[["$","span",null,{"children":"MIT License · Built for Adobe After Effects 2024 (v24.6.1.2)"}],["$","span",null,{"className":"font-mono","children":"v2.0.1 · 105 MCP Tools"}]]}]
+1c:["$","script","script-0",{"src":"/ae-mcp/_next/static/chunks/2az-g0vee91xs.js","async":true}]
+1d:["$","$L27",null,{"children":["$","$23",null,{"name":"Next.MetadataOutlet","children":"$@28"}]}]
+6:300
+28:null
+26:true
+6:C
+5:"$undefined"
+25:"$undefined"
+1e:"$undefined"
