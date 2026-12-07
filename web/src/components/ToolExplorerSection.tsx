@@ -5,15 +5,16 @@ import { Check, Copy, Search, Undo2 } from "lucide-react";
 import { AE_TOOLS, TOOL_DOMAINS } from "@/data/tools";
 
 export function ToolExplorerSection() {
-  const [selectedDomain, setSelectedDomain] = useState<number>(12);
+  const [selectedDomain, setSelectedDomain] = useState<number>(13);
   const [query, setQuery] = useState("");
-  const [selectedToolName, setSelectedToolName] = useState("ae_batch_execute");
+  const [selectedToolName, setSelectedToolName] = useState("ae_svg_import_as_shapes");
   const [copiedJson, setCopiedJson] = useState(false);
 
   const orderedDomains = useMemo(() => {
+    const studio = TOOL_DOMAINS.find((d) => d.id === 13);
     const macro = TOOL_DOMAINS.find((d) => d.id === 12);
-    const rest = TOOL_DOMAINS.filter((d) => d.id !== 12);
-    return macro ? [macro, ...rest] : TOOL_DOMAINS;
+    const rest = TOOL_DOMAINS.filter((d) => d.id !== 13 && d.id !== 12);
+    return [...(studio ? [studio] : []), ...(macro ? [macro] : []), ...rest];
   }, []);
 
   const filteredTools = useMemo(() => {
@@ -58,10 +59,10 @@ export function ToolExplorerSection() {
         <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <h2 className="font-display text-[30px] font-bold tracking-[-0.03em] text-white sm:text-[38px]">
-              Effects &amp; Presets Style: All 105 MCP Tools
+              Effects &amp; Presets Style: All 112 MCP Tools
             </h2>
             <p className="mt-2 max-w-[680px] text-[15px] leading-[1.6] text-[#A6ACC0]">
-              Browse every tool exposed by the server across all 12 groups. Production macros sit first so agents use safe batch and layout tools before dropping down to raw DOM calls.
+              Browse every tool exposed by v3.0 across all 13 groups. Studio &amp; Vision tools and production macros sit first so agents use safe batch, SVG, layout, and audit tools before dropping down to raw DOM calls.
             </p>
           </div>
           <div className="font-mono text-[13px] text-[#9999FF]">
@@ -79,8 +80,8 @@ export function ToolExplorerSection() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Filter 105 tools (e.g. karaoke, keyframe, aerender)..."
-                aria-label="Search 105 MCP tools"
+                placeholder="Filter 112 tools (e.g. svg, audit, preset, karaoke, aerender)..."
+                aria-label="Search 112 MCP tools"
                 className="w-full rounded-md border border-white/12 bg-[#0E0E15] py-2 pl-9 pr-3 text-[13px] text-white placeholder-[#6E7387] focus:border-[#2D8CFF] focus:outline-none"
               />
             </div>
@@ -110,7 +111,7 @@ export function ToolExplorerSection() {
                         : "border-white/10 bg-[#12121A] text-[#A6ACC0] hover:border-white/25 hover:text-white"
                     }`}
                   >
-                    {d.id === 12 ? `★ ${d.short}` : `${d.id}. ${d.short}`} ({count})
+                    {d.id === 13 || d.id === 12 ? `★ ${d.short}` : `${d.id}. ${d.short}`} ({count})
                   </button>
                 );
               })}

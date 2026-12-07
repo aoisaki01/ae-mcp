@@ -1,4 +1,4 @@
-/* Pure ES3 Helpers for AE MCP ExtendScript Host (v2.0 — layerId + Macro Support) */
+/* Pure ES3 Helpers for AE MCP ExtendScript Host (v3.0 — Self-Healing Errors, Color Normalizer, Font Safety, layerId) */
 var AEMCP = AEMCP || {};
 AEMCP.handlers = AEMCP.handlers || {};
 
@@ -22,7 +22,11 @@ AEMCP.enumName = function (enumObj, numVal) {
 };
 
 AEMCP.hexToRgb = function (hexStr) {
-  if (Array.isArray(hexStr)) return hexStr.slice(0, 3);
+  if (Array.isArray(hexStr)) {
+    var r = Number(hexStr[0] || 0), g = Number(hexStr[1] || 0), b = Number(hexStr[2] || 0);
+    if (r > 1 || g > 1 || b > 1) return [r / 255, g / 255, b / 255];
+    return [r, g, b];
+  }
   var s = String(hexStr || "#16161a").replace("#", "");
   if (s.length === 3) s = s.charAt(0) + s.charAt(0) + s.charAt(1) + s.charAt(1) + s.charAt(2) + s.charAt(2);
   return [
@@ -34,10 +38,110 @@ AEMCP.hexToRgb = function (hexStr) {
 
 AEMCP.hexToRgba = function (hexStr, alpha) {
   if (Array.isArray(hexStr)) {
-    return hexStr.length >= 4 ? hexStr.slice(0, 4) : [hexStr[0], hexStr[1], hexStr[2], alpha !== undefined ? alpha : 1];
+    var rgbArr = AEMCP.hexToRgb(hexStr);
+    var aVal = hexStr.length >= 4 ? Number(hexStr[3]) : (alpha !== undefined ? alpha : 1);
+    if (aVal > 1) aVal = aVal / 255;
+    return [rgbArr[0], rgbArr[1], rgbArr[2], aVal];
   }
   var rgb = AEMCP.hexToRgb(hexStr);
   return [rgb[0], rgb[1], rgb[2], alpha !== undefined ? alpha : 1];
+};
+
+AEMCP.normalizeColor = function (val, withAlpha) {
+  if (val === undefined || val === null) return withAlpha ? [0, 0, 0, 1] : [0, 0, 0];
+  return withAlpha ? AEMCP.hexToRgba(val) : AEMCP.hexToRgb(val);
+};
+
+// Cached normalized PostScript font lookup for Windows/AE font auto-correction & hints
+AEMCP._fontCache = null;
+AEMCP._ensureFontCache = function () {
+  if (AEMCP._fontCache !== null) return AEMCP._fontCache;
+  var list = [];
+  var byExact = {};
+  var byNorm = {};
+  try {
+    if (app.fonts && app.fonts.allFonts) {
+      var groups = app.fonts.allFonts;
+      for (var i = 0; i < groups.length; i++) {
+        var grp = groups[i];
+        for (var j = 0; j < grp.length; j++) {
+          var ps = String(grp[j].postScriptName || "");
+          if (!ps) continue;
+          var norm = ps.toLowerCase().replace(/[^a-z0-9]/g, "");
+          list.push({ ps: ps, norm: norm, family: String(grp[j].familyName || "") });
+          byExact[ps] = true;
+          if (!byNorm[norm]) byNorm[norm] = ps;
+        }
+      }
+    }
+  } catch (e) {}
+  AEMCP._fontCache = { list: list, byExact: byExact, byNorm: byNorm };
+  return AEMCP._fontCache;
+};
+
+AEMCP.applyFontSafely = function (textDoc, requestedFont) {
+  if (!requestedFont) return null;
+  var req = String(requestedFont);
+  var cache = AEMCP._ensureFontCache();
+
+  // Exact match against installed PostScript fonts (AE does NOT reject invalid names until sp.setValue!)
+  if (cache.byExact[req]) {
+    textDoc.font = req;
+    return null;
+  }
+
+  var reqNorm = req.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  // 1) Normalized alphanumeric match (e.g. "SegoeUI-Black" -> "SegoeUIBlack")
+  if (cache.byNorm[reqNorm]) {
+    var fixed = cache.byNorm[reqNorm];
+    textDoc.font = fixed;
+    return {
+      autoCorrected: true,
+      requested: req,
+      applied: fixed,
+      message: "Auto-corrected font '" + req + "' to installed PostScript name '" + fixed + "'."
+    };
+  }
+
+  // 2) Prefix / substring suggestions
+  textDoc.font = req;
+  var suggestions = [];
+  var prefix = reqNorm.substring(0, Math.min(6, reqNorm.length));
+  for (var i = 0; i < cache.list.length && suggestions.length < 6; i++) {
+    var item = cache.list[i];
+    if (prefix && (item.norm.indexOf(prefix) !== -1 || reqNorm.indexOf(item.norm) !== -1)) {
+      suggestions.push(item.ps);
+    }
+  }
+  return {
+    fallbackDetected: true,
+    requested: req,
+    actual: textDoc.font,
+    suggestions: suggestions,
+    message: "Font '" + req + "' not found in installed PostScript fonts."
+      + (suggestions.length ? " Closest installed PostScript fonts: " + suggestions.join(", ") : "")
+  };
+};
+
+AEMCP._listCompsSummary = function () {
+  var arr = [];
+  if (!app.project) return arr;
+  for (var i = 1; i <= app.project.numItems && arr.length < 30; i++) {
+    var it = app.project.item(i);
+    if (it instanceof CompItem) arr.push(it.id + ":" + it.name);
+  }
+  return arr;
+};
+
+AEMCP._listLayersSummary = function (comp) {
+  var arr = [];
+  if (!comp) return arr;
+  for (var i = 1; i <= comp.numLayers && arr.length < 40; i++) {
+    var l = comp.layer(i);
+    arr.push("#" + l.index + "(id=" + l.id + "):" + l.name);
+  }
+  return arr;
 };
 
 AEMCP.getComp = function (args) {
@@ -46,22 +150,22 @@ AEMCP.getComp = function (args) {
   if (args && args.compId !== undefined && args.compId !== null) {
     var byId = proj.itemByID(args.compId);
     if (byId && (byId instanceof CompItem)) return byId;
-    throw new Error("CompItem not found for compId=" + args.compId);
+    throw new Error("CompItem not found for compId=" + args.compId + ". Available comps: [" + AEMCP._listCompsSummary().join(", ") + "]");
   }
   if (args && args.compName) {
     for (var i = 1; i <= proj.numItems; i++) {
       var it = proj.item(i);
       if ((it instanceof CompItem) && it.name === args.compName) return it;
     }
-    throw new Error("CompItem not found for compName=" + args.compName);
+    throw new Error("CompItem not found for compName='" + args.compName + "'. Available comps: [" + AEMCP._listCompsSummary().join(", ") + "]");
   }
   if (proj.activeItem && (proj.activeItem instanceof CompItem)) {
     return proj.activeItem;
   }
-  throw new Error("No active CompItem and no compId/compName provided.");
+  throw new Error("No active CompItem and no compId/compName provided. Available comps: [" + AEMCP._listCompsSummary().join(", ") + "]");
 };
 
-// Supports permanent layerId, layerName, OR 1-based layerIndex!
+// Supports permanent layerId, layerName, OR 1-based layerIndex with self-healing error hints!
 AEMCP.getLayer = function (comp, layerIndexOrArgs, maybeLayerId) {
   var layerId = maybeLayerId;
   var layerIndex = layerIndexOrArgs;
@@ -75,15 +179,15 @@ AEMCP.getLayer = function (comp, layerIndexOrArgs, maybeLayerId) {
     for (var i = 1; i <= comp.numLayers; i++) {
       if (comp.layer(i).id === layerId) return comp.layer(i);
     }
-    throw new Error("Layer not found for layerId=" + layerId);
+    throw new Error("Layer not found for layerId=" + layerId + " in '" + comp.name + "'. Available layers: [" + AEMCP._listLayersSummary(comp).join(", ") + "]");
   }
   if (layerName) {
     var byN = comp.layers.byName(layerName);
     if (byN) return byN;
-    throw new Error("Layer not found for layerName=" + layerName);
+    throw new Error("Layer not found for layerName='" + layerName + "' in '" + comp.name + "'. Available layers: [" + AEMCP._listLayersSummary(comp).join(", ") + "]");
   }
-  if (layerIndex < 1 || layerIndex > comp.numLayers) {
-    throw new Error("layerIndex out of range: " + layerIndex + " (numLayers=" + comp.numLayers + ")");
+  if (layerIndex === undefined || layerIndex === null || layerIndex < 1 || layerIndex > comp.numLayers) {
+    throw new Error("layerIndex out of range: " + layerIndex + " (numLayers=" + comp.numLayers + ") in '" + comp.name + "'. Tip: pass permanent layerId. Available layers: [" + AEMCP._listLayersSummary(comp).join(", ") + "]");
   }
   return comp.layer(layerIndex);
 };
@@ -98,10 +202,23 @@ AEMCP.resolveProperty = function (layer, propPath) {
     if (!cur || typeof cur.property !== "function") {
       throw new Error("Cannot traverse property segment '" + seg + "' at index " + i);
     }
-    cur = cur.property(seg);
-    if (!cur) {
-      throw new Error("Property not found at segment '" + seg + "' (index " + i + ")");
+    var next = cur.property(seg);
+    if (!next) {
+      var children = [];
+      try {
+        if (cur.numProperties !== undefined) {
+          for (var c = 1; c <= cur.numProperties && children.length < 35; c++) {
+            var ch = cur.property(c);
+            children.push(ch.name + " (" + ch.matchName + ")");
+          }
+        }
+      } catch (eChild) {}
+      throw new Error(
+        "Property not found at segment '" + seg + "' (index " + i + ") on '" + cur.name + "'." +
+        (children.length ? " Valid child properties: [" + children.join(", ") + "]" : "")
+      );
     }
+    cur = next;
   }
   return cur;
 };

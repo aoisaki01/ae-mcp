@@ -17,7 +17,13 @@
         for (var k in a.properties) {
           if (a.properties.hasOwnProperty(k)) {
             var sub = el.property(k);
-            if (sub) sub.setValue(a.properties[k]);
+            if (sub) {
+              var v = a.properties[k];
+              if (sub.propertyValueType === PropertyValueType.COLOR) {
+                v = AEMCP.normalizeColor(v, true);
+              }
+              sub.setValue(v);
+            }
           }
         }
       }
@@ -76,7 +82,7 @@
       if (p.rotoBezier !== undefined) m.rotoBezier = !!p.rotoBezier;
       if (p.maskMotionBlur !== undefined) m.maskMotionBlur = AEMCP.resolveEnum(MaskMotionBlur, p.maskMotionBlur, m.maskMotionBlur);
       if (p.maskFeatherFalloff !== undefined) m.maskFeatherFalloff = AEMCP.resolveEnum(MaskFeatherFalloff, p.maskFeatherFalloff, m.maskFeatherFalloff);
-      if (p.color !== undefined) m.color = p.color;
+      if (p.color !== undefined) m.color = AEMCP.normalizeColor(p.color, false);
       if (p.feather !== undefined) m.property("ADBE Mask Feather").setValue(p.feather);
       if (p.opacity !== undefined) m.property("ADBE Mask Opacity").setValue(p.opacity);
       if (p.expansion !== undefined) m.property("ADBE Mask Offset").setValue(p.expansion);
@@ -127,18 +133,24 @@
       var l = AEMCP.getLayer(c, a);
       var sp = l.property("ADBE Text Properties").property("ADBE Text Document");
       var td = (a.timeSeconds !== undefined) ? sp.valueAtTime(a.timeSeconds, false) : sp.value;
-      var fields = ["text", "font", "fontSize", "applyFill", "fillColor", "applyStroke", "strokeColor", "strokeWidth", "strokeOverFill", "leading", "autoLeading", "tracking", "baselineShift", "fauxBold", "fauxItalic", "allCaps", "smallCaps", "boxTextSize"];
+      var fontWarning = null;
+      var fields = ["text", "fontSize", "applyFill", "applyStroke", "strokeWidth", "strokeOverFill", "leading", "autoLeading", "tracking", "baselineShift", "fauxBold", "fauxItalic", "allCaps", "smallCaps", "boxTextSize"];
       for (var i = 0; i < fields.length; i++) {
         var f = fields[i];
         if (a[f] !== undefined) td[f] = a[f];
       }
+      if (a.font !== undefined) fontWarning = AEMCP.applyFontSafely(td, a.font);
+      if (a.fillColor !== undefined) td.fillColor = AEMCP.normalizeColor(a.fillColor, false);
+      if (a.strokeColor !== undefined) td.strokeColor = AEMCP.normalizeColor(a.strokeColor, false);
       if (a.justification !== undefined) td.justification = AEMCP.resolveEnum(ParagraphJustification, a.justification, td.justification);
       if (a.lineJoinType !== undefined) td.lineJoinType = AEMCP.resolveEnum(LineJoinType, a.lineJoinType, td.lineJoinType);
       if (a.direction !== undefined) td.direction = AEMCP.resolveEnum(ParagraphDirection, a.direction, td.direction);
       if (a.digitSet !== undefined) td.digitSet = AEMCP.resolveEnum(DigitSet, a.digitSet, td.digitSet);
       if (a.timeSeconds !== undefined) sp.setValueAtTime(a.timeSeconds, td);
       else sp.setValue(td);
-      return { updated: true };
+      var res = { updated: true, font: td.font };
+      if (fontWarning) res.fontWarning = fontWarning;
+      return res;
     });
   };
 
@@ -150,13 +162,19 @@
       var td = sp.value;
       var rng = td.characterRange(a.start, a.end);
       var st = a.style || {};
-      var fields = ["font", "fontSize", "fillColor", "strokeColor", "tracking", "fauxBold", "fauxItalic", "baselineShift", "applyFill", "applyStroke"];
+      var fontWarning = null;
+      var fields = ["fontSize", "tracking", "fauxBold", "fauxItalic", "baselineShift", "applyFill", "applyStroke"];
       for (var i = 0; i < fields.length; i++) {
         var k = fields[i];
         if (st[k] !== undefined) rng[k] = st[k];
       }
+      if (st.font !== undefined) fontWarning = AEMCP.applyFontSafely(rng, st.font);
+      if (st.fillColor !== undefined) rng.fillColor = AEMCP.normalizeColor(st.fillColor, false);
+      if (st.strokeColor !== undefined) rng.strokeColor = AEMCP.normalizeColor(st.strokeColor, false);
       sp.setValue(td);
-      return { updated: true, start: a.start, end: a.end };
+      var res = { updated: true, start: a.start, end: a.end };
+      if (fontWarning) res.fontWarning = fontWarning;
+      return res;
     });
   };
 
@@ -200,7 +218,11 @@
         for (var pk in a.parameters) {
           if (a.parameters.hasOwnProperty(pk)) {
             var pr = ef.property(pk);
-            if (pr) pr.setValue(a.parameters[pk]);
+            if (pr) {
+              var pv = a.parameters[pk];
+              if (pr.propertyValueType === PropertyValueType.COLOR) pv = AEMCP.normalizeColor(pv, true);
+              pr.setValue(pv);
+            }
           }
         }
       }
@@ -251,11 +273,13 @@
           var pr = ef.property(pk);
           if (!pr) throw new Error("Effect parameter not found: " + pk);
           var spec = a.parameters[pk];
+          var isCol = (pr.propertyValueType === PropertyValueType.COLOR);
           if (spec && typeof spec === "object" && spec.hasOwnProperty("value")) {
-            if (spec.timeSeconds !== undefined) pr.setValueAtTime(spec.timeSeconds, spec.value);
-            else pr.setValue(spec.value);
+            var sv = isCol ? AEMCP.normalizeColor(spec.value, true) : spec.value;
+            if (spec.timeSeconds !== undefined) pr.setValueAtTime(spec.timeSeconds, sv);
+            else pr.setValue(sv);
           } else {
-            pr.setValue(spec);
+            pr.setValue(isCol ? AEMCP.normalizeColor(spec, true) : spec);
           }
           updated.push(pk);
         }

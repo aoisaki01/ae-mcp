@@ -19,7 +19,7 @@ const NAV_LINKS = [
   { href: "#timeline", label: "Timeline" },
   { href: "#compare", label: "Compare" },
   { href: "#architecture", label: "Architecture" },
-  { href: "#tools", label: "105 Tools" },
+  { href: "#tools", label: "112 Tools" },
   { href: "#setup", label: "Setup" },
 ];
 
@@ -46,7 +46,7 @@ export function StudioTopBar() {
               ae-mcp
             </span>
             <span className="hidden rounded border border-white/10 bg-[#1C1C28] px-1.5 py-0.5 font-mono text-[11px] text-[#9BA0B4] sm:inline-block">
-              v2.0.1
+              v3.0.0
             </span>
           </div>
         </a>
@@ -78,7 +78,7 @@ export function StudioTopBar() {
             className="hidden items-center gap-1.5 rounded border border-white/10 bg-[#181823] px-2.5 py-1.5 text-[12px] font-medium text-[#D6DAE8] transition-colors hover:border-[#9999FF]/50 hover:text-white sm:inline-flex"
           >
             <Layers className="h-3.5 w-3.5 text-[#9999FF]" />
-            <span>105 Tools</span>
+            <span>112 Tools</span>
           </a>
 
           <a

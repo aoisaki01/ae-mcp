@@ -16,6 +16,7 @@ const MCP_CONFIG = `{
       "command": "node",
       "args": ["C:\\\\path\\\\to\\\\ae-mcp\\\\dist\\\\index.js"],
       "env": {
+        "AE_MCP_PROFILE": "full",
         "ALLOW_RAW_JSX": "false"
       }
     }
@@ -80,9 +81,9 @@ export function QuickStartSection() {
               </pre>
 
               <div className="mt-4 rounded border border-[#24C768]/30 bg-[#101B16] p-3 font-mono text-[11px] leading-[1.55] text-[#98EAB9]">
-                <div>[ae-mcp-server] Ready on stdio (105 tools registered)</div>
-                <div>ae_list_presets: ok=true, total=702 · ae_cli_aerender: 24.6.1x2</div>
-                <div>ALL SMOKE TESTS PASSED!</div>
+                <div>[ae-mcp-server] Ready on stdio (v3.0.0 | 112 tools, 4 resources, 4 prompts)</div>
+                <div>ae_list_presets: 702 · ae_audio_detect_beats: 125 BPM · aerender: 24.6.1x2</div>
+                <div>ALL V3.0 SMOKE TESTS PASSED!</div>
               </div>
             </div>
           </div>
@@ -119,7 +120,7 @@ export function QuickStartSection() {
 
               <div className="mt-4 flex flex-col justify-between gap-3 rounded border border-white/10 bg-[#181824] p-3.5 sm:flex-row sm:items-center">
                 <div className="text-[13px] leading-[1.5] text-[#C6CBE0]">
-                  Include <code className="font-mono text-[#9999FF]">skills/ae-video-production</code> in your agent config so it defaults to v2.0 macros and PNG frame verification.
+                  Include <code className="font-mono text-[#9999FF]">skills/ae-video-production</code> or use built-in MCP prompts so your agent defaults to v3.0 Studio tools, layout audits, and inline PNG checks.
                 </div>
                 <a
                   href="https://github.com/aoisaki01/ae-mcp/tree/main/skills/ae-video-production"

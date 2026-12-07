@@ -1,35 +1,52 @@
 # After Effects 2024 MCP server (ae-mcp)
 
-[![Version](https://img.shields.io/badge/version-2.0.1-blue.svg)](#tool-groups-105-tools)
+[![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](#tool-groups-112-tools)
 [![Website](https://img.shields.io/badge/Live%20Studio%20Site-aoisaki01.github.io%2Fae--mcp-2D8CFF.svg)](https://aoisaki01.github.io/ae-mcp/)
 [![After Effects](https://img.shields.io/badge/Adobe%20After%20Effects-2024%20(v24.6.1)-9999FF.svg)](./docs/01-audit-instalasi-dan-runtime.md)
-[![MCP Tools](https://img.shields.io/badge/MCP%20Tools-105-success.svg)](#tool-groups-105-tools)
+[![MCP Tools](https://img.shields.io/badge/MCP%20Tools-112-success.svg)](#tool-groups-112-tools)
 [![Bridge](https://img.shields.io/badge/Bridge-CEP%2011%2F12%20%2B%20Headless%20CLI-orange.svg)](#how-it-works)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 [Live Studio Site](https://aoisaki01.github.io/ae-mcp/) ·
+[What is new in v3.0](#what-is-new-in-v30) ·
 [Before and after](#before-and-after) ·
 [Remotion vs After Effects](#remotion-output-vs-native-after-effects) ·
 [Rendered frames](#rendered-frames-and-live-bridge) ·
 [How it works](#how-it-works) ·
-[Tool groups](#tool-groups-105-tools) ·
+[Tool groups](#tool-groups-112-tools) ·
 [Quick start](#quick-start) ·
 [Audit docs](./docs/README.md)
 
-`ae-mcp` is a Model Context Protocol (MCP) server for Adobe After Effects 2024 (`v24.6.1`, Windows x64). An AI agent connected over stdio can build and edit real `.aep` projects with native compositions, shape layers, keyframes, expressions, audio tracks, and render queue jobs. Because everything lives as native AE layers, a human editor can open the project afterward and adjust any timing, path, or label by hand.
+`ae-mcp` is a Model Context Protocol (MCP) server for Adobe After Effects 2024 (`v24.6.1`, Windows x64). An AI agent connected over stdio can build and edit real `.aep` projects with native compositions, shape layers, keyframes, expressions, 3D camera rigs, audio tracks, and render queue jobs. Because everything lives as native AE layers, a human editor can open the project afterward and adjust any timing, path, or label by hand.
 
-The server exposes 105 tools: 95 core DOM and CLI tools across 11 groups, plus 10 production macros in group 12 for 9:16 sketch explainers, 16:9 paper-cut callouts, atomic batching, and still-frame QA. It connects to a live After Effects GUI session through a local CEP 11/12 extension and falls back to headless `AfterFX.com` and `aerender.exe` when the GUI is closed. The repository also includes the [`ae-video-production`](./skills/ae-video-production/SKILL.md) agent skill and a reusable [`sketch_explainer_9x16_master.aep`](./templates/sketch_explainer_9x16_master.aep) template.
+Version 3.0.0 exposes 112 tools across 13 groups (95 core DOM and CLI tools, 10 production macros, and 7 AI-native studio and vision tools), 4 MCP resources, 4 MCP prompts, server-level instructions, and inline PNG visual feedback. It connects to a live After Effects GUI session through a local CEP 11/12 extension and runs headlessly through `AfterFX.com` and `aerender.exe` when the GUI is closed. The repository also ships the [`ae-video-production`](./skills/ae-video-production/SKILL.md) agent skill and two starter templates: [`sketch_explainer_9x16_master.aep`](./templates/sketch_explainer_9x16_master.aep) and [`kinetic_svg_studio_16x9.aep`](./templates/kinetic_svg_studio_16x9.aep).
+
+## What is new in v3.0
+
+Version 3.0 focuses on helping AI agents reason cleanly inside After Effects without hitting DOM traps:
+
+- **Permanent `layerId` everywhere**: all 32 layer, property, shape, mask, text, effect, and expression tools that previously required fragile 1-based `layerIndex` now accept `layerId`, `layerName`, or `layerIndex`.
+- **Inline multimodal PNG vision**: `ae_comp_save_frame_png` and `ae_qa_render_stills_batch` wait for AE's async disk flush and attach compact PNG `ImageContent` directly in the tool response (`returnImages: true` by default) so multimodal clients see the rendered frame immediately.
+- **Self-healing host helpers**: hex strings (`"#fbc50f"`), `[0..1]`, and `[0..255]` color arrays work across all color parameters; PostScript fonts are validated against `app.fonts.allFonts` with automatic typo correction (`SegoeUI-Black` to `SegoeUIBlack`) and fallback suggestions; missing comps, layers, or properties return valid available options in the error message.
+- **MCP guidance and profiles**: ships built-in server `instructions`, `ToolAnnotations` on all 112 tools, 4 MCP resources (`ae://project/snapshot`, `ae://guides/gotchas`, `ae://guides/matchnames`, `ae://guides/recipes`), 4 MCP prompts (`build_sketch_reel`, `build_kinetic_typography`, `build_documentary_scene`, `audit_and_fix_comp`), and `AE_MCP_PROFILE=full|production|core` (`112`, `39`, or `95` tools).
+- **Seven new studio tools**: compact `ae_project_snapshot`, zero-dependency `ae_svg_import_as_shapes`, `sourceRectAtTime`-based `ae_layout_arrange`, automated `ae_comp_audit_layout`, 12 motion presets in `ae_motion_apply_preset`, 1:1-framed `ae_camera_add_rig`, and local ffmpeg `ae_audio_detect_beats`.
+
+Rendered natively in 9.6 seconds by `scripts/eval-v3.mjs` using `ae_svg_import_as_shapes`, `ae_layout_arrange`, `ae_motion_apply_preset`, `ae_camera_add_rig`, font auto-correction, and `ae_comp_audit_layout` (`pass: true`, `0` errors):
+
+<p align="center">
+  <img src="./assets/showcase/v3_kinetic_svg_studio.png" alt="Kinetic SVG Studio 16:9 render generated natively in AE 2024 with ae-mcp v3.0" width="820" />
+</p>
 
 ## Before and after
 
-Building multi-scene animations with raw low-level calls hit several After Effects quirks: layout drift from null parenting, shrinking grid expressions, and broken font fallbacks. Wrapping those recurring patterns into v2.0 macros produced the final output on the right.
+Building multi-scene animations with raw low-level calls hit several After Effects quirks: layout drift from null parenting, shrinking grid expressions, and broken font fallbacks. Wrapping those recurring patterns into v2.0 and v3.0 tools produced the output on the right.
 
 <table>
   <thead>
     <tr>
       <th width="33%">v1.0: raw primitive calls</th>
       <th width="33%">v1.5: parenting and grid bugs</th>
-      <th width="33%">v2.0: macros with visual checks</th>
+      <th width="33%">v2.0 / v3.0: macros with visual checks</th>
     </tr>
   </thead>
   <tbody>
@@ -63,7 +80,7 @@ Building multi-scene animations with raw low-level calls hit several After Effec
         <ul>
           <li><code>ae_sketch_create_stage_shelf</code> parents the whiteboard at the resting pose before writing keyframes, keeping the stage centered on the shelf.</li>
           <li><code>ae_sketch_create_paper_bg</code> moves <code>Corner</code> along with <code>Anchor</code> so the 80x80px grid stays constant during drift.</li>
-          <li><code>ae_sketch_create_karaoke_captions</code> uses the real Windows PostScript name <code>SegoeUIBlack</code>, resets <code>baselineShift</code> to 0, and aligns every word to one cap-height baseline.</li>
+          <li><code>ae_sketch_create_karaoke_captions</code> and v3.0 font safety auto-correct <code>SegoeUI-Black</code> to <code>SegoeUIBlack</code>, reset <code>baselineShift</code> to 0, and align every word to one cap-height baseline.</li>
         </ul>
       </td>
     </tr>
@@ -72,14 +89,14 @@ Building multi-scene animations with raw low-level calls hit several After Effec
 
 ## Remotion output vs native After Effects
 
-To test visual parity, we recreated an existing 9:16 Remotion explainer (`rumah_cash_vs_kpr_explainer`) natively inside After Effects 2024 using the v2.0 macros. The left column is the original React/SVG render from Remotion; the right column is rendered straight from `templates/sketch_explainer_9x16_master.aep`.
+To test visual parity, we recreated an existing 9:16 Remotion explainer (`rumah_cash_vs_kpr_explainer`) natively inside After Effects 2024 using the production macros. The left column is the original React/SVG render from Remotion; the right column is rendered straight from `templates/sketch_explainer_9x16_master.aep`.
 
 <table>
   <thead>
     <tr>
       <th width="16%">Scene</th>
       <th width="42%">Remotion reference (React / SVG)</th>
-      <th width="42%">After Effects 2024 (<code>ae-mcp</code> v2.0)</th>
+      <th width="42%">After Effects 2024 (<code>ae-mcp</code>)</th>
     </tr>
   </thead>
   <tbody>
@@ -108,7 +125,7 @@ To test visual parity, we recreated an existing 9:16 Remotion explainer (`rumah_
 
 ## Rendered frames and live bridge
 
-All six verification frames were exported from [`templates/sketch_explainer_9x16_master.aep`](./templates/sketch_explainer_9x16_master.aep) in one pass through `ae_qa_render_stills_batch`.
+All six verification frames below were exported from [`templates/sketch_explainer_9x16_master.aep`](./templates/sketch_explainer_9x16_master.aep) in one pass through `ae_qa_render_stills_batch`.
 
 <table>
   <tbody>
@@ -151,87 +168,97 @@ When working interactively, the CEP extension `com.ae.mcp.bridge` runs inside Af
 
 ## How it works
 
-### Dual-channel architecture
+### Multi-channel architecture
 
-`ae-mcp` routes each tool call through the fastest available channel depending on whether it needs the live AE DOM, a headless batch process, or a local file scan.
+`ae-mcp` routes each tool call through the fastest available channel depending on whether it needs the live AE DOM, a headless batch process, or local disk and audio analysis.
 
 ```mermaid
 flowchart LR
-    AI["AI Agent / MCP Client"] <-->|"MCP over stdio (JSON-RPC)"| MCP["ae-mcp-server (Node.js, TypeScript, Zod, 105 tools)"]
+    AI["AI Agent / MCP Client"] <-->|"MCP over stdio (112 tools, 4 resources, 4 prompts, inline PNG)"| MCP["ae-mcp-server v3.0 (Node.js, TypeScript, Zod, SVG Parser, ffmpeg)"]
 
     subgraph CH1["Channel A: Live GUI"]
         CEP["CEP Extension CSXS 11/12 (127.0.0.1:49152 + X-AE-MCP-Token)"]
-        JSX["ExtendScript ES3 Dispatcher (json2 + helpers + 101 handlers)"]
+        JSX["ExtendScript ES3 Dispatcher (json2 + helpers + 107 handlers)"]
         GUI["Adobe After Effects 2024 Active Project"]
         CEP -->|"CSInterface.evalScript"| JSX
         JSX -->|"Single UndoGroup"| GUI
     end
 
     subgraph CH2["Channel B: Headless CLI"]
-        FXCOM["AfterFX.com -noui -m -s (101 handlers preloaded)"]
+        FXCOM["AfterFX.com -noui -m -s (107 handlers preloaded)"]
         AER["aerender.exe (22 CLI flags, MFR)"]
         OUT["Saved .aep, QA .png, final .mp4"]
         FXCOM --> OUT
         AER --> OUT
     end
 
-    subgraph CH3["Channel C: Local reads"]
-        LOCAL["Local scanner (702 .ffx presets, 23 scripts, 555 MenuIDs)"]
+    subgraph CH3["Channel C: Local reads and media"]
+        LOCAL["Local scanners (702 .ffx presets, 23 scripts, 555 MenuIDs, ffmpeg beats)"]
     end
 
     MCP -->|"HTTP JSON-RPC + token"| CEP
     MCP -->|"child_process.spawn"| FXCOM
     MCP -->|"child_process.spawn"| AER
-    MCP -->|"Direct disk / static JSON"| LOCAL
+    MCP -->|"Direct disk / ffmpeg"| LOCAL
 ```
 
-### Video production flow
+### Video production and self-repair flow
 
-The `ae-video-production` skill guides the agent through a repeatable loop so layout or typography mistakes get caught before final render:
+The `ae-video-production` skill and built-in MCP prompts guide the agent through a closed verification loop so layout, font, or expression mistakes get caught before final render:
 
 ```mermaid
 flowchart TD
-    S0["1. Script, word timestamps, and audio assets (VO, BGM, SFX)"] --> S1["2. Load ae-video-production skill"]
-    S1 --> S2["3. Create master comp and 80px grid paper (ae_sketch_create_paper_bg)"]
-    S2 --> S3["4. Build each scene precomp with ae_batch_execute"]
-    S3 --> S3A["Wooden shelf and zero-offset null (ae_sketch_create_stage_shelf)"]
-    S3A --> S3B["Auto-fit comic banners (ae_sketch_create_banner)"]
-    S3B --> S3C["Artwork and charts parented by layerId (ae_sketch_create_chart)"]
-    S3C --> S4["5. Mount scenes, 6fps line boil, and 12 deg highlighter wipes"]
-    S4 --> S5["6. Generate word-timed karaoke captions (ae_sketch_create_karaoke_captions)"]
-    S5 --> S6["7. Import and mix VO, BGM, and SFX cues"]
-    S6 --> S7["8. Render verification frames (ae_qa_render_stills_batch)"]
-    S7 --> S8{"9. Visual check passed?"}
-    S8 -->|"Layout, font, or timing issue"| S9["Patch target layer via layerId or macro args"]
-    S9 --> S7
-    S8 -->|"All frames clean"| S10["10. Save .aep and render MP4 via aerender.exe"]
+    S0["1. Script, audio assets, and ae_audio_detect_beats / Whisper timestamps"] --> S1["2. Orient with ae_project_snapshot and MCP resources"]
+    S1 --> S2["3. Build scene geometry (ae_batch_execute, ae_svg_import_as_shapes, ae_sketch_*)"]
+    S2 --> S3["4. Align and space layers optically (ae_layout_arrange)"]
+    S3 --> S4["5. Apply motion presets, 3D camera rig, captions, and transitions"]
+    S4 --> S5["6. Run ae_comp_audit_layout (clipping, overlaps, safe zones, expressions)"]
+    S5 --> S6["7. Render inline PNG frames (ae_qa_render_stills_batch)"]
+    S6 --> S7{"8. Audit pass and visual check clean?"}
+    S7 -->|"Issue detected"| S8["Patch target layer via permanent layerId"]
+    S8 --> S5
+    S7 -->|"All frames clean"| S9["9. Save .aep and render MP4 via aerender.exe"]
 ```
 
 ### Safety and engine defaults
 
 The CEP bridge binds strictly to `127.0.0.1:49152` and rejects requests that do not send the random `X-AE-MCP-Token` written to `%LOCALAPPDATA%\ae-mcp\session.json` on startup. Arbitrary ExtendScript execution (`ae_eval_extendscript_raw`) stays off unless `ALLOW_RAW_JSX=true` is set in the MCP environment.
 
-Every mutating tool and every `ae_batch_execute` run wraps its work inside one `app.beginUndoGroup()` / `app.endUndoGroup()` pair, so `Ctrl+Z` rolls back an entire operation in one step. Inside the ES3 host layer, helper functions accept permanent `layerId` values to avoid index drift, reset `baselineShift = 0`, `fauxBold = false`, and `fauxItalic = false` on newly added text layers, place shape `Body` groups before `Shadow` groups, and poll until `saveFrameToPng()` finishes flushing each PNG to disk.
+Every mutating tool and every `ae_batch_execute` run wraps its work inside one `app.beginUndoGroup()` / `app.endUndoGroup()` pair, so `Ctrl+Z` rolls back an entire operation in one step. Inside the ES3 host layer, helper functions accept permanent `layerId` values, normalize hex and RGB colors, validate and auto-correct Windows PostScript font names, reset `baselineShift = 0`, `fauxBold = false`, and `fauxItalic = false` on newly added text layers, place shape `Body` groups before `Shadow` groups, and poll until `saveFrameToPng()` finishes flushing each PNG to disk.
 
-## Tool groups (105 tools)
+## Tool groups (112 tools)
 
 | Group | Tools | Scope |
 |---|---:|---|
-| 1. App and environment | 8 | Health checks, AE version, installed effects (`app.effects`), fonts, preferences, viewer options |
-| 2. Project and footage | 11 | New, open, save `.aep`, file and sequence import, folders, interpret footage, consolidate |
-| 3. Compositions and timeline | 9 | Create and edit comps, work area, current time, markers, precompose, duplicate |
-| 4. Layers and transform | 12 | Add AV, solid, null, text, shape, camera, and light layers; transforms, switches, parenting by `layerId`, track mattes |
-| 5. Properties and animation | 9 | Get/set values, batch keyframes, temporal and spatial easing, expression get/set |
-| 6. Shape vectors and masks | 8 | Vector groups, rectangles, ellipses, fills, strokes, Trim Paths, custom bezier paths, masks |
-| 7. Text and typography | 5 | `TextDocument` styling, text animators, `sourceRectAtTime` bounds |
-| 8. Effects and `.ffx` presets | 8 | Add, modify, and remove effects; apply 702 `.ffx` presets; list local presets and scripts |
-| 9. Menu commands and scripts | 7 | Search and run 555 numeric MenuIDs, run `.jsx` scripts |
-| 10. Render queue and stills | 8 | Queue management, RS/OM templates, `saveFrameToPng`, Media Encoder handoff |
-| 11. Headless CLI and batch | 10 | `aerender.exe` (22 flags, decoded exit codes `0..15`), `AfterFX.com -noui -m -s` |
-| 12. Production macros (v2.0) | 10 | Sketch explainer 9:16, documentary 16:9, atomic batch execute, batch still QA |
+| 1. System, diagnostics and discovery | 12 | Health checks, AE version, installed effects (`app.effects`), fonts, 702 `.ffx` presets, scripts, templates, viewer options |
+| 2. Project and footage | 15 | New, open, save `.aep`, file and sequence import, folders, replace/reload footage, interpret footage, consolidate, XMP |
+| 3. Compositions and timeline | 11 | Create and edit comps, work area, current time, guides, markers, inline PNG frame capture, 3D renderers, `.mogrt` export |
+| 4. Layers and transform | 15 | Add AV, solid, null, text, shape, camera, light, and 3D model layers; transforms, switches, parenting by `layerId`, track mattes, precompose |
+| 5. Properties and keyframes | 10 | Property tree inspection, get/set values, batch keyframes, interpolation, temporal ease, spatial tangents, separate dimensions, Essential Graphics |
+| 6. Shapes, masks and paths | 5 | Vector groups, rectangles, ellipses, fills, strokes, Trim Paths, custom bezier paths, masks |
+| 7. Text and typography | 4 | `TextDocument` styling with PostScript auto-correction, `characterRange` styling (AE 24.x), text animators |
+| 8. Effects and `.ffx` presets | 6 | Add, list, modify, reorder, and remove effects; dropdown controls; apply or save `.ffx` presets |
+| 9. Expressions | 4 | Set/get expressions with immediate error feedback, project-wide error scan, `autoFixExpressions` |
+| 10. Render queue, AME and CLI | 8 | Render Queue items and Output Modules, live render, Media Encoder handoff, `aerender.exe` (22 flags), `AfterFX.com -noui -m -s` |
+| 11. Menu commands, scripts and raw | 5 | Static 555-ID MenuID search and execution, `.jsx` runner, BridgeTalk, opt-in raw ExtendScript |
+| 12. Production macros (v2.0) | 10 | Atomic batch execute, 9:16 sketch explainers (paper grid, banners, shelf, line boil, wipes, karaoke, charts), 16:9 Stabilo follow-cam, batch still QA |
+| 13. Studio and vision (v3.0) | 7 | Compact `ae_project_snapshot`, SVG to native shapes, optical auto-layout, automated layout linter, 12 motion presets, 3D camera rig, ffmpeg beat detector |
 
 <details>
-<summary>List of all 10 production macros in group 12</summary>
+<summary>List of all 7 Studio and Vision tools in group 13 (v3.0)</summary>
+
+- `ae_project_snapshot`: compact one-call overview of open comps, active comp layers (with permanent IDs), effects, text previews, and expression errors.
+- `ae_svg_import_as_shapes`: zero-dependency parser turning inline SVG or `.svg` files (`<path>`, `<rect>`, `<circle>`, `<ellipse>`, `<line>`, `<polygon>`, `<polyline>`, `<g transform>`) into native AE vector shape groups with painter's order, optional Trim Paths draw-on, and optional line boil.
+- `ae_layout_arrange`: optical auto-anchor via `sourceRectAtTime`, alignment to the comp or a `referenceLayerId`, and flex-like `row`/`column` distribution with exact pixel gaps.
+- `ae_comp_audit_layout`: automated composition linter checking `OFF_CANVAS` clipping, `TEXT_OVERLAP` collisions in pixels, `SAFE_ZONE_VIOLATION` (`reels_9x16` and `hd_16x9`), `DIRTY_BASELINE_SHIFT`, `EXPRESSION_ERROR`, and `MISSING_FOOTAGE`.
+- `ae_motion_apply_preset`: 12 tuned motion presets (`expo_slide_up/down/left/right`, `masked_reveal_up/left` with automatic Track Matte, `spring_pop`, `overshoot_land`, `counter_up`, `typewriter_reveal`, `handheld_float`, `cinematic_push`).
+- `ae_camera_add_rig`: 3D Camera matched to `z = -zoomPx` for 1:1 framing parented to a centered 3D Orbit/Dolly Null Rig (`dolly_in`, `dolly_out`, `orbit_pan`, `tilt_reveal`, `static`, optional Depth of Field).
+- `ae_audio_detect_beats`: local `ffmpeg` onset/beat and silence detector returning `estimatedBpm`, `beats[]`, `silenceSegments[]`, and optional comp marker placement.
+
+</details>
+
+<details>
+<summary>List of all 10 production macros in group 12 (v2.0)</summary>
 
 - `ae_batch_execute`: run multiple tool commands in one HTTP call and one UndoGroup, referencing prior outputs via `$prev.id` or `$0.stageNullId`.
 - `ae_sketch_create_paper_bg`: graph-paper solid with constant 80x80px squares and synchronized `Anchor`/`Corner` parallax drift.
@@ -242,7 +269,7 @@ Every mutating tool and every `ae_batch_execute` run wraps its work inside one `
 - `ae_sketch_create_karaoke_captions`: word-timed caption precomp using `SegoeUIBlack`, uniform cap-height baseline alignment, `#a9a49c` upcoming words, `#16161a` spoken words, and `#fbc50f` pop-in marker boxes.
 - `ae_sketch_create_chart`: animated line charts (Trim Paths, endpoint dots, callout pills) and stacked bar charts with top badges.
 - `ae_doc_stabilo_follow_cam`: 16:9 clipping card with a `Multiply` Stabilo sweep and 2.5D camera pan/tilt.
-- `ae_qa_render_stills_batch`: render a list of timestamps to PNG and wait until each file finishes writing before returning byte counts.
+- `ae_qa_render_stills_batch`: render a list of timestamps to PNG, wait for disk flush, and return inline preview images alongside byte counts.
 
 </details>
 
@@ -256,38 +283,47 @@ ae-mcp/
 ├── package.json                           # Build, start, CEP installer, and smoke test scripts
 ├── tsconfig.json
 │
-├── src/                                   # TypeScript MCP server (stdio, Zod, 105 tools)
-│   ├── index.ts                           # Server entrypoint
-│   ├── config.ts                          # AE 2024 paths, session.json path, ALLOW_RAW_JSX guard
+├── src/                                   # TypeScript MCP server (stdio, Zod, 112 tools)
+│   ├── index.ts                           # Server entrypoint with instructions, resources, prompts
+│   ├── config.ts                          # AE 2024 paths, session.json path, AE_MCP_PROFILE, ALLOW_RAW_JSX
 │   ├── bridge/
 │   │   ├── cepClient.ts                   # HTTP JSON-RPC client for live CEP panel
 │   │   ├── cliClient.ts                   # aerender.exe and AfterFX.com -noui -m -s runners
 │   │   └── localAudit.ts                  # Local scanner for .ffx presets, scripts, and MenuIDs
+│   ├── mcp/
+│   │   └── guidance.ts                    # Server instructions, 4 MCP resources, 4 MCP prompts
+│   ├── utils/
+│   │   ├── svgParser.ts                   # Zero-dependency SVG to native AE vector Shape paths
+│   │   ├── audioBeats.ts                  # Local ffmpeg beat/onset and silence detector
+│   │   └── imageContent.ts                # Compact PNG ImageContent loader for inline vision
 │   ├── data/menuIds.json                  # 555 numeric AE 2024 MenuIDs
-│   └── tools/registerTools.ts             # Zod schemas and tool registrations
+│   └── tools/registerTools.ts             # Zod schemas, ToolAnnotations, profiles, 112 tool handlers
 │
 ├── cep/com.ae.mcp.bridge/                 # CEP 11/12 extension bundle
 │   ├── CSXS/manifest.xml
-│   ├── index.html                         # Bridge panel UI (v2.0.0)
+│   ├── index.html                         # Bridge panel UI (v3.0.0)
 │   ├── client/main.js                     # Local HTTP server on 127.0.0.1:49152
-│   └── host/                              # ES3 ExtendScript dispatcher (101 handlers)
+│   └── host/                              # ES3 ExtendScript dispatcher (107 handlers)
 │       ├── index.jsx
 │       ├── json2.jsx
 │       ├── helpers.jsx
 │       ├── domains_1_5.jsx
 │       ├── domains_6_11.jsx
-│       └── domains_macros.jsx
+│       ├── domains_macros.jsx
+│       └── domains_v3.jsx
 │
 ├── templates/                             # Starter AE projects
 │   ├── README.md
-│   └── sketch_explainer_9x16_master.aep
+│   ├── sketch_explainer_9x16_master.aep
+│   └── kinetic_svg_studio_16x9.aep
 │
 ├── skills/ae-video-production/            # Agent skill for native AE video workflows
 │   └── SKILL.md
 │
-├── assets/showcase/                       # Before/after renders, Remotion comparisons, and panel capture
+├── assets/showcase/                       # Before/after renders, v3.0 studio frame, Remotion comparisons, panel capture
 ├── docs/                                  # Local AE 2024 installation audit and tool specs (Indonesian)
-└── scripts/                               # install-cep.ps1 and test-mcp.mjs
+├── web/                                   # Next.js promotional studio site deployed to GitHub Pages
+└── scripts/                               # install-cep.ps1, test-mcp.mjs, and eval-v3.mjs
 ```
 
 ## Quick start
@@ -307,7 +343,7 @@ npm run build
 npm run install:cep
 ```
 
-3. Run the smoke test to check tool registration, local scanners, and `aerender.exe`:
+3. Run the smoke test to check all 112 tools, profiles, resources, prompts, SVG parsing, local scanners, audio beat detection, and `aerender.exe`:
 
 ```powershell
 npm run test:smoke
@@ -316,17 +352,24 @@ npm run test:smoke
 Expected output:
 
 ```text
-[ae-mcp-server] Ready on stdio (105 tools registered — v2.0)
-Registered MCP tools: 105
+[ae-mcp-server] Ready on stdio (v3.0.0 | profile=full | 112 tools, 4 resources, 4 prompts)
+Server instructions loaded (1903 chars)
+Registered MCP tools (full): 112
+Verified: 0 tools require layerIndex, 112/112 tools include ToolAnnotations.
+Registered MCP resources: 4
+Registered MCP prompts: 4
+Verified SVG parser: 3 groups, scaleFactor=1.2
 ae_list_presets: ok=true, total=702
 ae_list_scripts: ok=true, total=23
 ae_list_render_templates: ok=true, RS=5, OM=3
 ae_menu_find_command_id: ok=true, matches=2, firstId=3973
 ae_cli_aerender -version: ok=true, exitCode=15, stdout="aerender version 24.6.1x2"
-ALL SMOKE TESTS PASSED!
+Registered MCP tools (production): 39
+Registered MCP tools (core): 95
+ALL V3.0 SMOKE TESTS PASSED!
 ```
 
-4. Open Adobe After Effects 2024 and launch `Window > Extensions > AE MCP Bridge`. Once the badge shows `Listening`, add the server to your MCP client configuration:
+4. Open Adobe After Effects 2024 and launch `Window > Extensions > AE MCP Bridge`. Once the badge shows `Listening`, add the server to your MCP client configuration (optionally set `AE_MCP_PROFILE` to `"production"` for 39 high-leverage tools, `"core"` for 95 DOM/CLI tools, or `"full"` for all 112 tools):
 
 ```json
 {
@@ -335,6 +378,7 @@ ALL SMOKE TESTS PASSED!
       "command": "node",
       "args": ["C:\\path\\to\\ae-mcp\\dist\\index.js"],
       "env": {
+        "AE_MCP_PROFILE": "full",
         "ALLOW_RAW_JSX": "false"
       }
     }

@@ -1,7 +1,7 @@
 {
   "name": "ae-mcp-server",
-  "version": "2.0.0",
-  "description": "MCP server for Adobe After Effects 2024 (v24.6.1) with 105 tools (95 core DOM/CLI tools and 10 production macros) over live CEP and headless CLI.",
+  "version": "3.0.0",
+  "description": "MCP server for Adobe After Effects 2024 (v24.6.1) with 112 tools, SVG to native shape conversion, automated layout auditing, inline PNG vision, MCP resources, and motion presets over live CEP and headless CLI.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {

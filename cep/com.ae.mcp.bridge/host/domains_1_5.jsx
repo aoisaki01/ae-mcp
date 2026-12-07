@@ -358,7 +358,7 @@
       if (!it || !(it instanceof FootageItem)) throw new Error("FootageItem not found: " + a.itemId);
       if (a.mode === "file") it.replace(new File(a.filePath));
       else if (a.mode === "sequence") it.replaceWithSequence(new File(a.filePath), !!a.alphabetical);
-      else if (a.mode === "solid") it.replaceWithSolid(a.color || [0, 0, 0], a.name || it.name, a.width || it.width || 1920, a.height || it.height || 1080, a.pixelAspect || 1);
+      else if (a.mode === "solid") it.replaceWithSolid(AEMCP.normalizeColor(a.color || [0, 0, 0], false), a.name || it.name, a.width || it.width || 1920, a.height || it.height || 1080, a.pixelAspect || 1);
       else if (a.mode === "placeholder") it.replaceWithPlaceholder(a.name || it.name, a.width || 1920, a.height || 1080, a.frameRate || 30, a.duration || 10);
       else throw new Error("Unknown replace mode: " + a.mode);
       return { itemId: it.id, replaced: true };
@@ -378,7 +378,7 @@
       if (!it || !(it instanceof FootageItem)) throw new Error("FootageItem not found: " + a.itemId);
       var src = it.mainSource;
       if (a.alphaMode !== undefined) src.alphaMode = AEMCP.resolveEnum(AlphaMode, a.alphaMode, src.alphaMode);
-      if (a.premulColor !== undefined) src.premulColor = a.premulColor;
+      if (a.premulColor !== undefined) src.premulColor = AEMCP.normalizeColor(a.premulColor, false);
       if (a.invertAlpha !== undefined) src.invertAlpha = !!a.invertAlpha;
       if (a.conformFrameRate !== undefined) src.conformFrameRate = a.conformFrameRate;
       if (a.fieldSeparationType !== undefined) src.fieldSeparationType = AEMCP.resolveEnum(FieldSeparationType, a.fieldSeparationType, src.fieldSeparationType);
@@ -434,7 +434,7 @@
         a.duration || 10,
         a.frameRate || 30
       );
-      if (a.bgColor) comp.bgColor = a.bgColor;
+      if (a.bgColor) comp.bgColor = AEMCP.normalizeColor(a.bgColor, false);
       if (a.parentFolderId) {
         var pf = app.project.itemByID(a.parentFolderId);
         if (pf && pf instanceof FolderItem) comp.parentFolder = pf;
@@ -479,7 +479,7 @@
       if (a.pixelAspect !== undefined) c.pixelAspect = a.pixelAspect;
       if (a.duration !== undefined) c.duration = a.duration;
       if (a.frameRate !== undefined) c.frameRate = a.frameRate;
-      if (a.bgColor !== undefined) c.bgColor = a.bgColor;
+      if (a.bgColor !== undefined) c.bgColor = AEMCP.normalizeColor(a.bgColor, false);
       if (a.motionBlur !== undefined) c.motionBlur = !!a.motionBlur;
       if (a.shutterAngle !== undefined) c.shutterAngle = a.shutterAngle;
       if (a.shutterPhase !== undefined) c.shutterPhase = a.shutterPhase;
@@ -560,10 +560,39 @@
 
   H.ae_comp_save_frame_png = function (a) {
     var c = AEMCP.getComp(a);
+    var t = a.timeSeconds || 0;
     var f = new File(a.outputPath);
-    if (a.draft && typeof c.saveDraftFrameToPng === "function") c.saveDraftFrameToPng(a.timeSeconds || 0, f);
-    else c.saveFrameToPng(a.timeSeconds || 0, f);
-    return { outputPath: f.fsName, width: c.width, height: c.height, timeSeconds: a.timeSeconds || 0 };
+    if (f.exists) { try { f.remove(); } catch (eRm) {} }
+    c.time = t;
+    if (a.draft && typeof c.saveDraftFrameToPng === "function") c.saveDraftFrameToPng(t, f);
+    else c.saveFrameToPng(t, f);
+    var waitMs = a.maxWaitMs || 15000;
+    var waited = 0;
+    var lastLen = -1;
+    var stableCount = 0;
+    while (waited < waitMs) {
+      $.sleep(100);
+      waited += 100;
+      var chkF = new File(a.outputPath);
+      if (chkF.exists && chkF.length > 0) {
+        if (chkF.length === lastLen) {
+          stableCount++;
+          if (stableCount >= 2) break;
+        } else {
+          lastLen = chkF.length;
+          stableCount = 0;
+        }
+      }
+    }
+    var finalF = new File(a.outputPath);
+    return {
+      outputPath: finalF.fsName,
+      width: c.width,
+      height: c.height,
+      timeSeconds: t,
+      exists: finalF.exists,
+      bytes: finalF.exists ? finalF.length : 0
+    };
   };
 
   H.ae_comp_renderer_and_mogrt = function (a) {
@@ -638,7 +667,7 @@
     return AEMCP.withUndo("layer_add_solid", function () {
       var c = AEMCP.getComp(a);
       var l = c.layers.addSolid(
-        a.color || [0, 0, 0],
+        AEMCP.normalizeColor(a.color || [0, 0, 0], false),
         a.name || "Solid",
         a.width || c.width,
         a.height || c.height,
@@ -665,7 +694,9 @@
       var c = AEMCP.getComp(a);
       var l = a.boxSize ? c.layers.addBoxText(a.boxSize, a.text || "") : c.layers.addText(a.text || "");
       if (a.name) l.name = a.name;
-      if (a.fontSize || a.font || a.fillColor || a.resetCharacter !== false) {
+      var fontWarning = null;
+      var appliedFont = null;
+      if (a.fontSize || a.font || a.fillColor || a.justification || a.resetCharacter !== false) {
         var sp = l.property("ADBE Text Properties").property("ADBE Text Document");
         var td = sp.value;
         if (a.resetCharacter !== false) {
@@ -674,11 +705,16 @@
           td.fauxItalic = false;
         }
         if (a.fontSize) td.fontSize = a.fontSize;
-        if (a.font) td.font = a.font;
-        if (a.fillColor) { td.applyFill = true; td.fillColor = a.fillColor; }
+        if (a.font) fontWarning = AEMCP.applyFontSafely(td, a.font);
+        if (a.fillColor) { td.applyFill = true; td.fillColor = AEMCP.normalizeColor(a.fillColor, false); }
+        if (a.justification) td.justification = AEMCP.resolveEnum(ParagraphJustification, a.justification, td.justification);
+        appliedFont = td.font;
         sp.setValue(td);
       }
-      return { index: l.index, id: l.id, name: l.name };
+      var res = { index: l.index, id: l.id, name: l.name };
+      if (appliedFont) res.font = appliedFont;
+      if (fontWarning) res.fontWarning = fontWarning;
+      return res;
     });
   };
 
@@ -709,7 +745,7 @@
       if (a.lightType) l.lightType = AEMCP.resolveEnum(LightType, a.lightType, l.lightType);
       var lo = l.property("ADBE Light Options Group");
       if (lo && a.intensity !== undefined) lo.property("ADBE Light Intensity").setValue(a.intensity);
-      if (lo && a.color !== undefined) lo.property("ADBE Light Color").setValue(a.color);
+      if (lo && a.color !== undefined) lo.property("ADBE Light Color").setValue(AEMCP.normalizeColor(a.color, false));
       return { index: l.index, id: l.id, name: l.name };
     });
   };
@@ -788,7 +824,15 @@
         if (a.withJump && typeof l.setParentWithJump === "function") l.setParentWithJump(parentLayer);
         else l.parent = parentLayer;
       }
-      if (a.trackMatteLayerIndex !== undefined) {
+      if (a.trackMatteLayerId !== undefined) {
+        if (a.trackMatteLayerId === null) {
+          l.removeTrackMatte();
+        } else {
+          var mlById = AEMCP.getLayer(c, null, a.trackMatteLayerId);
+          var mtById = AEMCP.resolveEnum(TrackMatteType, a.trackMatteType, TrackMatteType.ALPHA);
+          l.setTrackMatte(mlById, mtById);
+        }
+      } else if (a.trackMatteLayerIndex !== undefined) {
         if (a.trackMatteLayerIndex === null) {
           l.removeTrackMatte();
         } else {
@@ -811,8 +855,16 @@
       var l = AEMCP.getLayer(c, a);
       if (a.action === "move_top") { l.moveToBeginning(); return { newIndex: l.index }; }
       if (a.action === "move_bottom") { l.moveToEnd(); return { newIndex: l.index }; }
-      if (a.action === "move_before") { l.moveBefore(AEMCP.getLayer(c, a.targetLayerIndex)); return { newIndex: l.index }; }
-      if (a.action === "move_after") { l.moveAfter(AEMCP.getLayer(c, a.targetLayerIndex)); return { newIndex: l.index }; }
+      if (a.action === "move_before") {
+        var tb = (a.targetLayerId !== undefined && a.targetLayerId !== null) ? AEMCP.getLayer(c, null, a.targetLayerId) : AEMCP.getLayer(c, a.targetLayerIndex);
+        l.moveBefore(tb);
+        return { newIndex: l.index };
+      }
+      if (a.action === "move_after") {
+        var ta = (a.targetLayerId !== undefined && a.targetLayerId !== null) ? AEMCP.getLayer(c, null, a.targetLayerId) : AEMCP.getLayer(c, a.targetLayerIndex);
+        l.moveAfter(ta);
+        return { newIndex: l.index };
+      }
       if (a.action === "duplicate") { var d = l.duplicate(); return { newIndex: d.index, id: d.id }; }
       if (a.action === "copy_to_comp") { l.copyToComp(AEMCP.getComp({ compId: a.targetCompId })); return { copied: true }; }
       if (a.action === "replace_source") { l.replaceSource(app.project.itemByID(a.replacementItemId), !!a.fixExpressions); return { replaced: true }; }

@@ -1,66 +1,72 @@
 ---
 name: ae-video-production
 description: >-
-  Use when creating, recreating, or editing 2D Sketch Explainer Reels (9:16, 1080x1920, 30fps)
-  or Vox / Johnny Harris Paper-Cut Documentary Video Essays (16:9, 1920x1080, 30fps) natively
-  inside Adobe After Effects 2024 using the AE MCP Server v2.0 (105 tools) instead of Remotion code.
+  Use when creating, recreating, or editing 2D Sketch Explainer Reels (9:16, 1080x1920, 30fps),
+  Modern Kinetic Typography & SVG Studio Sequences (16:9 or 9:16), or Vox / Johnny Harris Paper-Cut
+  Documentary Video Essays (16:9, 1920x1080, 30fps) natively inside Adobe After Effects 2024 using
+  the AE MCP Server v3.0 (112 tools, 4 resources, 4 prompts, inline PNG vision).
 ---
 
-# After Effects Native Video Production (AE MCP v2.0 Playbook)
+# After Effects Native Video Production (AE MCP v3.0 Playbook)
 
 ## Overview
 
-Produce **100% native, fully editable Adobe After Effects 2024** videos via the **AE MCP Server v2.0** (`C:\Users\Carlos\Desktop\ae mcp\dist\index.js`, 105 tools) in two signature editorial styles:
-1. **9:16 Sketch Explainer Reels (`1080×1920`, `30fps`)** — 1:1 visual & motion parity with `creating-sketch-explainer-reels` v3.0: `#eee8dd` 80px 2D parallax graph paper, wooden shelf + `#faf6ee` whiteboard stage with zero-offset `SquashLand` & `DustPuffs`, 6fps Hand-Drawn Line Boil (`Turbulent Displace`), diagonal `Highlighter Wipe` transitions, continuous `Camera Breathe`, per-word Whisper-synced Karaoke `CaptionPill` (`#a9a49c` upcoming → `#16161a` ink + `#fbc50f` keyword marker), animated Trim Paths charts, plus Voiceover + BGM + 2D Foley SFX.
-2. **16:9 Paper-Cut Documentary Essays (`1920×1080`, `30fps`)** — Vox / Johnny Harris editorial style (`creating-documentary-video-essays`): archival paper desk, `ae_doc_stabilo_follow_cam` (Multiply Stabilo sweep + synchronized left-to-right 2.5D macro camera tilt & pan), animated data charts, muted B-Roll clips in paper frames, and strict `<= 8.0s` visual beat pacing.
+Produce **100% native, fully editable Adobe After Effects 2024** videos via the **AE MCP Server v3.0** (`C:\Users\Carlos\Desktop\ae mcp\dist\index.js`, 112 tools, 4 MCP resources, 4 prompts, inline multimodal PNG vision) across three signature workflows:
+1. **9:16 Sketch Explainer Reels (`1080x1920`, `30fps`)**: `#eee8dd` 80px 2D parallax graph paper, wooden shelf + `#faf6ee` whiteboard stage with zero-offset `SquashLand` & `DustPuffs`, 6fps Hand-Drawn Line Boil (`Turbulent Displace` + `Roughen Edges`), diagonal `Highlighter Wipe` transitions, continuous `Camera Breathe`, per-word Whisper-synced Karaoke `CaptionPill` (`#a9a49c` upcoming -> `#16161a` ink + `#fbc50f` keyword marker), animated Trim Paths charts, custom SVG illustrations via `ae_svg_import_as_shapes`, plus Voiceover + BGM + 2D Foley SFX.
+2. **16:9 / 9:16 Kinetic Typography & SVG Studio Sequences (`1920x1080` or `1080x1920`, `30fps`)**: native multi-path SVG icons/diagrams (`ae_svg_import_as_shapes` with Trim Paths), optical centering and flex-row/column distribution (`ae_layout_arrange`), tuned Bezier & Track Matte motion presets (`ae_motion_apply_preset`), and 3D camera dolly/orbit rigs (`ae_camera_add_rig`).
+3. **16:9 Paper-Cut Documentary Essays (`1920x1080`, `30fps`)**: Vox / Johnny Harris editorial style (`creating-documentary-video-essays`): archival paper desk, `ae_doc_stabilo_follow_cam` (Multiply Stabilo sweep + synchronized left-to-right 2.5D macro camera tilt & pan), animated data charts, muted B-Roll clips in paper frames, and strict `<= 8.0s` visual beat pacing.
 
 ## Prerequisites & Connection Healthcheck
 
 1. Ensure Adobe After Effects 2024 is open with panel **`Window > Extensions > AE MCP Bridge`** active (`Listening` on `127.0.0.1:49152`).
-2. Call `ae_get_app_info` first to verify live connectivity (`version: "24.6.1x2"`).
-3. If the CEP host scripts were just updated while AE is already running, hot-reload them without restarting AE:
+2. Call `ae_project_snapshot` first to inspect open comps, active comp layers (with permanent `layerId`), effects, text previews, and expression errors in one round-trip.
+3. Optional tool profile: set `AE_MCP_PROFILE=production` (39 high-leverage tools), `core` (95 DOM/CLI tools), or `full` (default, 112 tools).
+4. If the CEP host scripts were updated while AE is already running, hot-reload them without restarting AE:
    `ae_script_run_file({ scriptPath: "C:\\Users\\Carlos\\AppData\\Roaming\\Adobe\\CEP\\extensions\\com.ae.mcp.bridge\\host\\index.jsx" })`.
 
-## High-Level Macro Tools (Always Prefer Over Raw Primitives!)
+## AI-Native Studio & Vision Tools (Domain 13 — v3.0)
 
-Always use the v2.0 Domain 12 macro tools before dropping down to raw primitives — they eliminate AE index-shift bugs, paint-order errors, and parenting offsets while cutting tool calls by 5–10×:
+| Studio Tool | Purpose |
+|---|---|
+| `ae_project_snapshot` | Compact 1-call overview of open comps, layers (`id`, `index`, `type`, `effects`, `textPreview`), and expression errors |
+| `ae_svg_import_as_shapes` | Zero-dependency SVG (`<path M/L/H/V/C/S/Q/T/A/Z>`, `<rect>`, `<circle>`, `<ellipse>`, `<polygon>`, `<g transform>`) to native AE Shape Layer with painter's order, optional `trimPaths`, and optional `lineBoil` |
+| `ae_layout_arrange` | Optical auto-anchor (`sourceRectAtTime`), align to comp or `referenceLayerId`, and flex-like `row` / `column` distribution with exact pixel `gap` |
+| `ae_comp_audit_layout` | Automated composition QA linter: detects `OFF_CANVAS`, `TEXT_OVERLAP` (exact px), `SAFE_ZONE_VIOLATION` (`reels_9x16` / `hd_16x9`), `DIRTY_BASELINE_SHIFT`, `EXPRESSION_ERROR`, and `MISSING_FOOTAGE` |
+| `ae_motion_apply_preset` | 12 tuned motion presets (`expo_slide_up/down/left/right`, `masked_reveal_up/left` with auto Track Matte, `spring_pop`, `overshoot_land`, `counter_up`, `typewriter_reveal`, `handheld_float`, `cinematic_push`) |
+| `ae_camera_add_rig` | 3D Camera matched to `z = -zoomPx` (1:1 scale) parented to a centered 3D Orbit/Dolly Null Rig (`dolly_in`, `dolly_out`, `orbit_pan`, `tilt_reveal`, `static`, optional DOF) |
+| `ae_audio_detect_beats` | Local `ffmpeg` onset/beat & silence detector returning `estimatedBpm`, `beats[]`, `silenceSegments[]`, and optional comp marker injection |
+
+## High-Level Production Macros (Domain 12 — v2.0)
 
 | Macro Tool | Purpose |
 |---|---|
 | `ae_batch_execute` | Run an array of commands in 1 CEP round-trip & 1 atomic Undo Group (`$prev.id` / `$0.id` references supported) |
-| `ae_sketch_create_paper_bg` | Warm cream `#eee8dd` graph paper (`80px` grid, `ADBE Grid`) with smooth 2D parallax drift |
+| `ae_sketch_create_paper_bg` | Warm cream `#eee8dd` (or dark studio) graph paper (`80px` grid, `ADBE Grid`) with synchronized Anchor/Corner 2D parallax drift |
 | `ae_sketch_create_banner` | Auto-width hand-drawn pill banner (Body on top of Shadow, `#16161a` stroke, tilt, upright centered text, pop-in Easy Ease) |
 | `ae_sketch_create_stage_shelf` | Wooden shelf + brackets + whiteboard `#faf6ee` with **zero-offset `SquashLand` Null** & optional `DustPuffs` |
-| `ae_sketch_add_line_boil` | 6fps hand-inked crinkly outline (`ADBE Turbulent Displace` `Amount: 8.5, Size: 6.0, Complexity: 4.0` + `ADBE Roughen Edges` `Border: 2.2, Sharpness: 1.8, Scale: 26, Complexity: 4`, both `posterizeTime(6); random(0, 1000);`) + optional `Camera Breathe` |
-| `ae_sketch_add_highlighter_wipe` | Diagonal `-78°` `Linear Wipe` + synchronized sweeping `12°` highlighter bar with `#16161a` ink borders |
-| `ae_sketch_create_karaoke_captions` | Full `CaptionPill_Karaoke` pre-comp directly from Whisper word timestamps (`#a9a49c` → `#16161a` + popping `#fbc50f` keyword highlight pills) |
+| `ae_sketch_add_line_boil` | 6fps hand-inked crinkly outline (`ADBE Turbulent Displace` `8.5/6.0/4.0` + `ADBE Roughen Edges` `2.2/1.8/26/4`, `posterizeTime(6)`) + optional `Camera Breathe` |
+| `ae_sketch_add_highlighter_wipe` | Diagonal `-78 deg` `Linear Wipe` + synchronized sweeping `12 deg` highlighter bar with `#16161a` ink borders |
+| `ae_sketch_create_karaoke_captions` | Full `CaptionPill_Karaoke` pre-comp directly from Whisper word timestamps (`#a9a49c` -> `#16161a` + popping `#fbc50f` keyword highlight pills) |
 | `ae_sketch_create_chart` | Animated Trim Paths **Line Chart** (axes, guides, endpoint dots, callout pills) or **Stacked Bar Chart** |
-| `ae_doc_stabilo_follow_cam` | 16:9 Vox / Johnny Harris editorial clipping + `Multiply` Stabilo sweep + 2.5D macro Follow-Cam left→right pan |
-| `ae_qa_render_stills_batch` | Render multiple verification PNGs in 1 call for mandatory Visual QA Gate |
+| `ae_doc_stabilo_follow_cam` | 16:9 Vox / Johnny Harris editorial clipping + `Multiply` Stabilo sweep + 2.5D macro Follow-Cam left->right pan |
+| `ae_qa_render_stills_batch` | Render multiple verification PNGs, wait for disk flush, and return inline preview images for Visual QA |
 
 ## Non-Negotiable After Effects Rules (Hard-Won Gotchas)
 
-1. **Always prefer `layerId` over `layerIndex`**: Every newly created layer in AE inserts at index `1` and shifts all existing `layerIndex` values by `+1`. Pass `layerId` (or `layerName`) whenever mutating existing layers.
-2. **Shape Group Paint Order is Top-to-Bottom**: Inside a Shape Layer's `ADBE Root Vectors Group`, the **first** group renders **ON TOP** of subsequent groups. Always add `"Body"` **before** `"Shadow"`, never `"Shadow"` first.
-3. **Zero-Offset Parenting Rule**: NEVER parent child artwork to an animated Null while the playhead is at a displaced start frame (e.g., `t=0` during a drop-in!). Either:
-   - Use `ae_sketch_create_stage_shelf` and parent child items to `stageNullId` **after** calling `ae_comp_set_time({ compId, timeSeconds: settledAtSec })` (where the Null is at resting `[cx, cardY]` and `[100, 100]` scale), OR
-   - Create and parent all children while the Null is static at resting pose, then apply keyframes to the Null last.
-4. **Always Set Exact Windows PostScript Font Names & Reset Character State**: Never leave AE's last-used Character Panel font, fauxItalic, or persisted `baselineShift` (which can silently shift text off-screen!). Always specify verified PostScript names (`ComicSansMS-Bold`, `SegoeUIBlack` [note: NO hyphen!], `Roboto-Bold`, `Arial-BoldMT`, or installed `PatrickHand-Regular` / `Inter-ExtraBold`) with `fauxItalic: false` and `baselineShift: 0` (`ae_layer_add_text` and all macros reset `baselineShift = 0` automatically in v2.0).
-5. **Graph Paper `ADBE Grid` Parallax Math**: When animating `Anchor` with an expression like `[time * 12, time * 8]`, you MUST also animate `Corner` with `[time * 12 + gridSize, time * 8 + gridSize]` — otherwise `Corner - Anchor` shrinks over time! (`ae_sketch_create_paper_bg` handles this automatically.)
-6. **Headless `-noui` Mode & Async `saveFrameToPng`**: `AfterFX.com -noui -m -s "..."` already boots with an empty `app.project` (never call `app.newProject()` in `-noui`, as it exits with code 1). And `comp.saveFrameToPng()` flushes asynchronously — always wait until the output PNG file exists & stabilizes (`ae_qa_render_stills_batch` does this automatically) before calling `app.quit()`.
-5. **Frame-Aligned Comp Durations**: Always align `duration` to exact frame multiples (`Math.ceil(sec * fps) / fps`) before calling `ae_comp_set_work_area`.
-6. **Avoid Clipped Blur on Shape Layers**: Never apply heavy `ADBE Gaussian Blur 2` directly to a small Shape Layer (it clips to a rectangular bounding box). Use a comp-sized Solid with a feathered mask (`ae_mask_add`) or vector gradient instead.
-7. **Exact Output Module Template Names**: Note the verified double space in `H.264 - Match Render Settings -  5 Mbps` when calling `ae_cli_aerender` or `ae_rq_configure_output_module`.
-8. **Zero Pre-Entry Ghost Opacity**: Layers waiting for a cue MUST have `inPoint = triggerSec` (or `Opacity = 0` prior to `triggerSec`), never semi-transparent placeholders.
-9. **Zero Stickman in Outro**: Never place cartoon human stick figures in closing scenes.
+1. **Always pass permanent `layerId` (never fragile `layerIndex`)**: Every newly created layer inserts at index `1` and shifts all existing `layerIndex` values by `+1`. All layer tools in v3.0 accept `layerId`, `layerName`, or `layerIndex`.
+2. **Colors accept Hex or RGB everywhere**: Pass `"#fbc50f"`, `[0.98, 0.77, 0.06]`, or `[251, 197, 15]` interchangeably across comps, solids, text, lights, shapes, and effects.
+3. **PostScript Font Safety & Auto-Correction**: Windows AE expects exact PostScript names (`SegoeUIBlack`, `ComicSansMS-Bold`, `ArialMT`). In v3.0, `ae_layer_add_text` and `ae_text_set_document` check `app.fonts.allFonts` directly, auto-correct minor mismatches (e.g. `"SegoeUI-Black"` -> `"SegoeUIBlack"`), return `fontWarning` with closest suggestions if missing, and reset `baselineShift = 0`, `fauxBold = false`, `fauxItalic = false`.
+4. **Shape Group Paint Order is Top-to-Bottom**: Inside `ADBE Root Vectors Group`, group #1 renders ON TOP of group #2. Always add `"Body"` before `"Shadow"`. `ae_svg_import_as_shapes` reverses SVG source order automatically.
+5. **Zero-Offset Parenting Rule**: NEVER parent child layers to an animated Null while the Null is mid-motion. Parent while static at the resting pose (or at `settledAtSec`), then apply motion keyframes.
+6. **Avoid Clipped Blur on Shape Layers**: Never apply heavy `ADBE Gaussian Blur 2` to a small Shape Layer (it clips to a rectangular bounding box). Use a comp-sized Solid with `ADBE Ramp` (Radial Ramp) or a feathered mask instead.
+7. **Headless `-noui` Mode**: `AfterFX.com -noui -m -s "..."` already boots with an empty `app.project` (never call `app.newProject()` unconditionally). ExtendScript is strict **ES3** (`var`, `function`, `for` loops only).
+8. **Frame-Aligned Comp Durations & Output Module Templates**: Align durations to `Math.ceil(sec * fps) / fps`. Remember the verified double space in `H.264 - Match Render Settings -  5 Mbps`.
+9. **Zero Pre-Entry Ghost Opacity & Zero Stickman in Outro**: Layers waiting for a cue use `inPoint = triggerSec` (or `Opacity = 0` before trigger). Never place cartoon stick figures in closing scenes.
 
-## Mandatory Production & Visual QA Workflow
+## Mandatory Self-Repair Visual QA Workflow
 
-1. **Audio & Whisper Sync First**: Generate VO (`generate_voiceover_and_sync.py` or user audio) and obtain exact word timestamps (`startSec`, `endSec`, `words: [{ text, atSec, highlight }]`).
-2. **Clean Project Organization**: Group assets into Project Panel folders: `01_Scenes`, `02_Audio`, `03_Captions`, `04_Assets`.
-3. **Reuse Master `.aep` Templates When Available**: Check `C:\Users\Carlos\Desktop\ae mcp\templates\` for reusable `.aep` master templates (`sketch_explainer_9x16_master.aep`) before building from scratch.
-4. **Mandatory Visual QA Gate (`ae_qa_render_stills_batch`)**:
-   - Render at least **1 peak still per scene + 1 mid-transition wipe still** via `ae_qa_render_stills_batch`.
-   - Visually inspect **every** PNG with `read_file` to verify: centered artwork (zero parenting drift), readable single-line banners with generous padding, yellow karaoke highlight pills aligned cleanly behind keywords, no shadow-over-body inversions, and zero clipping.
-   - Fix any visual issue immediately and re-verify before reporting completion.
-5. **Final Render**: Either let the user preview live in AE (Spacebar) or render cleanly without blocking AE GUI using `ae_rq_queue_in_ame` or headless `ae_cli_aerender`.
+1. **Audio / Beat / Whisper Sync First**: Run `ae_audio_detect_beats` for onset beats & silence pauses, or Whisper for exact word timestamps.
+2. **Reuse Master `.aep` Templates When Available**: Check `C:\Users\Carlos\Desktop\ae mcp\templates\` (`sketch_explainer_9x16_master.aep`, `kinetic_svg_studio_16x9.aep`).
+3. **Automated Layout Audit (`ae_comp_audit_layout`)**: Run across start, middle, and peak timestamps to confirm `pass === true` (`0` errors: no `OFF_CANVAS`, `TEXT_OVERLAP`, `EXPRESSION_ERROR`, `MISSING_FOOTAGE`).
+4. **Inline Visual Inspection (`ae_qa_render_stills_batch` / `ae_comp_save_frame_png`)**: Both tools return compact inline PNG `ImageContent` directly in the tool response (`returnImages: true` by default). Inspect every frame visually, repair any clipping or hierarchy issue via `layerId`, and re-verify until clean.
+5. **Final Render**: Preview live in AE or render non-blocking via `ae_rq_queue_in_ame` or headless `ae_cli_aerender`.

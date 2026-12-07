@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ae-mcp | Adobe After Effects 2024 MCP Server (105 Native Tools)",
+  title: "ae-mcp | Adobe After Effects 2024 MCP Server (112 Native Tools)",
   description:
-    "Control Adobe After Effects 2024 natively with an AI agent. 105 MCP tools over a live CEP bridge and headless CLI to generate editable compositions, shape layers, keyframes, expressions, and MP4 renders.",
+    "Control Adobe After Effects 2024 natively with an AI agent. 112 MCP tools, SVG to shapes, layout linting, inline PNG vision, 4 MCP resources, and headless CLI rendering.",
 };
 
 export default function RootLayout({

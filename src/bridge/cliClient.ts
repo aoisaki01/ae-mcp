@@ -168,6 +168,7 @@ export async function runHeadlessJsx(params: {
     `$.evalFile(new File("${hostDir}/domains_1_5.jsx"));`,
     `$.evalFile(new File("${hostDir}/domains_6_11.jsx"));`,
     `$.evalFile(new File("${hostDir}/domains_macros.jsx"));`,
+    `$.evalFile(new File("${hostDir}/domains_v3.jsx"));`,
     `var __inF = new File("${inEsc}"); __inF.open("r"); __inF.encoding = "UTF-8"; var AEMCP_INPUT = JSON.parse(__inF.read()); __inF.close();`,
     `var __res = { ok: true, data: null };`,
     `try {`,

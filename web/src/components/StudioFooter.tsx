@@ -64,7 +64,7 @@ export function StudioFooter() {
 
         <div className="mt-6 flex flex-col justify-between gap-2 text-[12px] text-[#6E7387] sm:flex-row">
           <span>MIT License · Built for Adobe After Effects 2024 (v24.6.1.2)</span>
-          <span className="font-mono">v2.0.1 · 105 MCP Tools</span>
+          <span className="font-mono">v3.0.0 · 112 MCP Tools · 4 Resources · 4 Prompts</span>
         </div>
       </div>
     </footer>

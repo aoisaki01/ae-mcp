@@ -42,7 +42,7 @@ export function TimelineScrubberSection() {
               Interactive Timeline and Effect Inspector
             </h2>
             <p className="mt-2 max-w-[680px] text-[15px] leading-[1.6] text-[#A6ACC0]">
-              Click any diamond keyframe or drag the slider below to scrub two real After Effects projects built by the MCP server. Notice the Effect Controls and JSON-RPC call paired with each frame.
+              Click any diamond keyframe or drag the slider below to scrub three real After Effects projects built by the MCP server, including the 16:9 v3.0 Kinetic SVG Studio render.
             </p>
           </div>
 
@@ -92,8 +92,14 @@ export function TimelineScrubberSection() {
                 </button>
               </div>
 
-              <div className="relative flex justify-center ae-checkerboard p-4">
-                <div className="relative aspect-[9/16] w-full max-w-[240px] overflow-hidden rounded border border-white/15 bg-[#09090D]">
+              <div className="relative flex min-h-[340px] items-center justify-center ae-checkerboard p-4">
+                <div
+                  className={`relative w-full overflow-hidden rounded border border-white/15 bg-[#09090D] ${
+                    project.resolution.startsWith("1920")
+                      ? "aspect-video max-w-[460px]"
+                      : "aspect-[9/16] max-w-[240px]"
+                  }`}
+                >
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={beat.id}
@@ -108,7 +114,7 @@ export function TimelineScrubberSection() {
                   </AnimatePresence>
 
                   {/* AE Red/Blue Layer Selection Handles */}
-                  {showOverlayBox && (
+                  {showOverlayBox && !project.resolution.startsWith("1920") && (
                     <div className="pointer-events-none absolute inset-0">
                       {/* Caption Pill bounding box */}
                       <div className="absolute left-[14%] right-[14%] top-[12.5%] h-[7%] border border-[#F5A623]/80">

@@ -54,7 +54,7 @@
     layer.name = opts.name || "Text";
     var sp = layer.property("ADBE Text Properties").property("ADBE Text Document");
     var td = sp.value;
-    td.font = opts.font || "ComicSansMS-Bold";
+    AEMCP.applyFontSafely(td, opts.font || "ComicSansMS-Bold");
     td.fontSize = opts.size || 32;
     td.applyFill = true;
     td.fillColor = AEMCP.hexToRgb(opts.color || "#16161a");
@@ -372,7 +372,7 @@
       var refL = capComp.layers.addText("H");
       var refSp = refL.property("ADBE Text Properties").property("ADBE Text Document");
       var refTd = refSp.value;
-      refTd.font = font;
+      AEMCP.applyFontSafely(refTd, font);
       refTd.fontSize = fontSize;
       refTd.baselineShift = 0;
       refTd.fauxBold = false;
@@ -397,7 +397,7 @@
           wl.name = "C" + (ci + 1) + "_W" + (wi + 1) + "_" + w.text;
           var sp = wl.property("ADBE Text Properties").property("ADBE Text Document");
           var td = sp.value;
-          td.font = font;
+          AEMCP.applyFontSafely(td, font);
           td.fontSize = fontSize;
           td.applyFill = true;
           td.fillColor = AEMCP.hexToRgb(a.inkColor || "#16161a");

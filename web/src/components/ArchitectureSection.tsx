@@ -67,10 +67,10 @@ export function ArchitectureSection() {
                 <Cpu className="h-4 w-4 text-[#9999FF]" />
               </div>
               <div className="mt-2 font-display text-[19px] font-bold text-white">
-                ae-mcp-server (105 Tools)
+                ae-mcp-server v3.0 (112 Tools)
               </div>
               <p className="mt-1.5 text-[13px] leading-[1.5] text-[#9BA0B4]">
-                Speaks MCP over stdio to any coding agent, validates inputs with Zod, and dispatches to the fastest available channel.
+                Speaks MCP over stdio with 4 resources, 4 prompts, inline PNG vision, SVG-to-shapes parsing, profile filtering, and Zod validation.
               </p>
             </div>
 
@@ -120,7 +120,7 @@ export function ArchitectureSection() {
                   <span className="font-mono text-[11px] text-[#9BA0B4]">127.0.0.1:49152</span>
                 </div>
                 <p className="mt-1 text-[13px] text-[#B6BBD0]">
-                  Runs 101 ExtendScript ES3 handlers inside the active AE session via CSInterface.evalScript, wrapped in single Ctrl+Z UndoGroups.
+                  Runs 107 ExtendScript ES3 handlers inside the active AE session via CSInterface.evalScript, wrapped in single Ctrl+Z UndoGroups with permanent layerId lookup.
                 </p>
               </div>
 
@@ -133,7 +133,7 @@ export function ArchitectureSection() {
                   <span className="font-mono text-[11px] text-[#9BA0B4]">AfterFX.com -noui -m -s</span>
                 </div>
                 <p className="mt-1 text-[13px] text-[#B6BBD0]">
-                  Preloads all 101 handlers for unattended .aep assembly and delegates H.264 MP4 output to aerender.exe (1,733 frames rendered in 1m 19s).
+                  Preloads all 107 handlers for unattended .aep assembly (16:9 studio comp built in 9.6s) and delegates H.264 MP4 output to aerender.exe.
                 </p>
               </div>
 
@@ -141,12 +141,12 @@ export function ArchitectureSection() {
                 <div className="flex items-center justify-between text-[12px]">
                   <span className="flex items-center gap-2 font-semibold text-[#7AE8A8]">
                     <Lock className="h-4 w-4" />
-                    Channel C: Local Scanner &amp; Security Guard
+                    Channel C: Local Scanners, Audio Beats &amp; Security
                   </span>
-                  <span className="font-mono text-[11px] text-[#9BA0B4]">ALLOW_RAW_JSX=false</span>
+                  <span className="font-mono text-[11px] text-[#9BA0B4]">AE_MCP_PROFILE=full</span>
                 </div>
                 <p className="mt-1 text-[13px] text-[#B6BBD0]">
-                  Scans 702 .ffx presets, 23 scripts, and 555 MenuIDs on disk with zero latency, while locking the CEP server to localhost plus random session tokens.
+                  Scans 702 .ffx presets, 23 scripts, 555 MenuIDs, and local ffmpeg audio beats with zero AE round-trips, locked to localhost plus random session tokens.
                 </p>
               </div>
             </div>

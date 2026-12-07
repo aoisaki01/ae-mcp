@@ -85,7 +85,13 @@ export const TOOL_DOMAINS: ToolDomain[] = [
     "id": 12,
     "key": "macro",
     "label": "Production Macros (v2.0)",
-    "short": "Macros"
+    "short": "Macros v2"
+  },
+  {
+    "id": 13,
+    "key": "studio",
+    "label": "Studio & Vision (v3.0)",
+    "short": "Studio v3"
   }
 ];
 
@@ -95,7 +101,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 1,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Check live After Effects 2024 connection, build version, GPU acceleration, language, effect count, and active project.",
+    "description": "Check live After Effects 2024 connection, version, GPU acceleration, language, effect count, and active project path.",
     "exampleArgs": {}
   },
   {
@@ -103,7 +109,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 1,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Read an After Effects preference value by section and key through app.preferences.",
+    "description": "Read an After Effects preference value by section and key via app.preferences.",
     "exampleArgs": {}
   },
   {
@@ -119,7 +125,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 1,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Flush memory, disk image, snapshot, or undo caches using app.purge.",
+    "description": "Flush After Effects memory, disk image, snapshot, or undo caches using app.purge.",
     "exampleArgs": {}
   },
   {
@@ -127,7 +133,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 1,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Query all active built-in and third-party effects via app.effects with category filtering.",
+    "description": "Query all installed built-in and third-party effects via app.effects with optional category and search filters.",
     "exampleArgs": {}
   },
   {
@@ -135,7 +141,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 1,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Search installed PostScript fonts and variable font design axes through app.fonts.",
+    "description": "Search installed PostScript font names and variable font design axes via app.fonts.",
     "exampleArgs": {}
   },
   {
@@ -143,7 +149,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 1,
     "channel": "Local Audit",
     "undoable": false,
-    "description": "Scan 679 installation and 23 user .ffx presets directly on disk without opening AE.",
+    "description": "Scan installed .ffx animation presets and User Presets directly on disk without opening After Effects.",
     "exampleArgs": {}
   },
   {
@@ -151,7 +157,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 1,
     "channel": "Local Audit",
     "undoable": false,
-    "description": "List .jsx and .jsxbin scripts inside Support Files/Scripts and user folders.",
+    "description": "List .jsx and .jsxbin scripts inside Support Files/Scripts and user script folders on disk.",
     "exampleArgs": {}
   },
   {
@@ -159,7 +165,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 1,
     "channel": "CEP / Local",
     "undoable": false,
-    "description": "Fetch Render Settings and Output Module templates from live CEP or local preference files.",
+    "description": "Fetch Render Settings and Output Module template names from live CEP or local AE preference files.",
     "exampleArgs": {}
   },
   {
@@ -167,7 +173,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 1,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Inspect composition and layer render timing diagnostics.",
+    "description": "Inspect composition and layer effect counts and render profiling structure.",
     "exampleArgs": {}
   },
   {
@@ -175,7 +181,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 1,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Inspect the currently active Composition, Layer, or Footage viewer and its ViewOptions.",
+    "description": "Inspect the active Composition, Layer, or Footage Viewer and its current ViewOptions.",
     "exampleArgs": {}
   },
   {
@@ -183,7 +189,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 1,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Set viewer channels, exposure, fast preview mode, zoom, guides, rulers, or stop playback.",
+    "description": "Update active Viewer options (channels, exposure, fastPreview, zoom, guides, rulers, or stopPlayback).",
     "exampleArgs": {}
   },
   {
@@ -191,7 +197,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 2,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Create a blank After Effects project via app.newProject with optional save prompt handling.",
+    "description": "Create a blank After Effects project via app.newProject with optional save handling for the current project.",
     "exampleArgs": {}
   },
   {
@@ -207,7 +213,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 2,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Save the active project to disk or trigger Increment and Save.",
+    "description": "Save the active After Effects project to disk or trigger Increment and Save.",
     "exampleArgs": {}
   },
   {
@@ -215,7 +221,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 2,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Close the active project with explicit save or discard behavior.",
+    "description": "Close the active After Effects project with explicit save or discard behavior.",
     "exampleArgs": {}
   },
   {
@@ -223,7 +229,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 2,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Read global metadata for the open project, including item counts, bit depth, and file path.",
+    "description": "Read global metadata for the open project (prefer ae_project_snapshot for full comp and layer orientation in one call).",
     "exampleArgs": {}
   },
   {
@@ -231,7 +237,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 2,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Configure working color space, bit depth, linear blending, expression engine, GPU, and timecode display.",
+    "description": "Configure working color space, bit depth (8/16/32), linear blending, expression engine, GPU, and time display.",
     "exampleArgs": {}
   },
   {
@@ -239,7 +245,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 2,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "List items in the Project panel filtered by folder, type, search query, or missing footage.",
+    "description": "List Project panel items filtered by folder, type, query, or missing footage (prefer ae_project_snapshot for quick orientation).",
     "exampleArgs": {}
   },
   {
@@ -247,7 +253,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 2,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Create a FolderItem inside the Project panel to keep comps and assets organized.",
+    "description": "Create a FolderItem inside the Project panel to organize compositions and footage.",
     "exampleArgs": {}
   },
   {
@@ -263,7 +269,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 2,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Insert a placeholder FootageItem with defined dimensions, frame rate, and duration.",
+    "description": "Insert a placeholder FootageItem with explicit dimensions, frame rate, and duration.",
     "exampleArgs": {}
   },
   {
@@ -271,7 +277,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 2,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Swap a FootageItem source with a new file, image sequence, solid, or placeholder.",
+    "description": "Replace a FootageItem source with a file, image sequence, solid color (hex or RGB), or placeholder.",
     "exampleArgs": {}
   },
   {
@@ -279,7 +285,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 2,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Reload a FootageItem from disk to pick up updated source media.",
+    "description": "Reload a FootageItem from disk to pick up updated external media.",
     "exampleArgs": {}
   },
   {
@@ -287,7 +293,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 2,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Set alpha mode, premultiplied color, frame rate conform, field separation, or loop count.",
+    "description": "Set FootageSource alpha mode, premultiplied color (hex or RGB), frame rate conform, field separation, or loop count.",
     "exampleArgs": {}
   },
   {
@@ -303,7 +309,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 2,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Delete a project item or read and write project XMP metadata packets.",
+    "description": "Delete a Project panel item by ID or read and write project XMP metadata packets.",
     "exampleArgs": {}
   },
   {
@@ -311,9 +317,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 3,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Create a new CompItem with width, height, frame rate, duration, background color, and folder placement.",
+    "description": "Create a new CompItem with width, height, duration, frameRate, optional hex/RGB bgColor, and folder placement.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -323,7 +329,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "undoable": false,
     "description": "Read composition settings and an optional summary of every layer inside the timeline.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -331,9 +337,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 3,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Modify resolution, duration, frame rate, motion blur, shutter angle, or shy layer visibility.",
+    "description": "Modify composition resolution, duration, frame rate, hex/RGB bgColor, motion blur, shutter angle, or shy visibility.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -343,7 +349,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "undoable": true,
     "description": "Duplicate an existing composition and optionally rename the copy.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -351,9 +357,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 3,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Bring a target composition to focus inside the Composition Viewer.",
+    "description": "Focus a target composition inside the Composition Viewer.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -363,7 +369,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "undoable": true,
     "description": "Move the composition CTI playhead to an exact second or frame number.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -371,9 +377,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 3,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Set frame-aligned workAreaStart and workAreaDuration for timeline preview or rendering.",
+    "description": "Set composition workAreaStart and workAreaDuration in seconds.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -381,9 +387,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 3,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "List, add, update, or remove horizontal and vertical ruler guides.",
+    "description": "List, add, update, or remove horizontal and vertical ruler guides in a composition.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -391,9 +397,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 3,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "List, add, or remove composition timeline markers with comments, durations, or cue names.",
+    "description": "List, add, or remove composition timeline markers with comments, durations, or cue point names.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -401,9 +407,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 3,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Export a single composition frame to PNG for visual verification.",
+    "description": "Render a single composition frame to PNG, wait for disk flush, and return the frame inline as an image for visual inspection.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -411,9 +417,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 3,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Switch 3D comp renderer (Classic, Cinema 4D, Advanced 3D) or export a Motion Graphics Template (.mogrt).",
+    "description": "Switch 3D composition renderer (ADBE Picasso / ADBE Ernst / ADBE Advanced 3D) or export a .mogrt template.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -421,9 +427,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "List layers in a composition with indices, permanent IDs, in/out points, and parent links.",
+    "description": "List layers in a composition with permanent IDs, indices, types, timing, and parent links.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -431,9 +437,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Add a footage item or precomp into a composition timeline at a given start time.",
+    "description": "Add a FootageItem or nested CompItem as an AVLayer in a composition.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -441,9 +447,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Create a Solid or Adjustment layer sized to the composition or custom bounds.",
+    "description": "Create a Solid or Adjustment layer using hex or RGB color.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -453,7 +459,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "undoable": true,
     "description": "Create a 2D or 3D Null Object layer for rigging and parented motion.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -461,9 +467,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Add a Point Text or Box Text layer with explicit font styling and reset Character Panel offsets.",
+    "description": "Add a Point Text or Box Text layer with automatic PostScript font verification, hex/RGB fillColor, and reset baselineShift.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -471,9 +477,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Create a blank vector Shape Layer ready for groups, paths, fills, and strokes.",
+    "description": "Create an empty Shape Layer (for complex vector artwork or icons, prefer ae_svg_import_as_shapes).",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -481,9 +487,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Add a 3D Camera layer with custom zoom and center point.",
+    "description": "Add a 3D Camera layer (for animated dolly/orbit setups, prefer ae_camera_add_rig).",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -491,9 +497,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Add an Ambient, Environment, Parallel, Point, or Spot light layer.",
+    "description": "Add an Ambient, Environment, Parallel, Point, or Spot light layer with hex or RGB color.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -501,9 +507,9 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Place a 3D model asset (glTF, GLB, OBJ, USD) as a native AE 2024 ThreeDModelLayer.",
+    "description": "Add a 3D model asset (glTF/GLB/OBJ/USD) as a native AE 2024 ThreeDModelLayer.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9"
     }
   },
   {
@@ -511,9 +517,10 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Update layer timing, blending mode, 3D switch, motion blur, shy, solo, lock, or quality flags.",
+    "description": "Update layer timing, blendingMode, 3D switch, motionBlur, shy, solo, locked, or quality flags by layerId.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "layerId": 19
     }
   },
   {
@@ -521,9 +528,10 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Set Anchor Point, Position, Scale, Rotation, Orientation, or Opacity by layerId or index.",
+    "description": "Set layer Anchor Point, Position, Scale, Rotation, Orientation, or Opacity by layerId (for auto-centering/alignment, prefer ae_layout_arrange).",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "layerId": 19
     }
   },
   {
@@ -531,9 +539,10 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Assign parent layers by permanent layerId and configure AE Track Matte layers and modes.",
+    "description": "Assign layer parenting (via parentLayerId or index) and Track Matte layer/mode.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "layerId": 19
     }
   },
   {
@@ -541,9 +550,10 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Move, duplicate, copy across comps, replace source, or delete a layer.",
+    "description": "Reorder, duplicate, copy to another comp, replace source, or delete a layer by layerId.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "layerId": 19
     }
   },
   {
@@ -551,9 +561,10 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Precompose selected layer indices into a nested composition with attribute transfer options.",
+    "description": "Precompose a list of 1-based layer indices into a nested CompItem.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "layerId": 19
     }
   },
   {
@@ -561,9 +572,10 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 4,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Measure sourceRectAtTime, convert coordinates, run Scene Edit Detection, or edit layer markers.",
+    "description": "Measure sourceRectAtTime, convert source/comp coordinates, run Scene Edit Detection, or manage layer markers.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek"
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "layerId": 19
     }
   },
   {
@@ -571,7 +583,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 5,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Walk a layer PropertyGroup tree to discover exact matchNames and child properties.",
+    "description": "Inspect a layer's PropertyGroup/Property hierarchy and exact matchNames by layerId.",
     "exampleArgs": {}
   },
   {
@@ -579,7 +591,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 5,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Read current values, expression evaluation state, and keyframe lists from any property path.",
+    "description": "Read a property value, expression state, and optional keyframe list by layerId.",
     "exampleArgs": {}
   },
   {
@@ -587,7 +599,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 5,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Set a static value or insert a keyframe at a specific timestamp on any property.",
+    "description": "Set a static value or insert a keyframe on any property path by layerId.",
     "exampleArgs": {}
   },
   {
@@ -595,7 +607,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 5,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Write multiple keyframe times and values in one atomic setValuesAtTimes call.",
+    "description": "Write multiple keyframe times and values atomically with setValuesAtTimes (for standard entrances/reveals, prefer ae_motion_apply_preset).",
     "exampleArgs": {}
   },
   {
@@ -603,7 +615,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 5,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Delete specific keyframe indices or clear all keyframes on a property.",
+    "description": "Remove specific keyframe indices or clear all keyframes on a property.",
     "exampleArgs": {}
   },
   {
@@ -611,7 +623,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 5,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Set keyframe in/out interpolation types between LINEAR, BEZIER, and HOLD.",
+    "description": "Set keyframe interpolation type (LINEAR, BEZIER, or HOLD) on a property keyframe.",
     "exampleArgs": {}
   },
   {
@@ -619,7 +631,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 5,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Configure KeyframeEase speed, influence, continuous, and autoBezier curves.",
+    "description": "Configure KeyframeEase speed, influence, continuous, and autoBezier curves (prefer ae_motion_apply_preset for common animations).",
     "exampleArgs": {}
   },
   {
@@ -627,7 +639,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 5,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Set spatial bezier handles and roving keyframe flags on motion paths.",
+    "description": "Configure spatial bezier tangents and roving keyframe flags on a motion path.",
     "exampleArgs": {}
   },
   {
@@ -643,7 +655,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 5,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Expose a property as a slider or control inside the Essential Graphics panel.",
+    "description": "Expose a property to the Essential Graphics panel for Motion Graphics Templates.",
     "exampleArgs": {}
   },
   {
@@ -651,7 +663,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 6,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Insert vector groups, rectangles, ellipses, fills, strokes, Trim Paths, or repeaters into a Shape Layer.",
+    "description": "Add a vector group, shape, fill, stroke, trim path, or repeater to a Shape Layer (for multi-path icons or illustrations, prefer ae_svg_import_as_shapes).",
     "exampleArgs": {}
   },
   {
@@ -659,7 +671,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 6,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Assign bezier vertices, inTangents, outTangents, and closed state to a Shape or Mask path.",
+    "description": "Assign bezier vertices, inTangents, outTangents, and closed flag to a Shape or Mask path.",
     "exampleArgs": {}
   },
   {
@@ -667,7 +679,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 6,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Add a vector mask path with feather, opacity, expansion, and blend mode to any layer.",
+    "description": "Add a vector mask path with mode, feather, opacity, and expansion to a layer.",
     "exampleArgs": {}
   },
   {
@@ -675,7 +687,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 6,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Patch properties on an existing MaskPropertyGroup.",
+    "description": "Patch properties on an existing MaskPropertyGroup by maskIndex.",
     "exampleArgs": {}
   },
   {
@@ -683,7 +695,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 6,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Remove a mask from a layer by index.",
+    "description": "Remove a mask from a layer by 1-based maskIndex.",
     "exampleArgs": {}
   },
   {
@@ -691,7 +703,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 7,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Read full TextDocument attributes including font, size, color, tracking, and justification.",
+    "description": "Read full TextDocument attributes (text, font, fontSize, colors, leading, tracking, justification, box size).",
     "exampleArgs": {}
   },
   {
@@ -699,7 +711,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 7,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Update text contents, PostScript font, size, fills, strokes, tracking, leading, and alignment.",
+    "description": "Update text content, auto-verified PostScript font, size, hex/RGB colors, stroke, leading, tracking, and alignment.",
     "exampleArgs": {}
   },
   {
@@ -707,7 +719,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 7,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Style a character range selectively using TextDocument.characterRange in AE 2024.",
+    "description": "Style a character range selectively using TextDocument.characterRange (AE 24.x) with hex/RGB colors and safe font matching.",
     "exampleArgs": {}
   },
   {
@@ -715,7 +727,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 7,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Add a Text Animator with Range, Wiggly, or Expression selectors and animated properties.",
+    "description": "Add a Text Animator with Range, Wiggly, or Expression selector and animated text properties.",
     "exampleArgs": {}
   },
   {
@@ -723,7 +735,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 8,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Apply a built-in effect, PresetEffects.xml template, or third-party plugin by matchName.",
+    "description": "Apply a built-in effect, PresetEffects.xml template, or third-party plugin by matchName with optional hex/RGB color parameters.",
     "exampleArgs": {}
   },
   {
@@ -731,7 +743,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 8,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "List applied effects on a layer along with optional parameter values.",
+    "description": "List effects applied to a layer along with optional parameter values.",
     "exampleArgs": {}
   },
   {
@@ -739,7 +751,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 8,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Set static or keyframed values on effect parameters by name or index.",
+    "description": "Set static or keyframed values on effect parameters by name or 1-based index.",
     "exampleArgs": {}
   },
   {
@@ -747,7 +759,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 8,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Populate option labels on an Expression Dropdown Menu Control effect.",
+    "description": "Populate menu items on an Expression Dropdown Menu Control effect.",
     "exampleArgs": {}
   },
   {
@@ -755,7 +767,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 8,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Enable, reorder, duplicate, or remove an effect already on a layer.",
+    "description": "Toggle enabled state, reorder, duplicate, or remove an effect on a layer.",
     "exampleArgs": {}
   },
   {
@@ -771,7 +783,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 9,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Assign or update an expression string on a property path and toggle its active flag.",
+    "description": "Assign or update an expression on a property path by layerId and return any immediate expressionError.",
     "exampleArgs": {}
   },
   {
@@ -779,7 +791,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 9,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Read an expression string, enabled state, and any active expressionError message.",
+    "description": "Read an expression string, enabled flag, and current expressionError on a property.",
     "exampleArgs": {}
   },
   {
@@ -787,7 +799,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 9,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Scan a composition or the entire project for broken expressions.",
+    "description": "Scan a composition or the entire project for any broken expressions.",
     "exampleArgs": {}
   },
   {
@@ -795,7 +807,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 9,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Repair renamed layer references across expressions via project.autoFixExpressions.",
+    "description": "Repair renamed layer references across all project expressions via project.autoFixExpressions.",
     "exampleArgs": {}
   },
   {
@@ -803,7 +815,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 10,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "List queued items and Output Modules currently sitting in the Render Queue.",
+    "description": "List queued items and Output Modules in the After Effects Render Queue.",
     "exampleArgs": {}
   },
   {
@@ -811,7 +823,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 10,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Queue a composition for rendering with Render Settings, Output Module, and output file path.",
+    "description": "Add a composition to the Render Queue with optional Render Settings template, Output Module template, and output path.",
     "exampleArgs": {}
   },
   {
@@ -819,7 +831,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 10,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Configure Render Settings templates, time spans, skip frames, logging, or remove a queue item.",
+    "description": "Configure Render Settings templates, time spans, skip frames, logging, or remove a RenderQueueItem.",
     "exampleArgs": {}
   },
   {
@@ -827,7 +839,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 10,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Configure Output Module template, destination path, XMP inclusion, and post-render action.",
+    "description": "Configure an Output Module template, output file path, XMP metadata inclusion, or post-render action.",
     "exampleArgs": {}
   },
   {
@@ -835,7 +847,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 10,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Start, pause, resume, or stop a live GUI Render Queue job.",
+    "description": "Start, pause, resume, or stop a live GUI Render Queue render.",
     "exampleArgs": {}
   },
   {
@@ -843,7 +855,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 10,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Send the Render Queue to Adobe Media Encoder 2024 and optionally start encoding.",
+    "description": "Send queued Render Queue items to Adobe Media Encoder 2024.",
     "exampleArgs": {}
   },
   {
@@ -851,7 +863,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 10,
     "channel": "Headless CLI",
     "undoable": false,
-    "description": "Run headless batch rendering through aerender.exe with all 22 flags, Multi-Frame Rendering, and decoded exit codes.",
+    "description": "Run headless batch rendering via aerender.exe with all 22 flags, Multi-Frame Rendering, and decoded exit codes 0..15.",
     "exampleArgs": {}
   },
   {
@@ -859,7 +871,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 10,
     "channel": "Headless CLI",
     "undoable": false,
-    "description": "Run ExtendScript headlessly via AfterFX.com -noui -m -s with 101 preloaded host handlers and JSON I/O.",
+    "description": "Execute ExtendScript headlessly via AfterFX.com -noui -m -s with all v3.0 AEMCP.handlers preloaded and JSON I/O.",
     "exampleArgs": {}
   },
   {
@@ -867,7 +879,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 11,
     "channel": "Local Audit",
     "undoable": false,
-    "description": "Find numeric AE menu command IDs using the static 555-ID index or live app.findMenuCommandId.",
+    "description": "Find numeric After Effects menu command IDs using the static 555-ID index or live app.findMenuCommandId.",
     "exampleArgs": {}
   },
   {
@@ -875,7 +887,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 11,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Trigger an After Effects menu action by numeric Command ID using app.executeCommand.",
+    "description": "Execute an After Effects menu action by numeric Command ID using app.executeCommand.",
     "exampleArgs": {}
   },
   {
@@ -883,7 +895,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 11,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Run a local .jsx or .jsxbin script inside the active After Effects session via $.evalFile.",
+    "description": "Run a local .jsx or .jsxbin script inside the live After Effects session via $.evalFile.",
     "exampleArgs": {}
   },
   {
@@ -891,7 +903,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 11,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Opt-in ExtendScript ES3 escape hatch gated behind ALLOW_RAW_JSX=true.",
+    "description": "Opt-in ExtendScript ES3 escape hatch gated behind environment variable ALLOW_RAW_JSX=true.",
     "exampleArgs": {}
   },
   {
@@ -899,7 +911,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 11,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Send BridgeTalk messages between Adobe Creative Cloud apps such as Photoshop, Premiere Pro, and Media Encoder.",
+    "description": "Send BridgeTalk messages between Adobe Creative Cloud apps (Photoshop, Premiere Pro, Media Encoder, After Effects).",
     "exampleArgs": {}
   },
   {
@@ -907,7 +919,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 12,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Execute a sequence of MCP commands in one CEP round-trip and one UndoGroup, passing results via $prev.id or $0.id.",
+    "description": "Execute multiple MCP commands in 1 CEP round-trip and 1 atomic UndoGroup, passing prior outputs via '$prev.id' or '$0.id'.",
     "exampleArgs": {
       "undoLabel": "build_scene_1_hook",
       "steps": [
@@ -946,7 +958,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 12,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Create an 80x80px graph-paper background solid with synchronized Anchor and Corner parallax expressions.",
+    "description": "Create an 80x80px graph-paper background solid (#eee8dd) with synchronized Anchor and Corner 2D parallax drift.",
     "exampleArgs": {
       "compName": "MCB_Listrik_Jeglek",
       "gridSize": 80,
@@ -960,7 +972,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 12,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Build an auto-sized rounded comic banner with Body above Shadow, outline stroke, slight tilt, and spring pop-in.",
+    "description": "Build an auto-sized hand-drawn comic banner (Body above Shadow, #16161a outline, tilt, and Easy Ease spring pop-in).",
     "exampleArgs": {
       "compName": "Scene 1",
       "text": "CEK DALAM MCB!",
@@ -975,7 +987,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 12,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Create a wooden shelf, whiteboard stage, zero-offset SquashLand null, and optional landing dust puffs.",
+    "description": "Build a wooden shelf, whiteboard stage (#faf6ee), zero-offset SquashLand Null, and optional landing dust puffs.",
     "exampleArgs": {
       "compName": "Scene 1",
       "cardY": 920,
@@ -989,10 +1001,10 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 12,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Apply 6fps hand-inked crinkly outlines (Turbulent Displace + Roughen Edges with posterizeTime(6)) and gentle scale breathing.",
+    "description": "Add 6fps hand-inked crinkly line boil (high-complexity Turbulent Displace + optional Roughen Edges) and subtle camera breathe.",
     "exampleArgs": {
       "compName": "MCB_Listrik_Jeglek",
-      "layerIndex": 2,
+      "layerId": 7,
       "amount": 8.5,
       "size": 6,
       "complexity": 4,
@@ -1006,10 +1018,10 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 12,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Add a 12-degree diagonal Linear Wipe transition paired with an ink-bordered highlighter bar.",
+    "description": "Add a 12-degree diagonal Highlighter Wipe transition (-78 deg Linear Wipe + ink-bordered highlighter bar).",
     "exampleArgs": {
       "compName": "MCB_Listrik_Jeglek",
-      "layerIndex": 3,
+      "layerId": 5,
       "startSec": 24.37,
       "durationSec": 0.56,
       "color": "#24993f"
@@ -1020,7 +1032,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 12,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Generate a word-timed karaoke caption precomp using SegoeUIBlack, aligned cap-height baselines, and yellow keyword pills.",
+    "description": "Generate a per-word karaoke CaptionPill precomp (upcoming gray -> ink + yellow #fbc50f keyword highlight) from word timestamps.",
     "exampleArgs": {
       "compName": "MCB_Listrik_Jeglek",
       "font": "SegoeUIBlack",
@@ -1050,7 +1062,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 12,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Build animated Trim Paths line charts with callout pills or stacked bar charts inside a stage card.",
+    "description": "Build animated Trim Paths line charts (with endpoint dots and callout pills) or stacked bar charts natively inside AE.",
     "exampleArgs": {
       "compName": "Scene 2 - Line Chart",
       "chartType": "line",
@@ -1079,7 +1091,7 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 12,
     "channel": "CEP Live",
     "undoable": true,
-    "description": "Build a 16:9 paper-cut clipping with a Multiply Stabilo sweep and 2.5D tilt follow-cam pan.",
+    "description": "Build a 16:9 Vox/Johnny Harris editorial clipping with Multiply Stabilo sweep and 2.5D macro left-to-right Follow-Cam.",
     "exampleArgs": {
       "compName": "Doc_Timeline",
       "headline": "GRID CAPACITY TRIPPED AT 16A",
@@ -1093,21 +1105,129 @@ export const AE_TOOLS: AeToolItem[] = [
     "domainId": 12,
     "channel": "CEP Live",
     "undoable": false,
-    "description": "Render a batch of composition timestamps to PNG and poll disk flush completion before returning sizes.",
+    "description": "Render multiple verification PNG frames in one call, wait for disk flush, and return inline preview images for Visual QA.",
     "exampleArgs": {
-      "compName": "MCB_Listrik_Jeglek",
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "returnImages": true,
       "stills": [
         {
-          "name": "s1",
-          "timeSeconds": 3.9,
-          "outputPath": "qa/qa_s1.png"
+          "name": "mid",
+          "timeSeconds": 1.7,
+          "outputPath": "qa/mid.png"
         },
         {
-          "name": "s3",
-          "timeSeconds": 18.6,
-          "outputPath": "qa/qa_s3.png"
+          "name": "peak",
+          "timeSeconds": 4.5,
+          "outputPath": "qa/peak.png"
         }
       ]
+    }
+  },
+  {
+    "name": "ae_project_snapshot",
+    "domainId": 13,
+    "channel": "CEP Live",
+    "undoable": false,
+    "description": "Get a compact single-call overview of the open project: all comps, active comp layers (with permanent IDs), effects, text previews, and expression errors.",
+    "exampleArgs": {
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "includeExpressionErrors": true
+    }
+  },
+  {
+    "name": "ae_svg_import_as_shapes",
+    "domainId": 13,
+    "channel": "CEP Live",
+    "undoable": true,
+    "description": "Convert inline SVG markup or a local .svg file into a native After Effects Shape Layer with exact bezier curves, painter's-order fills/strokes, optional Trim Paths draw-on, and optional line boil.",
+    "exampleArgs": {
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "name": "Studio Aperture Emblem",
+      "svgCode": "<svg viewBox='0 0 200 200'><rect x='14' y='14' width='172' height='172' rx='38' fill='#151b2a' stroke='#4f7cff' stroke-width='6'/></svg>",
+      "targetWidth": 168,
+      "x": 960,
+      "y": 200,
+      "trimPaths": {
+        "startSec": 0.18,
+        "endSec": 1.45
+      }
+    }
+  },
+  {
+    "name": "ae_layout_arrange",
+    "domainId": 13,
+    "channel": "CEP Live",
+    "undoable": true,
+    "description": "Auto-anchor layers via real sourceRectAtTime bounds, align to the comp or a referenceLayerId, and distribute layers in a flex-like row or column with exact pixel gaps.",
+    "exampleArgs": {
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "layerIds": [
+        21,
+        22,
+        23
+      ],
+      "anchorPreset": "center",
+      "distribute": "row",
+      "gap": 44,
+      "centerX": 960,
+      "centerY": 766
+    }
+  },
+  {
+    "name": "ae_comp_audit_layout",
+    "domainId": 13,
+    "channel": "CEP Live",
+    "undoable": false,
+    "description": "Automated composition QA linter: checks OFF_CANVAS clipping, TEXT_OVERLAP collisions (exact px), SAFE_ZONE_VIOLATION (reels_9x16 / hd_16x9), DIRTY_BASELINE_SHIFT, EXPRESSION_ERROR, and MISSING_FOOTAGE.",
+    "exampleArgs": {
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "sampleTimes": [
+        2.8,
+        4.5
+      ],
+      "safeZonePreset": "hd_16x9"
+    }
+  },
+  {
+    "name": "ae_motion_apply_preset",
+    "domainId": 13,
+    "channel": "CEP Live",
+    "undoable": true,
+    "description": "Apply polished motion-design presets with tuned Bezier curves and automatic Track Mattes: expo_slide_up/down/left/right, masked_reveal_up/left, spring_pop, overshoot_land, counter_up, typewriter_reveal, handheld_float, or cinematic_push.",
+    "exampleArgs": {
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "layerId": 19,
+      "preset": "masked_reveal_up",
+      "startSec": 0.45,
+      "durationSec": 0.72
+    }
+  },
+  {
+    "name": "ae_camera_add_rig",
+    "domainId": 13,
+    "channel": "CEP Live",
+    "undoable": true,
+    "description": "Build a 3D Camera parented to a centered 3D Orbit/Dolly Null Rig with configurable focal length (mm), optional Depth of Field, and smooth camera move presets (dolly_in, dolly_out, orbit_pan, tilt_reveal, static).",
+    "exampleArgs": {
+      "compName": "Kinetic_SVG_Studio_16x9",
+      "focalLength": 35,
+      "movePreset": "dolly_in",
+      "startSec": 0,
+      "endSec": 6,
+      "amount": 95
+    }
+  },
+  {
+    "name": "ae_audio_detect_beats",
+    "domainId": 13,
+    "channel": "CEP / Local",
+    "undoable": false,
+    "description": "Analyze any local audio or video track with ffmpeg to detect beat/onset timestamps, estimated BPM, and silence pauses (optionally writes beat markers directly onto an AE composition).",
+    "exampleArgs": {
+      "audioPath": "C:\\projects\\audio\\voiceover_mix.wav",
+      "sensitivity": 0.6,
+      "minIntervalSec": 0.35,
+      "addMarkersToComp": true
     }
   }
 ];

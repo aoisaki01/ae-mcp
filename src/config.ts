@@ -2,6 +2,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+export type ToolProfile = "full" | "production" | "core";
+
 export interface AeConfig {
   aeSupportFiles: string;
   aerenderPath: string;
@@ -18,6 +20,7 @@ export interface AeConfig {
   sessionFilePath: string;
   allowRawJsx: boolean;
   defaultTimeoutMs: number;
+  toolProfile: ToolProfile;
 }
 
 export function getSessionFilePath(): string {
@@ -43,6 +46,10 @@ export function getConfig(): AeConfig {
   const docs = path.join(os.homedir(), "Documents");
   const session = loadSessionOverride();
 
+  const rawProfile = (process.env.AE_MCP_PROFILE || "full").trim().toLowerCase();
+  const toolProfile: ToolProfile =
+    rawProfile === "production" || rawProfile === "core" ? rawProfile : "full";
+
   return {
     aeSupportFiles,
     aerenderPath: path.join(aeSupportFiles, "aerender.exe"),
@@ -59,5 +66,6 @@ export function getConfig(): AeConfig {
     sessionFilePath: getSessionFilePath(),
     allowRawJsx: process.env.ALLOW_RAW_JSX === "true",
     defaultTimeoutMs: Number(process.env.AE_MCP_TIMEOUT_MS || 30000),
+    toolProfile,
   };
 }

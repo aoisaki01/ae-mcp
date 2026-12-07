@@ -92,7 +92,7 @@ export function HeroCompositor() {
             className="mb-5 inline-flex items-center gap-2 rounded-md border border-[#9999FF]/30 bg-[#151521] px-3 py-1.5 text-[12px] font-medium text-[#C8CBFF]"
           >
             <span className="h-2 w-2 rounded-sm bg-[#9999FF]" />
-            <span>Adobe After Effects 2024 (v24.6.1) MCP Server</span>
+            <span>Adobe After Effects 2024 (v24.6.1) · MCP Server v3.0</span>
           </motion.div>
 
           <div className="overflow-hidden">
@@ -114,7 +114,7 @@ export function HeroCompositor() {
             transition={{ duration: 0.6, delay: 0.1, ease: EASE_EXPO }}
             className="mt-5 max-w-[580px] text-[16px] leading-[1.6] text-[#B6BBD0] sm:text-[17px]"
           >
-            An open MCP server with 105 native After Effects tools over a live CEP bridge and headless CLI. Generate editable compositions, shape layers, keyframes, expressions, and batch MP4 renders directly inside your project.
+            An open MCP server with 112 native After Effects tools, inline PNG vision, SVG-to-shapes parsing, automated layout linting, and 4 MCP resources over live CEP and headless CLI. Generate editable compositions, 3D rigs, keyframes, and MP4 renders directly inside your project.
           </motion.p>
 
           <motion.div
@@ -178,20 +178,20 @@ export function HeroCompositor() {
             className="mt-8 grid max-w-[560px] grid-cols-2 gap-3 border-t border-white/10 pt-5 sm:grid-cols-4"
           >
             <div>
-              <div className="font-display text-[22px] font-bold text-white">105</div>
+              <div className="font-display text-[22px] font-bold text-white">112</div>
               <div className="text-[12px] text-[#9BA0B4]">MCP tools</div>
             </div>
             <div>
-              <div className="font-display text-[22px] font-bold text-[#9999FF]">10</div>
-              <div className="text-[12px] text-[#9BA0B4]">v2.0 macros</div>
+              <div className="font-display text-[22px] font-bold text-[#9999FF]">17</div>
+              <div className="text-[12px] text-[#9BA0B4]">Macros &amp; studio</div>
             </div>
             <div>
-              <div className="font-display text-[22px] font-bold text-white">702</div>
+              <div className="font-display text-[22px] font-bold text-white">4 + 4</div>
+              <div className="text-[12px] text-[#9BA0B4]">Resources &amp; prompts</div>
+            </div>
+            <div>
+              <div className="font-display text-[22px] font-bold text-[#24C768]">702</div>
               <div className="text-[12px] text-[#9BA0B4]">Local .ffx presets</div>
-            </div>
-            <div>
-              <div className="font-display text-[22px] font-bold text-[#24C768]">555</div>
-              <div className="text-[12px] text-[#9BA0B4]">Numeric MenuIDs</div>
             </div>
           </motion.div>
         </div>
