@@ -1,8 +1,27 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { callCepBridge } from "../bridge/cepClient.js";
+import type { ToolProfile } from "../config.js";
 
-export const SERVER_INSTRUCTIONS = `Adobe After Effects 2024 MCP Server (v3.0.0 — 112 tools).
+const DIRECT_SERVER_INSTRUCTIONS = `Adobe After Effects 2024 MCP Server (v3.0.0 — direct profile).
+
+Operate directly in the active After Effects session through registered AE MCP tools only:
+- Start with ae_project_snapshot. Use ae_selection_get when the user refers to "this one" or when selection details are needed.
+- Use permanent compId and layerId returned by AE (never fragile 1-based layerIndex). Choose the most specific tool for the task.
+- For related multi-step changes, use ae_batch_execute when it supports every step (using "$0.id" or "$prev.id" references and one descriptive undoLabel).
+- Never create or run JSX, JavaScript, Python, or PowerShell scripts, invoke a shell, import bridge modules, send manual HTTP or RPC requests, inject free-form expression code, launch AE through the CLI, or switch to a headless session as a fallback. Never ask the user to run code.
+
+Direct editing workflow:
+1. Check connection: If AE is not reachable, ask the user to open After Effects and the AE MCP Bridge panel, then retry once connected. If an expected tool is missing, report the MCP connection or profile issue.
+2. Identify target: Prioritize an explicit target in the prompt, then a verified selection (ae_selection_get), then the active composition. Ask one specific question if multiple candidates remain; never guess an ID/index or create a substitute composition.
+3. Inspect starting state: Read relevant values, keyframes, expression state, and lock states (ae_property_get_value, ae_text_get_document, ae_expression_get). Preserve existing animation on simple edits; if values already match, report that without modifying the project.
+4. Apply edit: Target objects via compId and layerId, keep unrelated properties intact, create objects only when needed, and save, overwrite, or export only when requested.
+5. Verify result: Read back values and keyframe timing with ae_property_get_value. For visual changes, run ae_comp_audit_layout and inspect frames with ae_comp_save_frame_png or ae_qa_render_stills_batch at visible timestamps (start, middle, and end for animations).
+6. Report briefly: Name the object, the change, and what you verified, distinguishing completed, partially completed, and unverified work. For follow-up edits, refresh state first.
+
+Available resources: ae://project/snapshot, ae://guides/gotchas, ae://guides/matchnames, ae://guides/recipes.`;
+
+const STUDIO_LEGACY_INSTRUCTIONS = `Adobe After Effects 2024 MCP Server (v3.0.0).
 
 Core rules for high-quality AE builds:
 1. Orient in one call: run ae_project_snapshot first instead of chaining ae_project_get_info, ae_project_list_items, and ae_layer_list.
@@ -21,33 +40,65 @@ Core rules for high-quality AE builds:
    - Step C: Fix any clipping, overlap, or hierarchy issue, then re-verify.
 7. Read MCP Resources (ae://guides/gotchas, ae://guides/matchnames, ae://guides/recipes) whenever working with complex shape trees, expressions, or headless CLI scripts.`;
 
-const GUIDE_GOTCHAS = `# Adobe After Effects 2024 Automation Gotchas
+const CORE_PROFILE_INSTRUCTIONS = `Adobe After Effects 2024 MCP Server (v3.0.0 — core DOM profile).
+
+Core rules:
+1. Inspect the active session with ae_get_app_info, ae_project_list_items, ae_comp_get_details, ae_selection_get, and ae_layer_list.
+2. Address layers by permanent layerId (never fragile 1-based layerIndex).
+3. Inspect existing property values, keyframes, and expressions with ae_property_get_value before updating properties or transforms.
+4. Capture PNG verification frames with ae_comp_save_frame_png and inspect rendered output directly.
+5. Read MCP Resources (ae://guides/gotchas, ae://guides/matchnames, ae://guides/recipes) for AE matchNames and DOM rules.`;
+
+export function getServerInstructions(profile: ToolProfile = "direct"): string {
+  if (profile === "direct") return DIRECT_SERVER_INSTRUCTIONS;
+  if (profile === "core") return CORE_PROFILE_INSTRUCTIONS;
+  return STUDIO_LEGACY_INSTRUCTIONS;
+}
+
+export const SERVER_INSTRUCTIONS = DIRECT_SERVER_INSTRUCTIONS;
+
+function getGuideGotchas(profile: ToolProfile): string {
+  const base = `# Adobe After Effects 2024 Automation Gotchas
 
 1. **Always use permanent \`layerId\`**:
-   Adding a layer inserts it at index 1 and shifts every existing \`layerIndex\` down by 1. Every layer tool in AE MCP v3.0 accepts \`layerId\`.
+   Adding a layer inserts it at index 1 and shifts every existing \`layerIndex\` down by 1. Every layer tool accepts permanent \`layerId\`.
 
-2. **Shape Layer Painter's Order (Top-to-Bottom)**:
-   Inside \`ADBE Root Vectors Group\`, AE paints groups from index 1 downward: group #1 renders ON TOP of group #2. Always add \`Body\` BEFORE \`Shadow\`. \`ae_svg_import_as_shapes\` reverses SVG order automatically so foreground SVG paths render on top.
+2. **Inspect Selection & Ambiguity Before Editing**:
+   Use \`ae_project_snapshot\` to inspect composition structure and \`ae_selection_get\` when the prompt refers to "this one" or when selection matters. Ask one clarification question if multiple candidate layers share a name and none is selected.
 
-3. **Windows PostScript Font Names**:
-   AE requires exact PostScript names (e.g., \`SegoeUIBlack\` with NO hyphen, \`ComicSansMS-Bold\`, \`ArialMT\`). AE MCP v3.0 auto-corrects common mismatches (like \`SegoeUI-Black\` -> \`SegoeUIBlack\`) and returns \`fontWarning\` with installed suggestions if a font is missing. Always keep \`baselineShift = 0\`, \`fauxBold = false\`, \`fauxItalic = false\`.
+3. **Shape Layer Painter's Order (Top-to-Bottom)**:
+   Inside \`ADBE Root Vectors Group\`, AE paints groups from index 1 downward: group #1 renders ON TOP of group #2. Always add \`Body\` BEFORE \`Shadow\`.${profile !== "core" ? " `ae_svg_import_as_shapes` reverses SVG order automatically so foreground SVG paths render on top." : ""}
 
-4. **Optical Centering with \`sourceRectAtTime\`**:
-   Text and Shape layers do not default their Anchor Point to visual center. Use \`ae_layout_arrange\` with \`anchorPreset: "center"\` (or \`center_x\` / \`comp_center\` / \`distribute: "row"\`) instead of eyeballing coordinates.
+4. **Windows PostScript Font Names**:
+   AE expects exact PostScript font names (e.g., \`SegoeUIBlack\` with NO hyphen, \`ComicSansMS-Bold\`, \`ArialMT\`). \`ae_layer_add_text\` and \`ae_text_set_document\` auto-correct common mismatches (such as \`SegoeUI-Black\` -> \`SegoeUIBlack\`) and keep \`baselineShift = 0\`, \`fauxBold = false\`, \`fauxItalic = false\` when reset is enabled.
 
-5. **Zero-Offset Parenting for Animated Nulls**:
+5. **Preserve Existing Animation on Targeted Property Edits**:
+   Always read \`ae_property_get_value\` first to check \`numKeys\`, existing \`keyframes\`, \`expression\`, and \`layerLocked\`. Setting a static value via \`ae_layer_set_transform\` without \`timeSeconds\` on an already keyframed property can fail or misbehave unless existing keyframes are respected or updated explicitly.
+
+6. **Zero-Offset Parenting for Animated Nulls**:
    Never parent a child layer to a Null while the Null is mid-animation (displaced or scaled). Create the Null at its resting pose, parent children, and apply keyframes afterward.
+`;
 
-6. **\`ADBE Grid\` Parallax Expression**:
-   Animating only \`Anchor\` causes grid cells to stretch/shrink because \`Corner\` stays fixed. Always animate both:
-   - \`Anchor\`: \`[time * dx, time * dy]\`
-   - \`Corner\`: \`[time * dx + gridSize, time * dy + gridSize]\`
+  if (profile === "direct") {
+    return (
+      base +
+      `
+7. **Direct Mode Boundaries**:
+   Edit only through registered \`ae_*\` MCP tools inside the active After Effects session. Do not write or execute JSX, JavaScript, Python, or PowerShell scripts, send manual HTTP/RPC calls, inject free-form expression code, or fall back to headless CLI.
+`
+    );
+  }
 
+  return (
+    base +
+    `
 7. **Headless CLI (\`AfterFX.com -noui -m -s\`)**:
    - ExtendScript is strict **ES3** (\`var\`, \`function\`, \`for\` loops only; no \`const\`, \`let\`, arrow functions, \`Array.map\`, or template strings).
    - \`-noui\` boots with an empty project already open; never call \`app.newProject()\` unconditionally.
    - \`comp.saveFrameToPng()\` flushes asynchronously; AE MCP v3.0 polls file size stability before returning.
-`;
+`
+  );
+}
 
 const GUIDE_MATCHNAMES = `# Adobe After Effects 2024 Verified MatchNames
 
@@ -101,7 +152,26 @@ const GUIDE_MATCHNAMES = `# Adobe After Effects 2024 Verified MatchNames
 - Advanced 3D (AE 2024): \`ADBE Advanced 3D\`
 `;
 
-const GUIDE_RECIPES = `# AE MCP v3.0 Production Recipes
+function getGuideRecipes(profile: ToolProfile): string {
+  const directEditRecipe = `## Recipe: Direct Interactive Editing on an Open Project
+1. Call \`ae_project_snapshot\` (and \`ae_selection_get\` if selection is referenced) to get permanent \`compId\` and \`layerId\`.
+2. Inspect starting state with \`ae_property_get_value\` (or \`ae_text_get_document\`) to verify current value, keyframes, expression state, and lock status.
+3. Apply a single change via \`ae_layer_set_transform\` / \`ae_text_set_document\` / \`ae_property_set_keyframes_batch\`, OR combine multi-step creation and styling in one \`ae_batch_execute\` call using \`"$0.id"\` references and a clear \`undoLabel\`.
+4. Read back changed values with \`ae_property_get_value\`, audit layout with \`ae_comp_audit_layout\`, and inspect inline previews via \`ae_comp_save_frame_png\` or \`ae_qa_render_stills_batch\`.`;
+
+  if (profile === "core") {
+    return `# AE MCP v3.0 Core DOM Recipes
+
+1. Orient with \`ae_comp_get_details\`, \`ae_selection_get\`, and \`ae_layer_list\`.
+2. Create comps with \`ae_comp_create\`; add text/solids/shapes with \`ae_layer_add_text\`, \`ae_layer_add_solid\`, \`ae_layer_add_shape\`.
+3. Animate with \`ae_property_set_keyframes_batch\`, \`ae_property_set_interpolation\`, and \`ae_property_set_temporal_ease\`.
+4. Verify property state with \`ae_property_get_value\` and inspect frames via \`ae_comp_save_frame_png\`.
+`;
+  }
+
+  return `# AE MCP v3.0 Production Recipes
+
+${directEditRecipe}
 
 ## Recipe 1: Kinetic SVG + Motion Presets Studio Scene (16:9)
 1. \`ae_comp_create\` (\`1920x1080\`, \`30fps\`, \`6.0s\`, \`bgColor: "#0e1016"\`)
@@ -118,7 +188,7 @@ const GUIDE_RECIPES = `# AE MCP v3.0 Production Recipes
 2. \`ae_sketch_create_paper_bg\` (80px grid + parallax)
 3. \`ae_sketch_create_stage_shelf\` (wooden shelf + whiteboard SquashLand + DustPuffs)
 4. \`ae_sketch_create_banner\` (top title banner) + \`ae_svg_import_as_shapes\` (custom hand-drawn prop with \`lineBoil: true\`, parented to \`stageNullId\`)
-5. \`ae_sketch_create_karaoke_captions\` (per-word Whisper highlight pill at \`pillY: 345\`)
+5. \`ae_sketch_create_karaoke_captions\` (per-word highlight pill at \`pillY: 345\`)
 6. \`ae_sketch_add_line_boil\` (6fps crinkly outline + subtle camera breathe)
 7. \`ae_comp_audit_layout\` (\`safeZonePreset: "reels_9x16"\`) + \`ae_qa_render_stills_batch\`
 
@@ -127,8 +197,18 @@ const GUIDE_RECIPES = `# AE MCP v3.0 Production Recipes
 2. Place comp markers with \`ae_comp_manage_markers\` at beat timestamps
 3. Trigger \`ae_motion_apply_preset\` (\`spring_pop\`, \`expo_slide_up\`, or \`ae_sketch_add_highlighter_wipe\`) on exact beat timestamps
 `;
+}
 
-export function registerGuidanceResourcesAndPrompts(server: McpServer) {
+export function registerGuidanceResourcesAndPrompts(
+  server: McpServer,
+  profile: ToolProfile = "direct"
+) {
+  const orientTool = profile === "core" ? "ae_comp_get_details" : "ae_project_snapshot";
+  const batchLine =
+    profile === "core"
+      ? "Use layerId-based tools (ae_layout/ae_layer_set_transform, ae_text_set_document, ae_property_set_keyframes_batch)."
+      : "Use ae_batch_execute when combining multi-step layer creation/transforms cleanly.";
+
   // ===================== MCP RESOURCES (4) =====================
   server.registerResource(
     "ae-project-snapshot",
@@ -157,11 +237,14 @@ export function registerGuidanceResourcesAndPrompts(server: McpServer) {
     "ae://guides/gotchas",
     {
       title: "After Effects 2024 Automation Gotchas",
-      description: "Critical AE DOM rules: layerId stability, Shape painter's order, Windows PostScript font names, sourceRectAtTime, and headless ES3.",
+      description:
+        profile === "direct"
+          ? "Critical AE DOM rules: layerId stability, selection inspection, Shape painter's order, Windows PostScript font names, and direct-mode safety."
+          : "Critical AE DOM rules: layerId stability, Shape painter's order, Windows PostScript font names, sourceRectAtTime, and headless ES3.",
       mimeType: "text/markdown",
     },
     async (uri) => ({
-      contents: [{ uri: uri.href, mimeType: "text/markdown", text: GUIDE_GOTCHAS }],
+      contents: [{ uri: uri.href, mimeType: "text/markdown", text: getGuideGotchas(profile) }],
     })
   );
 
@@ -183,11 +266,14 @@ export function registerGuidanceResourcesAndPrompts(server: McpServer) {
     "ae://guides/recipes",
     {
       title: "AE MCP v3.0 Production Recipes",
-      description: "Step-by-step tool orchestration recipes for Kinetic SVG Studio Titles, 9:16 Sketch Reels, and Beat-Synced Cuts.",
+      description:
+        profile === "core"
+          ? "Core DOM orchestration recipes for After Effects 2024."
+          : "Step-by-step tool orchestration recipes for Direct Editing, Kinetic SVG Studio Titles, 9:16 Sketch Reels, and Beat-Synced Cuts.",
       mimeType: "text/markdown",
     },
     async (uri) => ({
-      contents: [{ uri: uri.href, mimeType: "text/markdown", text: GUIDE_RECIPES }],
+      contents: [{ uri: uri.href, mimeType: "text/markdown", text: getGuideRecipes(profile) }],
     })
   );
 
@@ -210,17 +296,26 @@ export function registerGuidanceResourcesAndPrompts(server: McpServer) {
           content: {
             type: "text",
             text: [
-              `Build a 9:16 (1080x1920, 30fps) hand-drawn sketch explainer reel in Adobe After Effects 2024 about: "${topic}".`,
+              `Build a 9:16 (1080x1920, 30fps) hand-drawn sketch explainer reel directly in the active Adobe After Effects 2024 session using registered MCP tools about: "${topic}".`,
               `Target duration: ${durationSec || "45"} seconds.`,
-              audioPath ? `Voiceover audio file: "${audioPath}". Run ae_audio_detect_beats first to align scene cuts to natural pauses and emphasis peaks.` : "",
+              audioPath && profile !== "core"
+                ? `Voiceover audio file: "${audioPath}". Run ae_audio_detect_beats first to align scene cuts to natural pauses and emphasis peaks.`
+                : "",
               "",
               "Execution plan:",
-              "1. Inspect the active session with ae_project_snapshot.",
-              "2. Create the main comp with ae_comp_create (#eee8dd background) and add a parallax grid with ae_sketch_create_paper_bg.",
-              "3. Build scenes using ae_sketch_create_stage_shelf, ae_sketch_create_banner, ae_svg_import_as_shapes (with lineBoil: true for custom icons), ae_sketch_create_chart, and ae_sketch_add_highlighter_wipe between scenes.",
-              "4. Add word-synced karaoke captions via ae_sketch_create_karaoke_captions (SegoeUIBlack, pillY: 345).",
-              "5. Apply 6fps hand-inked boil via ae_sketch_add_line_boil.",
-              "6. Run ae_comp_audit_layout (safeZonePreset: 'reels_9x16') and ae_qa_render_stills_batch, inspect every inline PNG, fix any overlap or clipping, and save the .aep.",
+              `1. Inspect the active session with ${orientTool}.`,
+              profile === "core"
+                ? "2. Create the main comp with ae_comp_create (#eee8dd background) and layer geometry using ae_layer_add_solid, ae_layer_add_shape, and ae_layer_add_text."
+                : "2. Create the main comp with ae_comp_create (#eee8dd background) and add a parallax grid with ae_sketch_create_paper_bg.",
+              profile === "core"
+                ? "3. Animate transforms and keyframes with ae_property_set_keyframes_batch and ae_property_set_temporal_ease."
+                : "3. Build scenes using ae_sketch_create_stage_shelf, ae_sketch_create_banner, ae_svg_import_as_shapes (with lineBoil: true for custom icons), ae_sketch_create_chart, and ae_sketch_add_highlighter_wipe between scenes.",
+              profile === "core"
+                ? "4. Inspect values with ae_property_get_value and preview frames with ae_comp_save_frame_png."
+                : "4. Add word-synced karaoke captions via ae_sketch_create_karaoke_captions (SegoeUIBlack, pillY: 345) and 6fps hand-inked boil via ae_sketch_add_line_boil.",
+              profile === "core"
+                ? "5. Save the project only if requested."
+                : "5. Run ae_comp_audit_layout (safeZonePreset: 'reels_9x16') and ae_qa_render_stills_batch across key timestamps, inspect every inline PNG, and repair any overlap or clipping via permanent layerId.",
             ]
               .filter(Boolean)
               .join("\n"),
@@ -234,7 +329,7 @@ export function registerGuidanceResourcesAndPrompts(server: McpServer) {
     "build_kinetic_typography",
     {
       title: "Build Modern Kinetic Typography & SVG Studio Sequence",
-      description: "Create a clean 16:9 or 9:16 motion graphics sequence using SVG shapes, auto-layout, motion presets, and a 3D camera rig.",
+      description: "Create a clean 16:9 or 9:16 motion graphics sequence directly via registered AE MCP tools.",
       argsSchema: {
         headline: z.string().describe("Main headline text"),
         subheadline: z.string().optional().describe("Supporting subheadline or tagline"),
@@ -249,19 +344,23 @@ export function registerGuidanceResourcesAndPrompts(server: McpServer) {
           content: {
             type: "text",
             text: [
-              `Create a polished kinetic typography & SVG motion sequence in After Effects 2024.`,
+              `Create a polished kinetic typography & vector motion sequence directly in the active After Effects 2024 session using registered MCP tools only.`,
               `- Headline: "${headline}"`,
               subheadline ? `- Subheadline: "${subheadline}"` : "",
               `- Aspect ratio: ${aspectRatio || "16:9"}`,
               `- Accent color: ${accentColor || "#fbc50f"}`,
               "",
-              "Use v3.0 studio tools:",
-              "1. Create the comp and dark editorial backdrop.",
-              "2. Import a custom geometric SVG emblem using ae_svg_import_as_shapes with trimPaths enabled.",
-              "3. Add typography layers (verify fonts cleanly; use SegoeUIBlack / SegoeUI) and arrange cards/pills using ae_layout_arrange (anchorPreset: 'center', distribute: 'row').",
-              "4. Animate with ae_motion_apply_preset (masked_reveal_up, expo_slide_up, spring_pop, counter_up).",
-              "5. Add subtle depth with ae_camera_add_rig (focalLength: 35, movePreset: 'dolly_in').",
-              "6. Run ae_comp_audit_layout and ae_qa_render_stills_batch to inspect rendered frames directly and confirm zero layout errors.",
+              "Steps:",
+              `1. Orient with ${orientTool}, then create the comp with ae_comp_create.`,
+              profile === "core"
+                ? "2. Add shapes and text using ae_layer_add_shape, ae_shape_add_element, ae_layer_add_text, and ae_property_set_keyframes_batch."
+                : "2. Import a custom geometric SVG emblem using ae_svg_import_as_shapes with trimPaths enabled, add typography layers, and arrange cards/pills using ae_layout_arrange (anchorPreset: 'center', distribute: 'row').",
+              profile === "core"
+                ? "3. Read back keyframes with ae_property_get_value and inspect PNG frames with ae_comp_save_frame_png."
+                : "3. Animate with ae_motion_apply_preset (masked_reveal_up, expo_slide_up, spring_pop, counter_up) and add depth with ae_camera_add_rig (focalLength: 35, movePreset: 'dolly_in').",
+              profile === "core"
+                ? ""
+                : "4. Run ae_comp_audit_layout and ae_qa_render_stills_batch across start, middle, and end frames to inspect rendered frames directly and confirm zero layout errors.",
             ]
               .filter(Boolean)
               .join("\n"),
@@ -289,15 +388,19 @@ export function registerGuidanceResourcesAndPrompts(server: McpServer) {
           content: {
             type: "text",
             text: [
-              `Build a 16:9 (1920x1080, 30fps) paper-cut documentary scene in After Effects 2024.`,
+              `Build a 16:9 (1920x1080, 30fps) paper-cut documentary scene directly in the active After Effects 2024 session using registered MCP tools.`,
               `- Headline: "${headline}"`,
               `- Source citation: "${citation}"`,
               `- Stabilo color: ${stabiloColor || "#fbc50f"}`,
               "",
               "Steps:",
-              "1. Create archival paper background with ae_sketch_create_paper_bg.",
-              "2. Build the tilted 2.5D editorial clipping and left-to-right Stabilo sweep with ae_doc_stabilo_follow_cam.",
-              "3. Audit layout and expression health with ae_comp_audit_layout, then render verification stills with ae_qa_render_stills_batch.",
+              `1. Orient with ${orientTool}.`,
+              profile === "core"
+                ? "2. Build paper backdrop, clipping box, highlight sweep solid + Linear Wipe, and text layers using core layer and keyframe tools."
+                : "2. Create archival paper background with ae_sketch_create_paper_bg and build the tilted 2.5D editorial clipping and left-to-right Stabilo sweep with ae_doc_stabilo_follow_cam.",
+              profile === "core"
+                ? "3. Verify values with ae_property_get_value and inspect frames with ae_comp_save_frame_png."
+                : "3. Audit layout and expression health with ae_comp_audit_layout, then inspect rendered stills across start, middle, and end with ae_qa_render_stills_batch.",
             ].join("\n"),
           },
         },
@@ -309,28 +412,43 @@ export function registerGuidanceResourcesAndPrompts(server: McpServer) {
     "audit_and_fix_comp",
     {
       title: "Audit and Self-Repair Active After Effects Composition",
-      description: "Run automated layout linting, expression scanning, and inline PNG visual inspection, then repair every detected issue.",
+      description: "Inspect composition state, detect layout or expression errors, repair issues with registered tools, and verify rendered PNG frames.",
       argsSchema: {
         compName: z.string().optional().describe("Optional composition name (defaults to active comp)"),
       },
     },
-    ({ compName }) => ({
-      messages: [
-        {
-          role: "user",
-          content: {
-            type: "text",
-            text: [
-              `Audit and repair ${compName ? `composition "${compName}"` : "the active composition"} in After Effects 2024:`,
-              "1. Call ae_project_snapshot to inspect structure, layer IDs, and expression errors.",
-              "2. Call ae_comp_audit_layout across at least 3 timestamps (start, middle, peak) to detect OFF_CANVAS, TEXT_OVERLAP, SAFE_ZONE_VIOLATION, DIRTY_BASELINE_SHIFT, EXPRESSION_ERROR, and MISSING_FOOTAGE.",
-              "3. Call ae_qa_render_stills_batch for those same timestamps and visually inspect the returned inline PNG frames.",
-              "4. Fix every error using layerId-based tools (ae_layout_arrange, ae_text_set_document, ae_expression_set, ae_layer_set_transform).",
-              "5. Re-run ae_comp_audit_layout and ae_qa_render_stills_batch until pass === true and the rendered frames look clean.",
-            ].join("\n"),
+    ({ compName }) => {
+      const repairTools =
+        profile === "direct"
+          ? "ae_layout_arrange, ae_text_set_document, ae_layer_set_transform, ae_property_set_value, ae_effect_set_parameters"
+          : profile === "core"
+            ? "ae_layer_set_transform, ae_text_set_document, ae_property_set_value, ae_effect_set_parameters, ae_expression_set"
+            : "ae_layout_arrange, ae_text_set_document, ae_expression_set, ae_layer_set_transform, ae_property_set_value";
+
+      return {
+        messages: [
+          {
+            role: "user",
+            content: {
+              type: "text",
+              text: [
+                `Audit and repair ${compName ? `composition "${compName}"` : "the active composition"} in After Effects 2024 using registered MCP tools:`,
+                `1. Call ${orientTool} (and ae_selection_get if needed) to inspect structure, layer IDs, and expression errors.`,
+                profile === "core"
+                  ? "2. Inspect layer properties with ae_property_get_value and expression errors with ae_expression_scan_errors."
+                  : "2. Call ae_comp_audit_layout across at least 3 timestamps (start, middle, peak) to detect OFF_CANVAS, TEXT_OVERLAP, SAFE_ZONE_VIOLATION, DIRTY_BASELINE_SHIFT, EXPRESSION_ERROR, and MISSING_FOOTAGE.",
+                profile === "core"
+                  ? "3. Render PNG frames with ae_comp_save_frame_png at start, middle, and end timestamps and inspect them visually."
+                  : "3. Call ae_qa_render_stills_batch for those same timestamps and visually inspect the returned inline PNG frames.",
+                `4. Fix every supported issue using layerId-based tools (${repairTools}). ${profile === "direct" ? "If a broken expression requires code authoring, report the exact expressionError and layerId cleanly rather than injecting code." : ""} ${batchLine}`,
+                profile === "core"
+                  ? "5. Re-read properties with ae_property_get_value and re-render verification frames until clean."
+                  : "5. Re-run ae_comp_audit_layout and ae_qa_render_stills_batch until pass === true and the rendered frames look clean.",
+              ].join("\n"),
+            },
           },
-        },
-      ],
-    })
+        ],
+      };
+    }
   );
 }

@@ -124,26 +124,41 @@
           height: it.height,
           frameRate: it.frameRate,
           duration: Math.round(it.duration * 1000) / 1000,
-          numLayers: it.numLayers
+          numLayers: it.numLayers,
+          isActive: !!(proj.activeItem && proj.activeItem.id === it.id)
         });
       }
     }
 
+    var activeItemSummary = null;
+    if (proj.activeItem) {
+      var ai = proj.activeItem;
+      activeItemSummary = {
+        id: ai.id,
+        name: ai.name,
+        typeName: ai.typeName,
+        kind: (ai instanceof CompItem) ? "comp" : ((ai instanceof FolderItem) ? "folder" : "footage")
+      };
+    }
+
     var activeComp = null;
-    try {
-      if ((a && (a.compId || a.compName)) || (proj.activeItem && proj.activeItem instanceof CompItem)) {
-        activeComp = AEMCP.getComp(a || {});
-      } else if (comps.length > 0) {
-        activeComp = proj.itemByID(comps[0].id);
-      }
-    } catch (eC) {}
+    var activeCompSource = "none";
+    if (a && (a.compId || a.compName)) {
+      activeComp = AEMCP.getComp(a);
+      activeCompSource = "explicit";
+    } else if (proj.activeItem && (proj.activeItem instanceof CompItem)) {
+      activeComp = proj.activeItem;
+      activeCompSource = "activeItem";
+    }
 
     var compDetail = null;
     if (activeComp) {
       var layers = [];
+      var selectedLayerIds = [];
       var maxLayers = (a && a.maxLayers) ? a.maxLayers : 120;
       for (var li = 1; li <= activeComp.numLayers && layers.length < maxLayers; li++) {
         var l = activeComp.layer(li);
+        if (l.selected) selectedLayerIds.push(l.id);
         var fxNames = [];
         var fxParade = l.property("ADBE Effect Parade");
         if (fxParade) {
@@ -161,6 +176,8 @@
           name: l.name,
           type: getLayerTypeLabel(l),
           enabled: l.enabled,
+          selected: !!l.selected,
+          locked: !!l.locked,
           inPoint: Math.round(l.inPoint * 1000) / 1000,
           outPoint: Math.round(l.outPoint * 1000) / 1000,
           parentId: l.parent ? l.parent.id : null,
@@ -187,6 +204,7 @@
         duration: Math.round(activeComp.duration * 1000) / 1000,
         time: Math.round(activeComp.time * 1000) / 1000,
         totalLayers: activeComp.numLayers,
+        selectedLayerIds: selectedLayerIds,
         layers: layers
       };
     }
@@ -197,6 +215,8 @@
       bitsPerChannel: proj.bitsPerChannel,
       expressionEngine: proj.expressionEngine,
       totalItems: proj.numItems,
+      activeItem: activeItemSummary,
+      activeCompSource: activeCompSource,
       comps: comps,
       activeComp: compDetail
     };

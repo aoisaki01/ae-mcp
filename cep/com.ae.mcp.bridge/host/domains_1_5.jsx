@@ -615,7 +615,183 @@
     });
   };
 
-  // ===================== DOMAIN 4: LAYERS =====================
+  // ===================== DOMAIN 4: LAYERS & SELECTION =====================
+
+  function layerTypeName(l) {
+    if (l instanceof TextLayer) return "TextLayer";
+    if (l instanceof ShapeLayer) return "ShapeLayer";
+    if (l instanceof CameraLayer) return "CameraLayer";
+    if (l instanceof LightLayer) return "LightLayer";
+    if (l instanceof AVLayer) return l.nullLayer ? "NullLayer" : (l.adjustmentLayer ? "AdjustmentLayer" : "AVLayer");
+    return "Layer";
+  }
+
+  function buildPropertyPathAndLayer(prop) {
+    var path = [];
+    var depth = 0;
+    var ownerLayer = null;
+    try {
+      depth = prop.propertyDepth || 0;
+      if (depth >= 1) {
+        ownerLayer = prop.propertyGroup(depth);
+        for (var d = depth - 1; d >= 1; d--) {
+          var grp = prop.propertyGroup(d);
+          if (grp) path.push(grp.matchName || grp.name);
+        }
+      }
+      path.push(prop.matchName || prop.name);
+    } catch (ePath) {}
+    return { layer: ownerLayer, propertyPath: path };
+  }
+
+  H.ae_selection_get = function (a) {
+    var proj = app.project;
+    if (!proj) throw new Error("No active After Effects project.");
+
+    var activeItemSummary = null;
+    if (proj.activeItem) {
+      var ai = proj.activeItem;
+      activeItemSummary = {
+        id: ai.id,
+        name: ai.name,
+        typeName: ai.typeName,
+        kind: (ai instanceof CompItem) ? "comp" : ((ai instanceof FolderItem) ? "folder" : "footage")
+      };
+    }
+
+    var selectedProj = [];
+    try {
+      var pSel = proj.selection || [];
+      for (var pi = 0; pi < pSel.length; pi++) {
+        var pit = pSel[pi];
+        if (!pit) continue;
+        selectedProj.push({
+          id: pit.id,
+          name: pit.name,
+          typeName: pit.typeName,
+          kind: (pit instanceof CompItem) ? "comp" : ((pit instanceof FolderItem) ? "folder" : "footage")
+        });
+      }
+    } catch (ePs) {}
+
+    var c = null;
+    if (a && (a.compId !== undefined || a.compName)) {
+      c = AEMCP.getComp(a);
+    } else if (proj.activeItem && (proj.activeItem instanceof CompItem)) {
+      c = proj.activeItem;
+    }
+
+    if (!c) {
+      return {
+        activeItem: activeItemSummary,
+        selectedProjectItems: selectedProj,
+        activeComp: null,
+        selectedLayerCount: 0,
+        selectedLayers: [],
+        selectedProperties: []
+      };
+    }
+
+    var selPropsRaw = [];
+    try { selPropsRaw = c.selectedProperties || []; } catch (eSp) { selPropsRaw = []; }
+    var propsByLayerId = {};
+    var selectedPropsOut = [];
+    for (var spIdx = 0; spIdx < selPropsRaw.length; spIdx++) {
+      var sp = selPropsRaw[spIdx];
+      if (!sp) continue;
+      var info = buildPropertyPathAndLayer(sp);
+      var own = info.layer;
+      var propEntry = {
+        layerId: own ? own.id : null,
+        layerName: own ? own.name : null,
+        layerIndex: own ? own.index : null,
+        name: sp.name,
+        matchName: sp.matchName,
+        propertyPath: info.propertyPath,
+        propertyType: AEMCP.enumName(PropertyType, sp.propertyType)
+      };
+      if (sp.propertyType === PropertyType.PROPERTY) {
+        propEntry.propertyValueType = AEMCP.enumName(PropertyValueType, sp.propertyValueType);
+        propEntry.numKeys = sp.numKeys;
+        propEntry.canSetExpression = !!sp.canSetExpression;
+        if (sp.canSetExpression) {
+          propEntry.expressionEnabled = !!sp.expressionEnabled;
+          if (sp.expression) propEntry.expression = sp.expression;
+          if (sp.expressionError) propEntry.expressionError = sp.expressionError;
+        }
+        if (sp.propertyValueType !== PropertyValueType.NO_VALUE && sp.propertyValueType !== PropertyValueType.CUSTOM_VALUE) {
+          try { propEntry.value = AEMCP.serializePropValue(sp.value); } catch (eV) {}
+        }
+      }
+      selectedPropsOut.push(propEntry);
+      if (own) {
+        var lidKey = String(own.id);
+        if (!propsByLayerId[lidKey]) propsByLayerId[lidKey] = [];
+        propsByLayerId[lidKey].push(propEntry);
+      }
+    }
+
+    var selectedLayersOut = [];
+    for (var li = 1; li <= c.numLayers; li++) {
+      var l = c.layer(li);
+      if (!l.selected) continue;
+      var rec = {
+        id: l.id,
+        index: l.index,
+        name: l.name,
+        type: layerTypeName(l),
+        enabled: l.enabled,
+        locked: !!l.locked,
+        solo: l.solo,
+        shy: l.shy,
+        inPoint: l.inPoint,
+        outPoint: l.outPoint,
+        parentId: l.parent ? l.parent.id : null,
+        threeDLayer: l.threeDLayer || false,
+        selectedProperties: propsByLayerId[String(l.id)] || []
+      };
+      try {
+        var tr = l.property("ADBE Transform Group");
+        if (tr) {
+          var pPr = tr.property("ADBE Position");
+          var sPr = tr.property("ADBE Scale");
+          var oPr = tr.property("ADBE Opacity");
+          rec.transform = {
+            position: pPr ? pPr.value : null,
+            scale: sPr ? sPr.value : null,
+            opacity: oPr ? oPr.value : null
+          };
+        }
+      } catch (eTr) {}
+      if (l instanceof TextLayer) {
+        try {
+          var td = l.property("ADBE Text Properties").property("ADBE Text Document").value;
+          rec.textPreview = String(td.text || "").substring(0, 80);
+          rec.font = td.font;
+          rec.fontSize = td.fontSize;
+        } catch (eTxt) {}
+      }
+      selectedLayersOut.push(rec);
+    }
+
+    return {
+      activeItem: activeItemSummary,
+      selectedProjectItems: selectedProj,
+      activeComp: {
+        id: c.id,
+        name: c.name,
+        width: c.width,
+        height: c.height,
+        frameRate: c.frameRate,
+        duration: Math.round(c.duration * 1000) / 1000,
+        time: Math.round(c.time * 1000) / 1000,
+        numLayers: c.numLayers
+      },
+      selectedLayerCount: selectedLayersOut.length,
+      selectedLayers: selectedLayersOut,
+      selectedProperties: selectedPropsOut
+    };
+  };
 
   H.ae_layer_list = function (a) {
     var c = AEMCP.getComp(a);
@@ -624,24 +800,21 @@
       var l = c.layer(i);
       if (a.selectedOnly && !l.selected) continue;
       var efGrp = l.property("ADBE Effect Parade");
-      var type = "Layer";
-      if (l instanceof TextLayer) type = "TextLayer";
-      else if (l instanceof ShapeLayer) type = "ShapeLayer";
-      else if (l instanceof CameraLayer) type = "CameraLayer";
-      else if (l instanceof LightLayer) type = "LightLayer";
-      else if (l instanceof AVLayer) type = l.nullLayer ? "NullLayer" : (l.adjustmentLayer ? "AdjustmentLayer" : "AVLayer");
+      var type = layerTypeName(l);
       list.push({
         index: l.index,
         id: l.id,
         name: l.name,
         type: type,
         enabled: l.enabled,
+        selected: !!l.selected,
         solo: l.solo,
         shy: l.shy,
         locked: l.locked,
         inPoint: l.inPoint,
         outPoint: l.outPoint,
         startTime: l.startTime,
+        parentId: l.parent ? l.parent.id : null,
         parentIndex: l.parent ? l.parent.index : null,
         threeDLayer: l.threeDLayer || false,
         blendingMode: l.blendingMode ? AEMCP.enumName(BlendingMode, l.blendingMode) : null,
@@ -807,7 +980,7 @@
           }
         }
       }
-      return { index: l.index, updated: true };
+      return { id: l.id, index: l.index, name: l.name, updated: true };
     });
   };
 
@@ -935,11 +1108,19 @@
     var pr = AEMCP.resolveProperty(l, a.propertyPath);
     var val = (a.timeSeconds !== undefined) ? pr.valueAtTime(a.timeSeconds, !!a.preExpression) : pr.value;
     var res = {
+      compId: c.id,
+      layerId: l.id,
+      layerName: l.name,
+      layerLocked: !!l.locked,
       value: AEMCP.serializePropValue(val),
       propertyValueType: AEMCP.enumName(PropertyValueType, pr.propertyValueType),
-      numKeys: pr.numKeys
+      numKeys: pr.numKeys,
+      canSetExpression: !!pr.canSetExpression,
+      expressionEnabled: pr.canSetExpression ? !!pr.expressionEnabled : false,
+      expression: (pr.canSetExpression && pr.expression) ? pr.expression : "",
+      expressionError: (pr.canSetExpression && pr.expressionError) ? pr.expressionError : ""
     };
-    if (a.includeKeyframes && pr.numKeys > 0) {
+    if (a.includeKeyframes !== false && pr.numKeys > 0) {
       res.keyframes = [];
       for (var k = 1; k <= pr.numKeys; k++) {
         res.keyframes.push({

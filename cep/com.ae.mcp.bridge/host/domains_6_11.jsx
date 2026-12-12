@@ -109,6 +109,10 @@
     var sp = l.property("ADBE Text Properties").property("ADBE Text Document");
     var td = (a.timeSeconds !== undefined) ? sp.valueAtTime(a.timeSeconds, false) : sp.value;
     return {
+      compId: c.id,
+      layerId: l.id,
+      layerName: l.name,
+      layerLocked: !!l.locked,
       text: td.text,
       font: td.font,
       fontFamily: td.fontFamily,
@@ -121,6 +125,9 @@
       strokeWidth: td.strokeWidth,
       leading: td.leading,
       tracking: td.tracking,
+      baselineShift: td.baselineShift,
+      fauxBold: !!td.fauxBold,
+      fauxItalic: !!td.fauxItalic,
       justification: AEMCP.enumName(ParagraphJustification, td.justification),
       boxText: td.boxText,
       boxTextSize: td.boxText ? td.boxTextSize : null

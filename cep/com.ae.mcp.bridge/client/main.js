@@ -8,7 +8,11 @@
   var os = require("os");
   var crypto = require("crypto");
 
-  var PORT = parseInt(process.env.AE_MCP_PORT || "49152", 10);
+  var CANDIDATE_PORTS = process.env.AE_MCP_PORT
+    ? [parseInt(process.env.AE_MCP_PORT, 10), 48152, 47152, 39152, 0]
+    : [48152, 47152, 39152, 49152, 0];
+  var portIdx = 0;
+  var PORT = CANDIDATE_PORTS[0];
   var HOST = "127.0.0.1";
   var TOKEN = process.env.AE_MCP_TOKEN || crypto.randomBytes(24).toString("hex");
 
@@ -147,11 +151,22 @@
   });
 
   server.on("error", function (err) {
+    if ((err.code === "EACCES" || err.code === "EADDRINUSE") && portIdx + 1 < CANDIDATE_PORTS.length) {
+      addLog("Port " + PORT + " unavailable (" + err.code + "), trying next port...");
+      portIdx += 1;
+      PORT = CANDIDATE_PORTS[portIdx];
+      server.listen(PORT, HOST);
+      return;
+    }
     setStatus("Error: " + err.code, true);
     addLog("Server error: " + err.message);
   });
 
   server.listen(PORT, HOST, function () {
+    var addr = server.address();
+    if (addr && typeof addr === "object" && addr.port) {
+      PORT = addr.port;
+    }
     if (endpointEl) endpointEl.textContent = "http://" + HOST + ":" + PORT;
     writeSessionFile();
     setStatus("Listening", false);

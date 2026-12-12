@@ -14,6 +14,7 @@ import { getConfig, type ToolProfile } from "../config.js";
 import { detectAudioBeats } from "../utils/audioBeats.js";
 import { loadPngAsImageContent, type McpImageBlock } from "../utils/imageContent.js";
 import { parseSvgToAePaths } from "../utils/svgParser.js";
+import { type RegisteredToolMeta, validateBatchBeforeExecution } from "./batchValidation.js";
 
 type ContentBlock = { type: "text"; text: string } | McpImageBlock;
 
@@ -24,7 +25,11 @@ function toMcpResult(payload: unknown, extraImages?: McpImageBlock[]) {
   if (extraImages && extraImages.length > 0) {
     content.push(...extraImages);
   }
-  return { content };
+  const isError =
+    payload !== null &&
+    typeof payload === "object" &&
+    (payload as { ok?: unknown }).ok === false;
+  return isError ? { content, isError: true } : { content };
 }
 
 const READ_ONLY: ToolAnnotations = {
@@ -55,7 +60,119 @@ const DESTRUCTIVE: ToolAnnotations = {
   openWorldHint: false,
 };
 
-const PRODUCTION_PROFILE_TOOLS = new Set<string>([
+export const DIRECT_PROFILE_TOOLS = new Set<string>([
+  // Domain 1: Live discovery, presets, fonts, installed effects & viewer read/options (no scripts/global prefs)
+  "ae_get_app_info",
+  "ae_list_installed_effects",
+  "ae_list_fonts",
+  "ae_list_presets",
+  "ae_list_render_templates",
+  "ae_get_profiling_data",
+  "ae_get_active_viewer",
+  "ae_set_viewer_options",
+  // Domain 2: Active project inspection, media, settings & save (no project new/close/open session replacement)
+  "ae_project_get_info",
+  "ae_project_list_items",
+  "ae_project_set_settings",
+  "ae_project_create_folder",
+  "ae_project_import_file",
+  "ae_project_import_placeholder",
+  "ae_project_replace_footage",
+  "ae_project_reload_footage",
+  "ae_project_set_footage_interpretation",
+  "ae_project_save",
+  "ae_project_delete_or_xmp",
+  // Domain 3: Composition, timeline & single-frame preview QA
+  "ae_comp_create",
+  "ae_comp_get_details",
+  "ae_comp_update_settings",
+  "ae_comp_duplicate",
+  "ae_comp_open_in_viewer",
+  "ae_comp_set_time",
+  "ae_comp_set_work_area",
+  "ae_comp_manage_guides",
+  "ae_comp_manage_markers",
+  "ae_comp_save_frame_png",
+  "ae_comp_renderer_and_mogrt",
+  // Domain 4: Selection & all structured layer operations
+  "ae_selection_get",
+  "ae_layer_list",
+  "ae_layer_add_av",
+  "ae_layer_add_solid",
+  "ae_layer_add_null",
+  "ae_layer_add_text",
+  "ae_layer_add_shape",
+  "ae_layer_add_camera",
+  "ae_layer_add_light",
+  "ae_layer_add_3d_model",
+  "ae_layer_update_switches",
+  "ae_layer_set_transform",
+  "ae_layer_set_parent_and_matte",
+  "ae_layer_reorder_duplicate_copy",
+  "ae_layer_precompose",
+  "ae_layer_geometry_and_scene",
+  // Domain 5: Properties & keyframes
+  "ae_property_inspect_tree",
+  "ae_property_get_value",
+  "ae_property_set_value",
+  "ae_property_set_keyframes_batch",
+  "ae_property_remove_keyframes",
+  "ae_property_set_interpolation",
+  "ae_property_set_temporal_ease",
+  "ae_property_set_spatial_tangents",
+  "ae_property_separate_dimensions",
+  "ae_property_add_to_essential_graphics",
+  // Domain 6: Shapes, masks & paths
+  "ae_shape_add_element",
+  "ae_shape_set_path",
+  "ae_mask_add",
+  "ae_mask_update",
+  "ae_mask_remove",
+  // Domain 7: Text & typography
+  "ae_text_get_document",
+  "ae_text_set_document",
+  "ae_text_set_range_style",
+  "ae_text_add_animator",
+  // Domain 8: Effects & .ffx presets
+  "ae_effect_add",
+  "ae_effect_list_on_layer",
+  "ae_effect_set_parameters",
+  "ae_effect_set_dropdown_items",
+  "ae_effect_manage",
+  "ae_preset_apply_or_save",
+  // Domain 9: Read-only expression inspection & error scan (excludes free-form ae_expression_set)
+  "ae_expression_get",
+  "ae_expression_scan_errors",
+  // Domain 10: Live GUI Render Queue & AME deliverables (excludes ae_cli_* headless tools)
+  "ae_rq_list_items",
+  "ae_rq_add_comp",
+  "ae_rq_configure_item",
+  "ae_rq_configure_output_module",
+  "ae_rq_render_live",
+  "ae_rq_queue_in_ame",
+  // Domain 11: Completely excluded in direct mode (menus, script files, raw JSX, BridgeTalk)
+  // Domain 12: Production macros, validated batches & visual QA stills
+  "ae_batch_execute",
+  "ae_sketch_create_paper_bg",
+  "ae_sketch_create_banner",
+  "ae_sketch_create_stage_shelf",
+  "ae_sketch_add_line_boil",
+  "ae_sketch_add_highlighter_wipe",
+  "ae_sketch_create_karaoke_captions",
+  "ae_sketch_create_chart",
+  "ae_doc_stabilo_follow_cam",
+  "ae_qa_render_stills_batch",
+  // Domain 13: AI-native studio & vision tools
+  "ae_project_snapshot",
+  "ae_svg_import_as_shapes",
+  "ae_layout_arrange",
+  "ae_comp_audit_layout",
+  "ae_motion_apply_preset",
+  "ae_camera_add_rig",
+  "ae_audio_detect_beats",
+]);
+
+export const PRODUCTION_PROFILE_TOOLS = new Set<string>([
   // Orientation, project & media
   "ae_project_snapshot",
   "ae_get_app_info",
@@ -106,6 +223,7 @@ const PRODUCTION_PROFILE_TOOLS = new Set<string>([
 function shouldRegister(profile: ToolProfile, domainId: number, name: string): boolean {
   if (profile === "full") return true;
   if (profile === "core") return domainId <= 11;
+  if (profile === "direct") return DIRECT_PROFILE_TOOLS.has(name);
   return PRODUCTION_PROFILE_TOOLS.has(name);
 }
 
@@ -138,6 +256,8 @@ const propPathSchema = z
 export function registerAllTools(server: McpServer): number {
   const profile = getConfig().toolProfile;
   let registeredCount = 0;
+  const registeredToolsMeta = new Map<string, RegisteredToolMeta>();
+  const knownAllToolNames = new Set<string>();
 
   function registerCustom<S extends Record<string, z.ZodTypeAny>>(
     domainId: number,
@@ -145,10 +265,20 @@ export function registerAllTools(server: McpServer): number {
     description: string,
     inputSchema: S,
     annotations: ToolAnnotations,
-    cb: (args: z.infer<z.ZodObject<S>>) => Promise<{ content: ContentBlock[] }>
+    cb: (args: z.infer<z.ZodObject<S>>) => Promise<{ content: ContentBlock[]; isError?: boolean }>,
+    batchable = false,
+    isCep = false
   ) {
+    knownAllToolNames.add(name);
     if (!shouldRegister(profile, domainId, name)) return;
     registeredCount++;
+    registeredToolsMeta.set(name, {
+      name,
+      domainId,
+      shape: inputSchema,
+      isCep,
+      batchable,
+    });
     server.registerTool(
       name,
       { description, inputSchema, annotations },
@@ -161,12 +291,22 @@ export function registerAllTools(server: McpServer): number {
     name: string,
     description: string,
     inputSchema: S,
-    annotations: ToolAnnotations = MUTATE
+    annotations: ToolAnnotations = MUTATE,
+    batchable = true
   ) {
-    registerCustom(domainId, name, description, inputSchema, annotations, async (args) => {
-      const res = await callCepBridge(name, args as Record<string, unknown>);
-      return toMcpResult(res);
-    });
+    registerCustom(
+      domainId,
+      name,
+      description,
+      inputSchema,
+      annotations,
+      async (args) => {
+        const res = await callCepBridge(name, args as Record<string, unknown>);
+        return toMcpResult(res);
+      },
+      batchable,
+      true
+    );
   }
 
   // ===================== DOMAIN 1: SYSTEM, DIAGNOSTICS & DISCOVERY (12) =====================
@@ -633,7 +773,9 @@ export function registerAllTools(server: McpServer): number {
         if (img) images.push(img);
       }
       return toMcpResult(res, images);
-    }
+    },
+    true,
+    true
   );
   registerCepTool(
     3,
@@ -650,7 +792,16 @@ export function registerAllTools(server: McpServer): number {
     MUTATE
   );
 
-  // ===================== DOMAIN 4: LAYERS (15) =====================
+  // ===================== DOMAIN 4: LAYERS & SELECTION (16) =====================
+  registerCepTool(
+    4,
+    "ae_selection_get",
+    "Read the active project item, selected Project panel items, and selected layers and properties in the active composition (including permanent layerId, locked state, and matchName propertyPath).",
+    {
+      ...compRef,
+    },
+    READ_ONLY
+  );
   registerCepTool(
     4,
     "ae_layer_list",
@@ -1427,15 +1578,103 @@ export function registerAllTools(server: McpServer): number {
   );
 
   // ===================== DOMAIN 12: HIGH-LEVEL PRODUCTION MACROS (10) =====================
-  registerCepTool(
+  registerCustom(
     12,
     "ae_batch_execute",
-    "Execute multiple MCP commands in 1 CEP round-trip and 1 atomic UndoGroup, passing prior outputs via '$prev.id' or '$0.id'.",
+    "Execute multiple allowed MCP commands in 1 CEP round-trip and 1 atomic UndoGroup, passing prior outputs via '$prev.id' or '$0.id'. Validates command allowlist, step structure, references, and argument types before step 0 mutates anything.",
     {
       undoLabel: z.string().optional(),
       steps: z.array(z.object({ command: z.string(), args: z.record(z.unknown()).optional() })),
     },
-    MUTATE
+    MUTATE,
+    async (args) => {
+      const check = validateBatchBeforeExecution(
+        profile,
+        args.steps,
+        registeredToolsMeta,
+        knownAllToolNames
+      );
+      if (!check.ok) {
+        return toMcpResult({
+          ok: false,
+          error: {
+            code: check.code,
+            message: check.message,
+          },
+        });
+      }
+
+      let preparedSteps: Array<{ command: string; args: Record<string, unknown> }>;
+      try {
+        preparedSteps = check.steps.map((st, idx) => {
+          if (st.command !== "ae_svg_import_as_shapes") {
+            return { command: st.command, args: st.args || {} };
+          }
+          const svgArgs = st.args || {};
+          let markup = typeof svgArgs.svgCode === "string" ? svgArgs.svgCode : "";
+          if (!markup && typeof svgArgs.svgFilePath === "string") {
+            if (!fs.existsSync(svgArgs.svgFilePath)) {
+              throw new Error(`Batch step ${idx} (ae_svg_import_as_shapes): SVG file not found: ${svgArgs.svgFilePath}`);
+            }
+            markup = fs.readFileSync(svgArgs.svgFilePath, "utf8");
+          }
+          if (!markup.trim()) {
+            throw new Error(`Batch step ${idx} (ae_svg_import_as_shapes): provide either svgCode or svgFilePath.`);
+          }
+          const parsed = parseSvgToAePaths(markup, {
+            targetWidth: typeof svgArgs.targetWidth === "number" ? svgArgs.targetWidth : undefined,
+            targetHeight: typeof svgArgs.targetHeight === "number" ? svgArgs.targetHeight : undefined,
+            defaultFill: typeof svgArgs.defaultFill === "string" ? svgArgs.defaultFill : undefined,
+            defaultStroke: typeof svgArgs.defaultStroke === "string" ? svgArgs.defaultStroke : undefined,
+            defaultStrokeWidth:
+              typeof svgArgs.defaultStrokeWidth === "number" ? svgArgs.defaultStrokeWidth : undefined,
+          });
+          if (parsed.paths.length === 0) {
+            throw new Error(`Batch step ${idx} (ae_svg_import_as_shapes): no convertible SVG shape elements found.`);
+          }
+          return {
+            command: st.command,
+            args: {
+              compId: svgArgs.compId,
+              compName: svgArgs.compName,
+              name: svgArgs.name,
+              paths: parsed.paths,
+              x: svgArgs.x,
+              y: svgArgs.y,
+              scale: svgArgs.scale,
+              rotation: svgArgs.rotation,
+              inPoint: svgArgs.inPoint,
+              outPoint: svgArgs.outPoint,
+              parentLayerId: svgArgs.parentLayerId,
+              trimPaths: svgArgs.trimPaths,
+              lineBoil: svgArgs.lineBoil,
+            },
+          };
+        });
+      } catch (prepErr) {
+        return toMcpResult({
+          ok: false,
+          error: {
+            code: "INVALID_BATCH_STEP_ARGS",
+            message: prepErr instanceof Error ? prepErr.message : String(prepErr),
+          },
+        });
+      }
+
+      const allowedCommands = Array.from(registeredToolsMeta.entries())
+        .filter(([, meta]) => meta.batchable)
+        .map(([toolName]) => toolName);
+
+      const res = await callCepBridge("ae_batch_execute", {
+        undoLabel: args.undoLabel,
+        steps: preparedSteps,
+        __profile: profile,
+        __allowedCommands: allowedCommands,
+      });
+      return toMcpResult(res);
+    },
+    false,
+    true
   );
   registerCepTool(
     12,
@@ -1637,7 +1876,9 @@ export function registerAllTools(server: McpServer): number {
         }
       }
       return toMcpResult(res, images);
-    }
+    },
+    true,
+    true
   );
 
   // ===================== DOMAIN 13: AI-NATIVE STUDIO & VISION (v3.0 — 7 TOOLS) =====================
@@ -1729,7 +1970,9 @@ export function registerAllTools(server: McpServer): number {
         lineBoil: args.lineBoil,
       });
       return toMcpResult(res);
-    }
+    },
+    true,
+    true
   );
   registerCepTool(
     13,
@@ -1870,6 +2113,7 @@ export function registerAllTools(server: McpServer): number {
           const batchRes = await callCepBridge("ae_batch_execute", {
             undoLabel: "add_audio_beat_markers",
             steps,
+            __profile: profile,
           });
           if (batchRes.ok) markersAdded = steps.length;
         }

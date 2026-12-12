@@ -182,8 +182,22 @@ AEMCP.getLayer = function (comp, layerIndexOrArgs, maybeLayerId) {
     throw new Error("Layer not found for layerId=" + layerId + " in '" + comp.name + "'. Available layers: [" + AEMCP._listLayersSummary(comp).join(", ") + "]");
   }
   if (layerName) {
-    var byN = comp.layers.byName(layerName);
-    if (byN) return byN;
+    var matches = [];
+    var matchedLayer = null;
+    for (var li = 1; li <= comp.numLayers; li++) {
+      var cand = comp.layer(li);
+      if (cand.name === layerName) {
+        matches.push("#" + cand.index + "(id=" + cand.id + ")");
+        if (!matchedLayer) matchedLayer = cand;
+      }
+    }
+    if (matches.length === 1 && matchedLayer) return matchedLayer;
+    if (matches.length > 1) {
+      throw new Error(
+        "Ambiguous layerName '" + layerName + "' in '" + comp.name + "': found " + matches.length +
+        " layers [" + matches.join(", ") + "]. Pass permanent layerId to target one explicitly."
+      );
+    }
     throw new Error("Layer not found for layerName='" + layerName + "' in '" + comp.name + "'. Available layers: [" + AEMCP._listLayersSummary(comp).join(", ") + "]");
   }
   if (layerIndex === undefined || layerIndex === null || layerIndex < 1 || layerIndex > comp.numLayers) {
@@ -328,13 +342,21 @@ AEMCP.dispatch = function (jsonPayloadStr) {
     var data = handler(args);
     return JSON.stringify({ ok: true, data: data });
   } catch (err) {
+    var errObj = {
+      code: (err && err.code) ? err.code : ((err && err.name) ? err.name : "JSX_ERROR"),
+      message: (err && err.message) ? err.message : String(err),
+      line: (err && err.line) ? err.line : undefined
+    };
+    if (err && err.details && typeof err.details === "object") {
+      for (var dk in err.details) {
+        if (err.details.hasOwnProperty(dk) && err.details[dk] !== undefined) {
+          errObj[dk] = err.details[dk];
+        }
+      }
+    }
     return JSON.stringify({
       ok: false,
-      error: {
-        code: err.name || "JSX_ERROR",
-        message: err.message || String(err),
-        line: err.line || undefined
-      }
+      error: errObj
     });
   } finally {
     if (suppress) {

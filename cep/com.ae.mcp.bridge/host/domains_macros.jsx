@@ -85,45 +85,454 @@
     for (var k = 1; k <= 3; k++) sc.setTemporalEaseAtKey(k, ease, ease);
   }
 
-  // ===================== 1. BATCH EXECUTE (Atomic Undo + $prev references) =====================
-  function resolveRefs(val, results) {
+  // ===================== 1. BATCH EXECUTE (Atomic Undo + Strict Validation + $prev references) =====================
+  var BACKWARD_REF_RE = /^\$(\d+|prev)\.([A-Za-z_][A-Za-z0-9_]*)$/;
+  var SUSPICIOUS_REF_RE = /^\$(?:-\d+|next|\d+\.|prev\b|\d+$)/i;
+
+  var DIRECT_PROHIBITED_ARG_KEYS = {
+    code: true,
+    jsxcode: true,
+    scriptpath: true,
+    expression: true,
+    expressionenabled: true,
+    body: true,
+    rawjsx: true,
+    evalscript: true
+  };
+
+  var KNOWN_EXCLUDED_IN_DIRECT = {
+    ae_expression_set: true,
+    ae_eval_extendscript_raw: true,
+    ae_script_run_file: true,
+    ae_menu_execute_command: true,
+    ae_bridgetalk_send: true,
+    ae_cli_aerender: true,
+    ae_cli_run_headless_jsx: true,
+    ae_project_new_or_close: true,
+    ae_project_open: true,
+    ae_list_scripts: true,
+    ae_get_preferences: true,
+    ae_set_preference: true,
+    ae_batch_execute: true
+  };
+
+  var DIRECT_ALLOWED_BATCH_COMMANDS = {
+    ae_get_app_info: true,
+    ae_list_installed_effects: true,
+    ae_list_fonts: true,
+    ae_list_presets: true,
+    ae_list_render_templates: true,
+    ae_get_profiling_data: true,
+    ae_get_active_viewer: true,
+    ae_set_viewer_options: true,
+    ae_project_get_info: true,
+    ae_project_list_items: true,
+    ae_project_set_settings: true,
+    ae_project_create_folder: true,
+    ae_project_import_file: true,
+    ae_project_import_placeholder: true,
+    ae_project_replace_footage: true,
+    ae_project_reload_footage: true,
+    ae_project_set_footage_interpretation: true,
+    ae_project_save: true,
+    ae_project_delete_or_xmp: true,
+    ae_comp_create: true,
+    ae_comp_get_details: true,
+    ae_comp_update_settings: true,
+    ae_comp_duplicate: true,
+    ae_comp_open_in_viewer: true,
+    ae_comp_set_time: true,
+    ae_comp_set_work_area: true,
+    ae_comp_manage_guides: true,
+    ae_comp_manage_markers: true,
+    ae_comp_save_frame_png: true,
+    ae_comp_renderer_and_mogrt: true,
+    ae_selection_get: true,
+    ae_layer_list: true,
+    ae_layer_add_av: true,
+    ae_layer_add_solid: true,
+    ae_layer_add_null: true,
+    ae_layer_add_text: true,
+    ae_layer_add_shape: true,
+    ae_layer_add_camera: true,
+    ae_layer_add_light: true,
+    ae_layer_add_3d_model: true,
+    ae_layer_update_switches: true,
+    ae_layer_set_transform: true,
+    ae_layer_set_parent_and_matte: true,
+    ae_layer_reorder_duplicate_copy: true,
+    ae_layer_precompose: true,
+    ae_layer_geometry_and_scene: true,
+    ae_property_inspect_tree: true,
+    ae_property_get_value: true,
+    ae_property_set_value: true,
+    ae_property_set_keyframes_batch: true,
+    ae_property_remove_keyframes: true,
+    ae_property_set_interpolation: true,
+    ae_property_set_temporal_ease: true,
+    ae_property_set_spatial_tangents: true,
+    ae_property_separate_dimensions: true,
+    ae_property_add_to_essential_graphics: true,
+    ae_shape_add_element: true,
+    ae_shape_set_path: true,
+    ae_mask_add: true,
+    ae_mask_update: true,
+    ae_mask_remove: true,
+    ae_text_get_document: true,
+    ae_text_set_document: true,
+    ae_text_set_range_style: true,
+    ae_text_add_animator: true,
+    ae_effect_add: true,
+    ae_effect_list_on_layer: true,
+    ae_effect_set_parameters: true,
+    ae_effect_set_dropdown_items: true,
+    ae_effect_manage: true,
+    ae_preset_apply_or_save: true,
+    ae_expression_get: true,
+    ae_expression_scan_errors: true,
+    ae_rq_list_items: true,
+    ae_rq_add_comp: true,
+    ae_rq_configure_item: true,
+    ae_rq_configure_output_module: true,
+    ae_rq_render_live: true,
+    ae_rq_queue_in_ame: true,
+    ae_sketch_create_paper_bg: true,
+    ae_sketch_create_banner: true,
+    ae_sketch_create_stage_shelf: true,
+    ae_sketch_add_line_boil: true,
+    ae_sketch_add_highlighter_wipe: true,
+    ae_sketch_create_karaoke_captions: true,
+    ae_sketch_create_chart: true,
+    ae_doc_stabilo_follow_cam: true,
+    ae_qa_render_stills_batch: true,
+    ae_project_snapshot: true,
+    ae_svg_import_as_shapes: true,
+    ae_layout_arrange: true,
+    ae_comp_audit_layout: true,
+    ae_motion_apply_preset: true,
+    ae_camera_add_rig: true
+  };
+
+  function isEs3Array(v) {
+    return v !== null && typeof v === "object" && Object.prototype.toString.call(v) === "[object Array]";
+  }
+
+  function isPlainEs3Object(v) {
+    return v !== null && typeof v === "object" && !isEs3Array(v);
+  }
+
+  function isFiniteNum(v) {
+    return typeof v === "number" && !isNaN(v) && isFinite(v);
+  }
+
+  function isBackwardRefString(v) {
+    return typeof v === "string" && BACKWARD_REF_RE.test(v);
+  }
+
+  function trimEs3(s) {
+    return String(s).replace(/^\s+|\s+$/g, "");
+  }
+
+  function batchError(code, message, details) {
+    return {
+      name: "BatchError",
+      code: code,
+      message: message,
+      details: details || null
+    };
+  }
+
+  function inStringArray(arr, val) {
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] === val) return true;
+    }
+    return false;
+  }
+
+  function scanBatchArgsPre(profile, val, stepIndex, fieldPath) {
     if (typeof val === "string") {
-      var m = val.match(/^\$(\d+|prev)\.([A-Za-z0-9_]+)$/);
+      var m = val.match(BACKWARD_REF_RE);
+      if (m) {
+        if (m[1] === "prev") {
+          if (stepIndex === 0) {
+            throw batchError("INVALID_BATCH_REFERENCE", "Batch step 0 (" + fieldPath + ") cannot use $prev reference.", {
+              failedStepIndex: stepIndex,
+              fieldPath: fieldPath
+            });
+          }
+        } else {
+          var refIdx = parseInt(m[1], 10);
+          if (isNaN(refIdx) || refIdx < 0 || refIdx >= stepIndex) {
+            throw batchError(
+              "INVALID_BATCH_REFERENCE",
+              "Batch step " + stepIndex + " (" + fieldPath + ") contains forward or out-of-range reference '" + val + "'. Only steps 0.." + (stepIndex > 0 ? stepIndex - 1 : 0) + " may be referenced.",
+              { failedStepIndex: stepIndex, fieldPath: fieldPath, reference: val }
+            );
+          }
+        }
+        return;
+      }
+      if (/(^|\.)[a-z0-9_]*(id|ids|index|indices)$/i.test(fieldPath) && SUSPICIOUS_REF_RE.test(val)) {
+        throw batchError(
+          "INVALID_BATCH_REFERENCE",
+          "Batch step " + stepIndex + " (" + fieldPath + ") contains invalid reference syntax '" + val + "'. Use '$prev.<field>' or '$<priorIndex>.<field>'.",
+          { failedStepIndex: stepIndex, fieldPath: fieldPath, reference: val }
+        );
+      }
+      return;
+    }
+
+    if (isEs3Array(val)) {
+      for (var i = 0; i < val.length; i++) {
+        scanBatchArgsPre(profile, val[i], stepIndex, fieldPath + "[" + i + "]");
+      }
+      return;
+    }
+
+    if (isPlainEs3Object(val)) {
+      for (var k in val) {
+        if (val.hasOwnProperty(k)) {
+          if (profile === "direct" && DIRECT_PROHIBITED_ARG_KEYS.hasOwnProperty(k.toLowerCase())) {
+            throw batchError(
+              "PROHIBITED_CODE_ARGUMENT",
+              "Batch step " + stepIndex + " (" + fieldPath + "." + k + "): code argument '" + k + "' is prohibited in direct mode.",
+              { failedStepIndex: stepIndex, fieldPath: fieldPath + "." + k, key: k }
+            );
+          }
+          scanBatchArgsPre(profile, val[k], stepIndex, fieldPath + "." + k);
+        }
+      }
+    }
+  }
+
+  function validateStepFieldTypes(cmd, args, stepIndex, allowBackwardRefs, contextDetails) {
+    var numKeys = [
+      "compId", "layerId", "itemId", "parentLayerId", "targetCompId", "rqItemId", "folderId", "trackMatteLayerId",
+      "layerIndex", "effectIndex", "maskIndex", "outputModuleIndex", "keyframeIndex",
+      "width", "height", "duration", "frameRate", "pixelAspect", "fontSize",
+      "time", "inPoint", "outPoint", "startTime", "endTime", "opacity", "strokeWidth", "tracking", "leading", "feather"
+    ];
+    var i, key, val;
+    for (i = 0; i < numKeys.length; i++) {
+      key = numKeys[i];
+      if (args.hasOwnProperty(key) && args[key] !== undefined && args[key] !== null) {
+        val = args[key];
+        if (allowBackwardRefs && isBackwardRefString(val)) continue;
+        if (!isFiniteNum(val)) {
+          throw batchError(
+            allowBackwardRefs ? "INVALID_BATCH_STEP_ARGS" : "POST_RESOLVE_TYPE_MISMATCH",
+            "Batch step " + stepIndex + " (" + cmd + "): field '" + key + "' must be a finite number, got " + typeof val + ".",
+            contextDetails || { failedStepIndex: stepIndex, failedCommand: cmd, field: key, actualType: typeof val }
+          );
+        }
+      }
+    }
+
+    var boolKeys = [
+      "threeDLayer", "shy", "locked", "solo", "enabled", "audioEnabled", "motionBlur",
+      "adjustmentLayer", "collapseTransformation", "preserveTransparency", "is3D",
+      "rotoBezier", "closed", "inverted", "autoOrient", "active", "recursive"
+    ];
+    for (i = 0; i < boolKeys.length; i++) {
+      key = boolKeys[i];
+      if (args.hasOwnProperty(key) && args[key] !== undefined && args[key] !== null) {
+        val = args[key];
+        if (allowBackwardRefs && isBackwardRefString(val)) continue;
+        if (typeof val !== "boolean") {
+          throw batchError(
+            allowBackwardRefs ? "INVALID_BATCH_STEP_ARGS" : "POST_RESOLVE_TYPE_MISMATCH",
+            "Batch step " + stepIndex + " (" + cmd + "): field '" + key + "' must be a boolean, got " + typeof val + ".",
+            contextDetails || { failedStepIndex: stepIndex, failedCommand: cmd, field: key, actualType: typeof val }
+          );
+        }
+      }
+    }
+
+    var strKeys = ["compName", "layerName", "name", "text", "font", "matchName", "effectMatchName", "presetPath", "filePath", "outputPath"];
+    for (i = 0; i < strKeys.length; i++) {
+      key = strKeys[i];
+      if (args.hasOwnProperty(key) && args[key] !== undefined && args[key] !== null) {
+        val = args[key];
+        if (allowBackwardRefs && isBackwardRefString(val)) continue;
+        if (typeof val !== "string") {
+          throw batchError(
+            allowBackwardRefs ? "INVALID_BATCH_STEP_ARGS" : "POST_RESOLVE_TYPE_MISMATCH",
+            "Batch step " + stepIndex + " (" + cmd + "): field '" + key + "' must be a string, got " + typeof val + ".",
+            contextDetails || { failedStepIndex: stepIndex, failedCommand: cmd, field: key, actualType: typeof val }
+          );
+        }
+      }
+    }
+
+    if (args.hasOwnProperty("propertyPath") && args.propertyPath !== undefined) {
+      val = args.propertyPath;
+      if (!(allowBackwardRefs && isBackwardRefString(val))) {
+        if (!isEs3Array(val)) {
+          throw batchError(
+            allowBackwardRefs ? "INVALID_BATCH_STEP_ARGS" : "POST_RESOLVE_TYPE_MISMATCH",
+            "Batch step " + stepIndex + " (" + cmd + "): field 'propertyPath' must be an array.",
+            contextDetails || { failedStepIndex: stepIndex, failedCommand: cmd, field: "propertyPath" }
+          );
+        }
+      }
+    }
+
+    if (args.hasOwnProperty("layerIds") && args.layerIds !== undefined) {
+      val = args.layerIds;
+      if (!(allowBackwardRefs && isBackwardRefString(val))) {
+        if (!isEs3Array(val)) {
+          throw batchError(
+            allowBackwardRefs ? "INVALID_BATCH_STEP_ARGS" : "POST_RESOLVE_TYPE_MISMATCH",
+            "Batch step " + stepIndex + " (" + cmd + "): field 'layerIds' must be an array of numeric IDs.",
+            contextDetails || { failedStepIndex: stepIndex, failedCommand: cmd, field: "layerIds" }
+          );
+        }
+        for (i = 0; i < val.length; i++) {
+          if (allowBackwardRefs && isBackwardRefString(val[i])) continue;
+          if (!isFiniteNum(val[i])) {
+            throw batchError(
+              allowBackwardRefs ? "INVALID_BATCH_STEP_ARGS" : "POST_RESOLVE_TYPE_MISMATCH",
+              "Batch step " + stepIndex + " (" + cmd + "): field 'layerIds[" + i + "]' must be a finite number.",
+              contextDetails || { failedStepIndex: stepIndex, failedCommand: cmd, field: "layerIds[" + i + "]" }
+            );
+          }
+        }
+      }
+    }
+  }
+
+  function validateBatchPlanPre(a) {
+    var profile = (a && typeof a.__profile === "string" && a.__profile) ? a.__profile : "direct";
+    var allowedList = (a && isEs3Array(a.__allowedCommands)) ? a.__allowedCommands : null;
+    var steps = a ? a.steps : null;
+
+    if (!isEs3Array(steps) || steps.length === 0) {
+      throw batchError("INVALID_BATCH_STRUCTURE", "ae_batch_execute requires a non-empty steps array.");
+    }
+
+    for (var i = 0; i < steps.length; i++) {
+      var st = steps[i];
+      if (!isPlainEs3Object(st)) {
+        throw batchError("INVALID_BATCH_STRUCTURE", "Batch step " + i + " must be an object with command and optional args.");
+      }
+      var cmd = st.command;
+      if (typeof cmd !== "string" || trimEs3(cmd) === "") {
+        throw batchError("INVALID_BATCH_STRUCTURE", "Batch step " + i + " must specify a non-empty command string.");
+      }
+      if (cmd === "ae_batch_execute") {
+        throw batchError("NESTED_BATCH_FORBIDDEN", "Batch step " + i + ": nested ae_batch_execute is prohibited.");
+      }
+      if (st.args !== undefined && !isPlainEs3Object(st.args)) {
+        throw batchError("INVALID_BATCH_STRUCTURE", "Batch step " + i + " (" + cmd + "): args must be a plain object.");
+      }
+      if (profile === "direct" && !DIRECT_ALLOWED_BATCH_COMMANDS.hasOwnProperty(cmd)) {
+        throw batchError(
+          KNOWN_EXCLUDED_IN_DIRECT.hasOwnProperty(cmd) ? "COMMAND_NOT_IN_PROFILE_ALLOWLIST" : "UNKNOWN_BATCH_COMMAND",
+          KNOWN_EXCLUDED_IN_DIRECT.hasOwnProperty(cmd)
+            ? "Batch step " + i + ": command '" + cmd + "' is excluded from profile 'direct'."
+            : "Batch step " + i + ": unknown or disallowed command '" + cmd + "' in profile 'direct'."
+        );
+      }
+      if (allowedList && !inStringArray(allowedList, cmd)) {
+        throw batchError(
+          "COMMAND_NOT_IN_PROFILE_ALLOWLIST",
+          "Batch step " + i + ": command '" + cmd + "' is not in allowed commands for profile '" + profile + "'."
+        );
+      }
+      if (!H.hasOwnProperty(cmd) || typeof H[cmd] !== "function") {
+        throw batchError("UNKNOWN_BATCH_COMMAND", "Batch step " + i + ": unknown host command '" + cmd + "'.");
+      }
+
+      var stepArgs = st.args || {};
+      scanBatchArgsPre(profile, stepArgs, i, "steps[" + i + "].args");
+      validateStepFieldTypes(cmd, stepArgs, i, true, null);
+    }
+  }
+
+  function resolveRefs(val, results, stepIndex, fieldPath) {
+    if (typeof val === "string") {
+      var m = val.match(BACKWARD_REF_RE);
       if (m) {
         var idx = (m[1] === "prev") ? (results.length - 1) : parseInt(m[1], 10);
-        if (idx >= 0 && idx < results.length && results[idx] && results[idx][m[2]] !== undefined) {
-          return results[idx][m[2]];
+        if (idx < 0 || idx >= results.length || !results[idx] || !results[idx].hasOwnProperty(m[2]) || results[idx][m[2]] === undefined) {
+          throw batchError(
+            "UNRESOLVED_BATCH_REFERENCE",
+            "Batch step " + stepIndex + " (" + fieldPath + "): reference '" + val + "' could not be resolved on step " + idx + " result.",
+            {
+              failedStepIndex: stepIndex,
+              fieldPath: fieldPath,
+              reference: val,
+              targetStepIndex: idx,
+              field: m[2]
+            }
+          );
         }
+        return results[idx][m[2]];
       }
       return val;
     }
-    if (Array.isArray(val)) {
+    if (isEs3Array(val)) {
       var arr = [];
-      for (var i = 0; i < val.length; i++) arr.push(resolveRefs(val[i], results));
+      for (var i = 0; i < val.length; i++) {
+        arr.push(resolveRefs(val[i], results, stepIndex, fieldPath + "[" + i + "]"));
+      }
       return arr;
     }
-    if (val && typeof val === "object") {
+    if (isPlainEs3Object(val)) {
       var o = {};
       for (var k in val) {
-        if (val.hasOwnProperty(k)) o[k] = resolveRefs(val[k], results);
+        if (val.hasOwnProperty(k)) {
+          o[k] = resolveRefs(val[k], results, stepIndex, fieldPath + "." + k);
+        }
       }
       return o;
     }
     return val;
   }
 
+  function recheckResolvedBatchTypes(cmd, resolvedArgs, stepIdx, failureDetails) {
+    validateStepFieldTypes(cmd, resolvedArgs, stepIdx, false, failureDetails);
+  }
+
   H.ae_batch_execute = function (a) {
-    var steps = a.steps || [];
-    return AEMCP.withUndo(a.undoLabel || "batch_execute", function () {
+    validateBatchPlanPre(a);
+    var steps = a.steps;
+    var undoLabel = a.undoLabel || "batch_execute";
+    return AEMCP.withUndo(undoLabel, function () {
       var results = [];
       for (var i = 0; i < steps.length; i++) {
         var st = steps[i];
         var fn = H[st.command];
-        if (typeof fn !== "function") {
-          throw new Error("Batch step " + i + ": unknown command '" + st.command + "'");
+        var baseDetails = {
+          failedStepIndex: i,
+          failedCommand: st.command,
+          totalSteps: steps.length,
+          executedSteps: results.length,
+          completedResults: results,
+          undoGroupLabel: undoLabel,
+          recoveryGuidance:
+            "Step " + i + " (" + st.command + ") failed after " + results.length +
+            " completed step(s) inside undo group '" + undoLabel +
+            "'. Call ae_project_snapshot to inspect live project state or Undo once in After Effects (Ctrl+Z) to revert completed steps."
+        };
+        try {
+          var resolvedArgs = resolveRefs(st.args || {}, results, i, "steps[" + i + "].args");
+          recheckResolvedBatchTypes(st.command, resolvedArgs, i, baseDetails);
+          results.push(fn(resolvedArgs));
+        } catch (stepErr) {
+          var stepCode = (stepErr && stepErr.code) ? stepErr.code : "BATCH_STEP_FAILED";
+          var stepMsg = (stepErr && stepErr.message) ? stepErr.message : String(stepErr);
+          baseDetails.stepErrorCode = stepCode;
+          baseDetails.stepErrorMessage = stepMsg;
+          var errCode = (stepCode === "UNRESOLVED_BATCH_REFERENCE" || stepCode === "POST_RESOLVE_TYPE_MISMATCH")
+            ? stepCode
+            : (i > 0 ? "PARTIAL_BATCH_FAILURE" : stepCode);
+          throw batchError(
+            errCode,
+            "Batch failed at step " + i + " (" + st.command + "): " + stepMsg,
+            baseDetails
+          );
         }
-        var resolvedArgs = resolveRefs(st.args || {}, results);
-        results.push(fn(resolvedArgs));
       }
       return { executedSteps: results.length, results: results };
     });

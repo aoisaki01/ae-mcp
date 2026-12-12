@@ -2,7 +2,32 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-export type ToolProfile = "full" | "production" | "core";
+export type ToolProfile = "direct" | "full" | "production" | "core";
+
+export const VALID_TOOL_PROFILES: readonly ToolProfile[] = [
+  "direct",
+  "production",
+  "core",
+  "full",
+];
+
+export function parseToolProfile(raw?: string): ToolProfile {
+  if (raw === undefined || raw.trim() === "") {
+    return "direct";
+  }
+  const normalized = raw.trim().toLowerCase();
+  if (
+    normalized === "direct" ||
+    normalized === "production" ||
+    normalized === "core" ||
+    normalized === "full"
+  ) {
+    return normalized;
+  }
+  throw new Error(
+    `Invalid AE_MCP_PROFILE "${raw}". Expected one of: ${VALID_TOOL_PROFILES.join(", ")}.`
+  );
+}
 
 export interface AeConfig {
   aeSupportFiles: string;
@@ -45,10 +70,7 @@ export function getConfig(): AeConfig {
   const appData = process.env.APPDATA || path.join(os.homedir(), "AppData", "Roaming");
   const docs = path.join(os.homedir(), "Documents");
   const session = loadSessionOverride();
-
-  const rawProfile = (process.env.AE_MCP_PROFILE || "full").trim().toLowerCase();
-  const toolProfile: ToolProfile =
-    rawProfile === "production" || rawProfile === "core" ? rawProfile : "full";
+  const toolProfile = parseToolProfile(process.env.AE_MCP_PROFILE);
 
   return {
     aeSupportFiles,
@@ -64,7 +86,7 @@ export function getConfig(): AeConfig {
     cepPort: Number(process.env.AE_MCP_PORT || session.port || 49152),
     cepToken: process.env.AE_MCP_TOKEN || session.token || "",
     sessionFilePath: getSessionFilePath(),
-    allowRawJsx: process.env.ALLOW_RAW_JSX === "true",
+    allowRawJsx: toolProfile === "direct" ? false : process.env.ALLOW_RAW_JSX === "true",
     defaultTimeoutMs: Number(process.env.AE_MCP_TIMEOUT_MS || 30000),
     toolProfile,
   };
